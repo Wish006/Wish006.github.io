@@ -3888,6 +3888,36 @@ html{margin:0;background:#02030c;overflow-x:clip}body{margin:0;background:#02030
 :where(#s09-integrated) :where(.s09-chapter) .s09-page--first .s09-page__content,
 :where(#s09-integrated) :where(.s09-chapter) .s09-page--first .s09-page__hero{ animation-duration: .01s !important; animation-delay: 0s !important; transform: none !important; } }
 
+
+/* s09 Tilyah: fit the full three-image gallery into the current viewport. */
+#s09-integrated .s09-page--second {
+  padding-top: clamp(20px, 4.5vh, 60px);
+  padding-bottom: clamp(20px, 4.5vh, 60px);
+}
+#s09-integrated .s09-page--second .s09-page__gallery-wrap {
+  margin-top: clamp(16px, 4vh, 44px);
+  margin-right: 0;
+  margin-left: auto;
+  width: min(100%, 820px);
+  max-width: 100%;
+}
+#s09-integrated .s09-page--second .s09-page__gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+@media (max-height: 720px) {
+  #s09-integrated .s09-page--second .s09-tilyah__primary-content p {
+    font-size: clamp(14px, 2.3vh, 17px);
+    line-height: 1.65;
+    margin-bottom: .65em;
+  }
+}
+@media (max-width: 900px) {
+  #s09-integrated .s09-page--second .s09-tilyah__primary { left: 0; }
+}
+
 /* Only the active introduction or conversation can hold document scrolling. */
 html:has(.s09-chapter:is(.s09-intro, .s09-awaiting-pause)) { overflow: hidden; }
 
@@ -4575,6 +4605,10 @@ html:has(.s09-chapter:is(.s09-intro, .s09-awaiting-pause)) { overflow: hidden; }
 /* 開場首格：序列圖解碼前仍保留第一格原圖 */
 #s01-integrated .walk-frame{background-image:url("01%E9%96%8B%E5%A0%B4%E5%88%B0%E5%A4%A2%E6%83%B3%20-%20%E8%A4%87%E8%A3%BD/frame-0001.png");background-size:cover;background-position:center;background-repeat:no-repeat}
 #s01-integrated .dusk-frame{background-image:url("01%E9%96%8B%E5%A0%B4%E5%88%B0%E5%A4%A2%E6%83%B3%20-%20%E8%A4%87%E8%A3%BD/dusk-001.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+</style>
+<style>
+/* Keep Chinese paragraph endings and caption lines readable at different widths. */
+.integrated-chapter :is(p,blockquote,figcaption,.ending-line,.s09-message__bubble,.s09-captions span) { text-wrap: pretty; }
 </style>
 </head>
 <body>
@@ -11056,6 +11090,27 @@ if (!root) return;
     const quoteLines = [...secondPage.querySelectorAll('.s09-tilyah__lines strong')];
     const primaryContent = primary.querySelector('.s09-tilyah__primary-content');
     const gallery = secondPage.querySelector('.s09-page__gallery');
+
+    const galleryWrap = gallery.closest('.s09-page__gallery-wrap');
+    const upperCopy = secondPage.querySelector('.s09-tilyah__top');
+    function fitTilyahGallery() {
+      const style = getComputedStyle(secondPage);
+      const galleryStyle = getComputedStyle(gallery);
+      const gap = parseFloat(galleryStyle.columnGap) || 0;
+      const marginTop = parseFloat(getComputedStyle(galleryWrap).marginTop) || 0;
+      const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+      const available = Math.max(44, innerHeight - padding - upperCopy.offsetHeight - marginTop - 28);
+      // All three supplied illustrations are 1122 x 1402; preserve their complete aspect ratios.
+      const width = Math.max(80, Math.min(820, available * (1122 / 1402) * 3 + gap * 2));
+      galleryWrap.style.width = `min(100%, ${Math.floor(width)}px)`;
+    }
+    fitTilyahGallery();
+    window.addEventListener('resize', fitTilyahGallery);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(fitTilyahGallery).observe(upperCopy);
+    }
+    if (document.fonts) document.fonts.ready.then(fitTilyahGallery);
+
     let pending = false;
     function update() {
       pending = false;
@@ -11738,6 +11793,72 @@ const assetBase="10%E7%B8%BD%E7%B5%90%20-%20%E8%A4%87%E8%A3%BD/";
 
 
 })(); } catch(e) { console.error("s10 initialization failed",e); }
+})();
+</script>
+<script>
+/* Preserve original source wording and explicit line breaks; avoid one-character line endings. */
+(() => {
+  const targets = 'p,h1,h2,h3,h4,h5,h6,figcaption,blockquote,.ending-line,.s02-sentence-card span,.s09-message__bubble,.s09-tilyah__lines strong,.s09-captions span,.walk-text,.dusk-intro,.last-question,.transition-text span,.ending-interviewees,.s02-result-source div span';
+  const stop = /^(SCRIPT|STYLE|SVG|CANVAS|VIDEO|AUDIO|INPUT|TEXTAREA|SELECT|BUTTON)$/;
+  const block = /^(P|DIV|SECTION|ARTICLE|H[1-6]|FIGCAPTION|BLOCKQUOTE|LI|TABLE|UL|OL)$/;
+  const joiner = '\u2060';
+  function protectTail(entries) {
+    // A token is one CJK character or a complete Latin word/number.
+    const flat = entries.map(e => e.text).join('');
+    if (!flat.trim() || flat.includes(joiner)) return;
+    const tokens = [...flat.matchAll(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[A-Za-z0-9]+(?:[-’'.][A-Za-z0-9]+)*/gu)];
+    if (tokens.length < 3) return;
+    const start = tokens[tokens.length - 2].index;
+    const end = flat.trimEnd().length;
+    // Never turn a long URL or long combination of words into an overflowing group.
+    if (end - start > 28) return;
+    // Insert word joiners at the relevant boundaries, including across inline formatting.
+    // Spaces within the short final group are nonbreaking spaces; visible wording is unchanged.
+    let cursor = 0;
+    for (const entry of entries) {
+      let result = '';
+      for (let i = 0; i < entry.text.length; i++) {
+        const ch = entry.text[i], absolute = cursor + i;
+        if (absolute > start && absolute < end) {
+          // Do not insert a character between UTF-16 surrogate pairs.
+          const code = ch.charCodeAt(0);
+          if (/\s/.test(ch) && ch !== '\n' && ch !== '\r') result += '\u00a0';
+          else result += (code >= 0xDC00 && code <= 0xDFFF ? '' : joiner) + ch;
+        } else result += ch;
+      }
+      if (result !== entry.text) entry.node.nodeValue = result;
+      cursor += entry.text.length;
+    }
+  }
+  function protectElement(element) {
+    const batches = [];
+    let items = [];
+    const flush = () => { if (items.length) batches.push(items); items = []; };
+    function visit(node) {
+      if (node.nodeType === 3) {
+        items.push({node, text: node.nodeValue || ''});
+        return;
+      }
+      if (node.nodeType !== 1 || stop.test(node.tagName)) return;
+      if (node.tagName === 'BR') { flush(); return; }
+      if (node !== element && (node.matches(targets) || block.test(node.tagName))) { flush(); return; }
+      for (const child of node.childNodes) visit(child);
+    }
+    visit(element); flush();
+    for (const batch of batches) protectTail(batch);
+  }
+  function apply() {
+    document.querySelectorAll('.integrated-chapter').forEach(chapter => {
+      chapter.querySelectorAll(targets).forEach(protectElement);
+    });
+    // This caption is replaced by the existing video player as it advances.
+    const captions = document.querySelector('.s09-captions span');
+    if (captions && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => protectElement(captions)).observe(captions, {childList:true, characterData:true, subtree:true});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, {once:true});
+  else apply();
 })();
 </script>
 </body></html>
