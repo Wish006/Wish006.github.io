@@ -1458,6 +1458,72 @@ html{margin:0;background:#02030c;overflow-x:clip}body{margin:0;background:#02030
 /* s02 inline */
 
 #s02-integrated{ margin: 0; }
+
+/* s02: 三段固定整頁版面，左上內文／右下圖集 */
+#s02-integrated .s02-chapter-content {
+  position: relative; isolation: isolate; width: 100%; margin: 0; padding: 0;
+  background: #faf3f1;
+}
+#s02-integrated .s02-chapter-background { display: none; }
+#s02-integrated .s02-chapter-content .s02-prose-section {
+  box-sizing: border-box; position: sticky; top: 0;
+  min-height: 100vh; min-height: 100svh; width: 100%;
+  margin: 0; padding: clamp(32px,6.5vh,72px) 8vw clamp(16px,3vh,36px) 12vw;
+  display: grid; grid-template-columns: minmax(0,40vw) minmax(0,34vw);
+  column-gap: 6vw; align-items: start;
+  background: #faf3f1; z-index: 1;
+}
+#s02-integrated .s02-chapter-content .s02-page-copy { min-width: 0; align-self: start; }
+#s02-integrated .s02-page-copy h3 { margin: 0 0 clamp(14px,2.3vh,24px); }
+#s02-integrated .s02-page-copy p {
+  font-size: 16px; line-height: 1.95; margin: 0 0 clamp(16px,3.5vh,36px);
+  letter-spacing: .035em; text-align: justify; text-align-last: left;
+}
+#s02-integrated .s02-page-copy p:last-child { margin-bottom: 0; }
+#s02-integrated .s02-chapter-content .s02-prose-section .s02-side-gallery {
+  position: relative; inset: auto; width: 100%; max-width: none; min-width: 0;
+  margin: 0; align-self: end; justify-self: stretch;
+}
+#s02-integrated .s02-prose-section .s02-gallery-slides {
+  height: clamp(150px,40svh,380px); width: 100%;
+}
+#s02-integrated .s02-prose-section .s02-gallery-slide {
+  width: 100%; height: 100%; margin: 0; padding: 0;
+  display: grid; place-items: end center; overflow: hidden; background: transparent;
+}
+#s02-integrated .s02-prose-section .s02-gallery-slide[hidden] { display: none; }
+#s02-integrated .s02-prose-section .s02-gallery-slide > img {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center bottom;
+}
+#s02-integrated .s02-prose-section .s02-captioned-image {
+  display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 5px;
+  width: 100%; height: 100%; min-height: 0; margin: 0;
+}
+#s02-integrated .s02-prose-section .s02-captioned-image img {
+  display: block; width: 100%; height: 100%; min-height: 0;
+  max-width: none; max-height: none; object-fit: contain; object-position: center bottom;
+}
+#s02-integrated .s02-prose-section .s02-captioned-image figcaption {
+  margin: 0; font-size: 11px; line-height: 1.4; text-align: right;
+}
+#s02-integrated .s02-prose-section .s02-gallery-controls { margin-top: 12px; }
+#s02-integrated .s02-chapter-end-space { height: 70vh; height: 70svh; }
+@media (min-width: 801px) and (max-height: 720px) {
+  #s02-integrated .s02-prose-section .s02-page-copy p { font-size: 15px; line-height: 1.8; }
+}
+@media (max-width: 800px) {
+  #s02-integrated .s02-chapter-content .s02-prose-section {
+    position: relative; top: auto; display: flex; flex-direction: column;
+    padding: 32px 6vw 24px; gap: 24px;
+  }
+  #s02-integrated .s02-chapter-content .s02-prose-section .s02-side-gallery { margin-top: auto; }
+  #s02-integrated .s02-prose-section .s02-gallery-slides { height: clamp(150px,40svh,320px); }
+  #s02-integrated .s02-chapter-end-space { height: 20svh; }
+}
+@media (min-width: 801px) and (max-height: 550px) {
+  #s02-integrated .s02-chapter-content .s02-prose-section { position: relative; top: auto; }
+}
+
 /* s03 inline */
 
 @font-face {
@@ -5220,8 +5286,11 @@ html:has(.s09-chapter:is(.s09-intro, .s09-awaiting-pause)) { overflow: hidden; }
         <div class="s02-chapter-bg-layer s02-chapter-bg-school"></div>
       </div>
       <section class="s02-prose-section">
+        <div class="s02-page-copy">
         <h3>實體、線上課</h3>
         <p>最普遍的管道，為坊間舞蹈教室的團體課。這類課程通常以熱門歌曲的編舞為主，依程度或學習目標設定不同教學模式，包含基礎律動、特定段落、完整作品等，並安排成果拍攝，記錄學員練習成果。舞蹈教室位址多集中在捷運沿線、人口稠密區，對於交通較為不便的學員而言，單日往返的交通辛勞，形同一份阻力。</p>
+        <p>在近幾年，線上的學習管道提供了學員不受限於地域的可能。不同於到教室實體上課，學員有更多課程選擇，也能接觸不同行政區、乃至跨國的師資。線上課程多採一對一視訊，由老師針對歌唱、舞蹈技巧給予指導與回饋。或者提供可回播的線上影音教材，讓學員自行規劃學習進度，再提交錄影取得回饋。</p>
+        </div>
         <div class="s02-side-gallery" aria-label="實體與線上課圖片輪播">
           <div class="s02-gallery-slides" aria-live="polite">
             <div class="s02-gallery-slide"><img src="02%E7%82%BA%E5%A4%A2%E6%83%B3%E5%81%9A%E7%9A%84%E6%BA%96%E5%82%99%20-%20%E8%A4%87%E8%A3%BD/assets/01%E6%95%99%E5%AE%A4/%E8%89%B2%E9%89%9B%E7%AD%86%E8%A9%A6%E4%BD%9C-%E8%88%9E%E8%B9%88%E6%95%99%E5%AE%A4-%E6%A9%AB%E5%BC%8F.png" alt="舞蹈教室團體課插畫"></div>
@@ -5229,10 +5298,13 @@ html:has(.s09-chapter:is(.s09-intro, .s09-awaiting-pause)) { overflow: hidden; }
           </div>
           <div class="s02-gallery-controls"><button type="button" class="s02-gallery-prev" aria-label="上一張圖片">←</button><span class="s02-gallery-count">1 / 2</span><button type="button" class="s02-gallery-next" aria-label="下一張圖片">→</button></div>
         </div>
-        <p>在近幾年，線上的學習管道提供了學員不受限於地域的可能。不同於到教室實體上課，學員有更多課程選擇，也能接觸不同行政區、乃至跨國的師資。線上課程多採一對一視訊，由老師針對歌唱、舞蹈技巧給予指導與回饋。或者提供可回播的線上影音教材，讓學員自行規劃學習進度，再提交錄影取得回饋。</p>
       </section>
       <section class="s02-prose-section">
+        <div class="s02-page-copy">
         <h3>偶像學院</h3>
+        <p>亦有所謂的「偶像學院」，做為報名者與經紀公司間的橋樑，大多標榜「專業韓國練習生訓練系統、提供試鏡機會」等一站式服務，提供演藝、韓語以及針對徵選的加強課程等等，形式如同考前衝刺班。學院的密集課程多發生在韓國，與報名者對接的單位為在臺的中介商，讓報名者不必在韓文與英文資訊之間一頭霧水，並安排報名者身處韓國期間的住宿與行程。</p>
+        <p>除了需要飛出臺灣的受訓，亦有學院採取「在臺準備」的模式，透過引入韓國偶像學院的內容與日程，使學員不必赴韓，也能接受韓式培訓並準備試鏡。</p>
+        </div>
         <div class="s02-side-gallery s02-caption-gallery" aria-label="偶像學院圖片輪播">
           <div class="s02-gallery-slides" aria-live="polite">
             <div class="s02-gallery-slide"><figure class="s02-captioned-image"><img src="02%E7%82%BA%E5%A4%A2%E6%83%B3%E5%81%9A%E7%9A%84%E6%BA%96%E5%82%99%20-%20%E8%A4%87%E8%A3%BD/assets/02%E5%81%B6%E5%83%8F%E5%AD%B8%E9%99%A2%E5%9C%96%E7%89%87/%E6%88%AA%E5%9C%96%202026-12-14%20%E4%B8%8B%E5%8D%883.12.44.png" alt="偶像學院資料圖片一"><figcaption>KPOP ART SCHOOL 網站截圖</figcaption></figure></div>
@@ -5240,11 +5312,13 @@ html:has(.s09-chapter:is(.s09-intro, .s09-awaiting-pause)) { overflow: hidden; }
           </div>
           <div class="s02-gallery-controls"><button type="button" class="s02-gallery-prev" aria-label="上一張圖片">←</button><span class="s02-gallery-count">1 / 2</span><button type="button" class="s02-gallery-next" aria-label="下一張圖片">→</button></div>
         </div>
-        <p>亦有所謂的「偶像學院」，做為報名者與經紀公司間的橋樑，大多標榜「專業韓國練習生訓練系統、提供試鏡機會」等一站式服務，提供演藝、韓語以及針對徵選的加強課程等等，形式如同考前衝刺班。學院的密集課程多發生在韓國，與報名者對接的單位為在臺的中介商，讓報名者不必在韓文與英文資訊之間一頭霧水，並安排報名者身處韓國期間的住宿與行程。</p>
-        <p>除了需要飛出臺灣的受訓，亦有學院採取「在臺準備」的模式，透過引入韓國偶像學院的內容與日程，使學員不必赴韓，也能接受韓式培訓並準備試鏡。</p>
       </section>
       <section class="s02-prose-section">
+        <div class="s02-page-copy">
         <h3>學校、政府計劃</h3>
+        <p>坊間的高中職、大學，時不時可見「練習生培訓」的相關集訓課程，以出道為前提、加強各項表現為目的，並承諾後續將依考核狀況，提供試鏡、赴韓受訓的機會。</p>
+        <p>而由青年署辦理的青年百億計劃，也已辦理兩期與K-Pop培訓相關的築夢計畫。分別為《K-POP浪潮：韓國偶像之路》與《夢想ON AIR 光芒養成記》，強調以專業培訓協助參與者朝韓國演藝夢想前進。</p>
+        </div>
         <div class="s02-side-gallery s02-caption-gallery" aria-label="學校與政府計劃圖片輪播">
           <div class="s02-gallery-slides" aria-live="polite">
             <div class="s02-gallery-slide"><figure class="s02-captioned-image"><img src="02%E7%82%BA%E5%A4%A2%E6%83%B3%E5%81%9A%E7%9A%84%E6%BA%96%E5%82%99%20-%20%E8%A4%87%E8%A3%BD/assets/03%E5%AD%B8%E6%A0%A1%E3%80%81%E6%94%BF%E5%BA%9C%E5%9C%96%E7%89%87/%E6%88%AA%E5%9C%96%202026-12-14%20%E4%B8%8B%E5%8D%883.25.47.png" alt="學校與政府計劃資料圖片一"><figcaption>青年百億海外圓夢基金計畫《夢想 ON AIR 光芒養成記》計畫資料</figcaption></figure></div>
@@ -5253,8 +5327,6 @@ html:has(.s09-chapter:is(.s09-intro, .s09-awaiting-pause)) { overflow: hidden; }
           </div>
           <div class="s02-gallery-controls"><button type="button" class="s02-gallery-prev" aria-label="上一張圖片">←</button><span class="s02-gallery-count">1 / 3</span><button type="button" class="s02-gallery-next" aria-label="下一張圖片">→</button></div>
         </div>
-        <p>坊間的高中職、大學，時不時可見「練習生培訓」的相關集訓課程，以出道為前提、加強各項表現為目的，並承諾後續將依考核狀況，提供試鏡、赴韓受訓的機會。</p>
-        <p>而由青年署辦理的青年百億計劃，也已辦理兩期與K-Pop培訓相關的築夢計畫。分別為《K-POP浪潮：韓國偶像之路》與《夢想ON AIR 光芒養成記》，強調以專業培訓協助參與者朝韓國演藝夢想前進。</p>
       </section>
       <div class="s02-chapter-end-space" aria-hidden="true"></div>
     </article>
@@ -8295,24 +8367,11 @@ const bubbleStory = root.querySelector('.s02-bubble-story');
 const bubbleStage = bubbleStory.querySelector('.s02-bubble-stage');
 let backgroundFrame = false;
 function updateChapterBackground() {
-  const compact = window.matchMedia('(max-width: 800px), (max-height: 700px)').matches;
-  const fade = section => Math.max(0, Math.min(1, (window.innerHeight * .3 - section.getBoundingClientRect().top) / (window.innerHeight * .3)));
-  const second = fade(proseSections[1]);
-  const third = fade(proseSections[2]);
-  academyBackground.style.opacity = second;
-  schoolBackground.style.opacity = third;
   // 在兩個段落交會前，將真正的泡泡畫面疊在文章上方淡入。
   const bubbleTop = bubbleStory.getBoundingClientRect().top;
   const crossfade = Math.max(0, Math.min(1, (window.innerHeight - bubbleTop) / (window.innerHeight * .85)));
   bubbleStage.classList.toggle('s02-is-crossfading', bubbleTop > 0 && bubbleTop < window.innerHeight);
   bubbleStage.style.opacity = bubbleTop > 0 ? crossfade : 1;
-  proseSections.forEach((section, i) => {
-    const incoming = i === 0 ? 1 : i === 1 ? second : third;
-    const outgoing = i === 0 ? 1 - second : i === 1 ? 1 - third : 1;
-    const opacity = compact ? 1 : incoming * outgoing;
-    section.style.opacity = opacity;
-    section.style.pointerEvents = opacity < .1 ? 'none' : '';
-  });
   backgroundFrame = false;
 }
 function scheduleChapterBackground() {
