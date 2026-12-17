@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>我能成為下個周子瑜嗎？｜海選前夕</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* ========================================
+           基本設定
+           ======================================== */
+
+        body.gg-demo {
+
+            margin: 0;
+            padding: 0;
+
+            background: #000;
+
+            overflow-x: clip;
+        }
+
+        .gg-story,
+        .gg-story * {
+
+            box-sizing: border-box;
+        }
+
+        .gg-story {
+
+            --gg-font:
+                "Noto Sans TC",
+                "PingFang TC",
+                "Microsoft JhengHei",
+                sans-serif;
+
+            --gg-white: #ffffff;
+
+            --gg-yellow: #FFE487;
+
+            --gg-size: clamp(17px, 1.3vw, 22px);
+
+            --gg-large: clamp(23px, 1.85vw, 32px);
+
+            position: relative;
+
+            width: 100%;
+
+            background: #000;
+
+            color: var(--gg-white);
+
+            font-family: var(--gg-font);
+
+            font-weight: 400;
+
+            letter-spacing: 0.04em;
+
+            -webkit-font-smoothing: antialiased;
+
+            isolation: isolate;
+        }
+
+        .gg-story p,
+        .gg-story span,
+        .gg-story div {
+
+            font-family: var(--gg-font);
+
+            font-weight: 400;
+        }
+
+        .gg-story p {
+
+            margin: 0;
+
+            padding: 0;
+        }
+
+        .gg-story img {
+
+            display: block;
+
+            max-width: none;
+
+            user-select: none;
+
+            pointer-events: none;
+        }
+
+
+        /* ========================================
+           前三幕連續圖片
+           ======================================== */
+
+        .gg-sequence {
+
+            position: relative;
+
+            width: 100%;
+
+            background: #000;
+        }
+
+        .gg-sequence-sticky {
+
+            position: sticky;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100vh;
+            height: 100svh;
+
+            overflow: hidden;
+
+            background: #000;
+        }
+
+        .gg-scene {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            background: #000;
+        }
+
+
+        /* ========================================
+           背景圖片
+           ======================================== */
+
+        .gg-background {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            z-index: 1;
+
+            overflow: hidden;
+        }
+
+        .gg-background img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+        }
+
+
+        /* ========================================
+           圖片亮度
+           ======================================== */
+
+        .gg-fly .gg-background img {
+
+            filter:
+                brightness(0.58)
+                saturate(0.85);
+        }
+
+        .gg-pen .gg-background img {
+
+            filter:
+                brightness(0.40)
+                saturate(0.80);
+        }
+
+        .gg-walk .gg-background img {
+
+            filter:
+                brightness(0.55)
+                saturate(0.85);
+        }
+
+
+        /* ========================================
+           深色漸層
+           ======================================== */
+
+        .gg-shade {
+
+            position: absolute;
+
+            inset: 0;
+
+            z-index: 2;
+
+            pointer-events: none;
+        }
+
+        .gg-fly .gg-shade {
+
+            background:
+
+                linear-gradient(
+                    to top,
+                    rgba(0,0,0,0.67),
+                    rgba(0,0,0,0.20) 45%,
+                    transparent 85%
+                ),
+
+                linear-gradient(
+                    to right,
+                    rgba(0,0,0,0.25),
+                    transparent 85%
+                );
+        }
+
+        .gg-pen .gg-shade {
+
+            background:
+
+                radial-gradient(
+                    ellipse at center,
+                    rgba(0,0,0,0.14),
+                    rgba(0,0,0,0.48)
+                );
+        }
+
+        .gg-walk .gg-shade {
+
+            background:
+
+                linear-gradient(
+                    to bottom,
+                    rgba(0,0,0,0.50),
+                    transparent 80%
+                ),
+
+                linear-gradient(
+                    to left,
+                    rgba(0,0,0,0.36),
+                    transparent 85%
+                );
+        }
+
+
+        /* ========================================
+           共用文字設定
+           ======================================== */
+
+        .gg-text {
+
+            position: absolute;
+
+            z-index: 5;
+
+            opacity: 0;
+
+            font-family: var(--gg-font);
+
+            font-size: var(--gg-size);
+
+            font-weight: 400;
+
+            line-height: 2.1;
+
+            letter-spacing: 0.04em;
+
+            color: #fff;
+
+            text-shadow:
+                0 2px 8px rgba(0,0,0,0.6);
+
+            will-change: opacity;
+
+            pointer-events: none;
+        }
+
+        .gg-text p {
+
+            font-family: var(--gg-font);
+
+            font-weight: 400;
+
+            line-break: strict;
+
+            overflow-wrap: break-word;
+        }
+
+
+        /* ========================================
+           左下角文字
+           ======================================== */
+
+        .gg-left-bottom {
+
+            left: 7vw;
+
+            bottom: 11vh;
+
+            width: min(80vw, 1120px);
+
+            text-align: left;
+        }
+
+        .gg-family {
+
+            width: min(82vw, 1200px);
+
+            text-align: left;
+        }
+
+
+        /* ========================================
+           右上角文字
+           ======================================== */
+
+        .gg-right-top {
+
+            top: 11vh;
+
+            right: 7vw;
+
+            width: min(46vw, 660px);
+
+            text-align: justify;
+        }
+
+
+        /* ========================================
+           中間文字
+           ======================================== */
+
+        .gg-center {
+
+            inset: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 0 5vw;
+
+            text-align: center;
+        }
+
+        .gg-normal p {
+
+            width: min(100%, 760px);
+
+            text-align: justify;
+
+            line-height: 2.1;
+
+            letter-spacing: 0.04em;
+        }
+
+        .gg-study-intro p {
+
+            width: min(100%, 1100px);
+
+            text-align: left;
+
+            line-height: 2.1;
+        }
+
+
+        /* ========================================
+           大字引言
+           ======================================== */
+
+        .gg-quote {
+
+            font-size: var(--gg-large);
+
+            font-weight: 400;
+
+            line-height: 2;
+
+            letter-spacing: 0.045em;
+
+            text-align: center;
+        }
+
+        .gg-quote p {
+
+            width: 100%;
+
+            max-width: 1500px;
+
+            text-align: center;
+
+            text-wrap: balance;
+        }
+
+        .gg-quote-long {
+
+            font-size: clamp(18px, 1.69vw, 29px);
+
+            letter-spacing: 0.04em;
+        }
+
+        .gg-quote-last {
+
+            font-size: clamp(20px, 1.85vw, 32px);
+
+            letter-spacing: 0.045em;
+        }
+
+
+        /* ========================================
+           黃色引言
+           ======================================== */
+
+        .gg-yellow,
+        .gg-yellow p {
+
+            color: var(--gg-yellow);
+
+            font-weight: 400;
+
+            text-shadow:
+                0 2px 10px rgba(0,0,0,0.75);
+        }
+
+
+        /* ========================================
+           漫畫及黑色過場共用區域
+           ======================================== */
+
+        .gg-comic {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 950vh;
+            height: 950svh;
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #000;
+        }
+
+        .gg-comic-sticky {
+
+            position: sticky;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100vh;
+            height: 100svh;
+
+            overflow: hidden;
+
+            background: #000;
+
+            isolation: isolate;
+        }
+
+
+        /* ========================================
+           全黑畫面過場文字
+           ======================================== */
+
+        .gg-comic-intro {
+
+            position: absolute;
+
+            inset: 0;
+
+            z-index: 20;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 0 7vw;
+
+            color: #fff;
+
+            font-size: clamp(23px, 2vw, 34px);
+
+            font-family: var(--gg-font);
+
+            font-weight: 400;
+
+            letter-spacing: 0.06em;
+
+            line-height: 2;
+
+            text-align: center;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            will-change: opacity;
+        }
+
+
+        /* ========================================
+           三張漫畫共用設定
+           ======================================== */
+
+        .gg-panel {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            background: #000;
+
+            will-change: transform, opacity;
+        }
+
+        .gg-panel img {
+
+            position: absolute;
+
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            filter:
+                brightness(0.84)
+                saturate(0.94);
+        }
+
+
+        /* ========================================
+           第一張漫畫：關關
+           原地淡入
+           ======================================== */
+
+        .gg-panel-guanguan {
+
+            z-index: 2;
+
+            opacity: 0;
+        }
+
+        .gg-panel-guanguan img {
+
+            inset: 0;
+
+            object-position: center center;
+
+            transform: scale(1.045);
+        }
+
+
+        /* ========================================
+           第二張漫畫：Angel
+           ======================================== */
+
+        .gg-panel-angel {
+
+            z-index: 3;
+
+            transform: translate3d(0,100%,0);
+        }
+
+        .gg-panel-angel img {
+
+            width: 104%;
+
+            height: 120%;
+
+            left: -2%;
+
+            top: -5%;
+
+            object-position: center 43%;
+        }
+
+
+        /* ========================================
+           第三張漫畫：Tilyah
+
+           斜向分格
+           左側較低，右側較高
+           ======================================== */
+
+        .gg-panel-tilyah {
+
+            z-index: 4;
+
+            transform: translate3d(0,100%,0);
+
+            clip-path: polygon(
+                0% 12%,
+                100% 0%,
+                100% 100%,
+                0% 100%
+            );
+        }
+
+        .gg-panel-tilyah img {
+
+            width: 106%;
+
+            height: 128%;
+
+            left: -3%;
+
+            top: -23%;
+
+            object-position: center center;
+        }
+
+
+        /* ========================================
+           漫畫斜向交界線
+           ======================================== */
+
+        .gg-comic-divider {
+
+            position: absolute;
+
+            inset: 0;
+
+            z-index: 6;
+
+            width: 100%;
+
+            height: 100%;
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            background: #17131b;
+
+            clip-path: polygon(
+                0% 11.6%,
+                100% 0%,
+                100% 0.55%,
+                0% 12.15%
+            );
+
+            will-change: transform, opacity;
+        }
+
+
+        /* ========================================
+           漫畫文字
+           黑色透明底
+           ======================================== */
+
+        .gg-comic-caption {
+
+            position: absolute;
+
+            z-index: 10;
+
+            width: min(40vw, 580px);
+
+            padding: 32px 38px;
+
+            background: rgba(0,0,0,0.66);
+
+            color: #fff;
+
+            font-family: var(--gg-font);
+
+            font-size: clamp(17px, 1.25vw, 21px);
+
+            font-weight: 400;
+
+            line-height: 2.1;
+
+            letter-spacing: 0.04em;
+
+            text-align: justify;
+
+            opacity: 0;
+
+            will-change: opacity;
+
+            pointer-events: none;
+        }
+
+        .gg-comic-caption p {
+
+            color: #fff;
+
+            font-family: var(--gg-font);
+
+            font-weight: 400;
+
+            line-break: strict;
+
+            overflow-wrap: break-word;
+        }
+
+
+        /* 關關文字位置 */
+
+        .gg-caption-guanguan {
+
+            right: 6vw;
+
+            bottom: 10vh;
+        }
+
+
+        /* Angel 文字位置 */
+
+        .gg-caption-angel-one,
+        .gg-caption-angel-two {
+
+            left: 6vw;
+
+            bottom: 10vh;
+
+            width: min(43vw, 620px);
+        }
+
+
+        /* Tilyah 文字位置 */
+
+        .gg-caption-tilyah {
+
+            right: 6vw;
+
+            bottom: 10vh;
+        }
+
+
+        /* ========================================
+           最後淡黑
+           ======================================== */
+
+        .gg-comic-end {
+
+            position: absolute;
+
+            inset: 0;
+
+            background: #000;
+
+            opacity: 0;
+
+            z-index: 15;
+
+            pointer-events: none;
+
+            will-change: opacity;
+        }
+
+
+        /* ========================================
+           手機版 RWD
+           ======================================== */
+
+        @media screen and (max-width: 768px) {
+
+            .gg-story {
+
+                --gg-size:
+                    clamp(16px, 4.2vw, 19px);
+
+                --gg-large:
+                    clamp(21px, 5.5vw, 28px);
+            }
+
+            .gg-text {
+
+                line-height: 1.95;
+
+                letter-spacing: 0.035em;
+            }
+
+
+            /* 手機解除強制斷行 */
+
+            .gg-desktop-break {
+
+                display: none;
+            }
+
+
+            /* 左下角 */
+
+            .gg-left-bottom,
+            .gg-family {
+
+                left: 7vw;
+
+                right: 7vw;
+
+                bottom: 10svh;
+
+                width: auto;
+
+                text-align: left;
+            }
+
+
+            /* 右上角 */
+
+            .gg-right-top {
+
+                top: 10svh;
+
+                left: 7vw;
+
+                right: 7vw;
+
+                width: auto;
+            }
+
+
+            /* 中間文字 */
+
+            .gg-center {
+
+                padding: 0 8vw;
+            }
+
+            .gg-normal p,
+            .gg-study-intro p {
+
+                width: 100%;
+
+                line-height: 2;
+
+                letter-spacing: 0.035em;
+
+                text-align: justify;
+            }
+
+
+            /* 引言 */
+
+            .gg-quote {
+
+                line-height: 1.95;
+
+                letter-spacing: 0.04em;
+            }
+
+            .gg-quote-long {
+
+                font-size:
+                    clamp(19px, 5vw, 25px);
+            }
+
+            .gg-quote-last {
+
+                font-size:
+                    clamp(21px, 5.5vw, 28px);
+            }
+
+
+            /* 過場文字 */
+
+            .gg-comic-intro {
+
+                font-size:
+                    clamp(20px, 5vw, 27px);
+
+                letter-spacing: 0.05em;
+
+                padding: 0 8vw;
+
+                text-wrap: balance;
+            }
+
+
+            /* 漫畫滾動距離 */
+
+            .gg-comic {
+
+                height: 1000svh;
+            }
+
+
+            /* 漫畫文字 */
+
+            .gg-comic-caption {
+
+                left: 5vw;
+
+                right: 5vw;
+
+                bottom: 7svh;
+
+                width: auto;
+
+                padding: 21px 24px;
+
+                font-size:
+                    clamp(15px, 4vw, 18px);
+
+                font-weight: 400;
+
+                line-height: 1.9;
+
+                letter-spacing: 0.035em;
+
+                text-align: justify;
+
+                background:
+                    rgba(0,0,0,0.70);
+            }
+
+
+            /* 手機漫畫焦點 */
+
+            .gg-panel-guanguan img {
+
+                object-position: 53% center;
+            }
+
+            .gg-panel-angel img {
+
+                object-position: 40% center;
+            }
+
+            .gg-panel-tilyah img {
+
+                object-position: 58% center;
+            }
+
+        }
+
+
+        /* ========================================
+           橫放手機及小螢幕
+           ======================================== */
+
+        @media screen and (max-height: 550px) {
+
+            .gg-story {
+
+                --gg-size: 15px;
+
+                --gg-large: 20px;
+            }
+
+            .gg-text {
+
+                line-height: 1.6;
+            }
+
+            .gg-left-bottom,
+            .gg-family,
+            .gg-right-top {
+
+                width: 86vw;
+
+                left: 7vw;
+
+                right: auto;
+            }
+
+            .gg-normal p,
+            .gg-study-intro p {
+
+                line-height: 1.7;
+            }
+
+            .gg-comic-caption {
+
+                width: 86vw;
+
+                left: 7vw;
+
+                right: auto;
+
+                bottom: 6vh;
+
+                padding: 14px 20px;
+
+                font-size: 14px;
+
+                line-height: 1.65;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="gg-demo">
+
+
+    <main class="gg-story">
+
+
+        <!-- ======================================
+             前三幕連續圖片區域
+             ====================================== -->
+
+        <div class="gg-sequence">
+
+            <div class="gg-sequence-sticky">
+
+
+                <!-- ==============================
+                     第一幕：飛
+                     ============================== -->
+
+                <section class="gg-scene gg-fly"
+                         data-prefix="飛"
+                         data-count="19"
+                         data-ext="png"
+                         data-duration="400">
+
+                    <div class="gg-background">
+
+                        <img
+                            class="gg-frame"
+                            src="飛1.png"
+                            alt="">
+
+                    </div>
+
+                    <div class="gg-shade"></div>
+
+
+                    <!-- 第一段 -->
+
+                    <div class="gg-text gg-left-bottom"
+                         data-start="0.02"
+                         data-end="0.34">
+
+                        <p>
+                            對年紀尚小的追夢者來說，無論是尋找課程、整理資訊，<br class="gg-desktop-break">或者是前往外地參加試鏡，往往仰賴家長的時間和經濟支持。
+                        </p>
+
+                    </div>
+
+
+                    <!-- 第二段 -->
+
+                    <div class="gg-text gg-left-bottom"
+                         data-start="0.34"
+                         data-end="0.66">
+
+                        <p>
+                            陪伴與支持不只體現於提供資源。當孩子因練習、試鏡結果受挫，<br class="gg-desktop-break">家長的回應也可能成為他們評價這趟旅程的依據。
+                        </p>
+
+                    </div>
+
+
+                    <!-- 第三段 -->
+
+                    <div class="gg-text gg-left-bottom gg-family"
+                         data-start="0.66"
+                         data-end="1">
+
+                        <p>
+                            關關的家人對關關的夢想並不抵觸，不但支持他追逐夢想、做想做的事，<br class="gg-desktop-break">更在過程中陪伴關關參與徵選。然而，雖有家人支持，關關仍屢次徵選無果。
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==============================
+                     第二幕：筆
+                     ============================== -->
+
+                <section class="gg-scene gg-pen"
+                         data-prefix="筆"
+                         data-count="11"
+                         data-ext="jpg"
+                         data-duration="440">
+
+                    <div class="gg-background">
+
+                        <img
+                            class="gg-frame"
+                            src="筆1.jpg"
+                            alt="">
+
+                    </div>
+
+                    <div class="gg-shade"></div>
+
+
+                    <!-- 第一段 -->
+
+                    <div class="gg-text gg-center gg-normal gg-study-intro"
+                         data-start="0.015"
+                         data-end="0.32">
+
+                        <p>
+                            在關關看來，家人對自己最大的期待就是好好讀書。雖然看好關關的歌喉，但對父母親而言，<br class="gg-desktop-break">一方面擔心路途上受壞公司所傷害，另一方面，也不希望關關放下學業。
+                        </p>
+
+                    </div>
+
+
+                    <!-- 黃色引言一 -->
+
+                    <div class="gg-text gg-center gg-quote gg-yellow"
+                         data-start="0.32"
+                         data-end="0.52">
+
+                        <p>
+                            「他們問我要不要就放棄這條路，好好去讀書。」
+                        </p>
+
+                    </div>
+
+
+                    <!-- 黃色引言二 -->
+
+                    <div class="gg-text gg-center gg-quote gg-quote-long gg-yellow"
+                         data-start="0.52"
+                         data-end="0.76">
+
+                        <p>
+                            「他們可能就是覺得我做不到，我也覺得我做不到，因為去韓國真的太難了。」
+                        </p>
+
+                    </div>
+
+
+                    <!-- 黃色引言三 -->
+
+                    <div class="gg-text gg-center gg-quote gg-quote-last gg-yellow"
+                         data-start="0.76"
+                         data-end="1">
+
+                        <p>
+                            「但我就是不想放棄，我不想錯過任何一個機會，我相信奇蹟。」
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==============================
+                     第三幕：走
+                     ============================== -->
+
+                <section class="gg-scene gg-walk"
+                         data-prefix="走"
+                         data-count="15"
+                         data-ext="jpg"
+                         data-duration="520">
+
+                    <div class="gg-background">
+
+                        <img
+                            class="gg-frame"
+                            src="走1.jpg"
+                            alt="">
+
+                    </div>
+
+                    <div class="gg-shade"></div>
+
+
+                    <!-- 第一段 -->
+
+                    <div class="gg-text gg-right-top"
+                         data-start="0.01"
+                         data-end="0.24">
+
+                        <p>
+                            關關的爸媽以前陪她跑過好幾次海選。現在再談起徵選，話題已經從去哪裡試鏡，談到了如果真的有人拿出合約，她該怎麼辦。
+                        </p>
+
+                    </div>
+
+
+                    <!-- 第二段 -->
+
+                    <div class="gg-text gg-right-top"
+                         data-start="0.24"
+                         data-end="0.55">
+
+                        <p>
+                            關關說，自己先前曾遇過她認為「不正當的公司」——簽約的地點很狹窄，老闆的說詞也讓他們起了疑心，於是回家搜索了這間公司，才驚覺他們來歷不明，而關關離簽約給他們的危險就只差最後一步。這個經驗讓關關認知到，夢想固然令人嚮往，但過程中潛藏的危機更不能忽視。
+                        </p>
+
+                    </div>
+
+
+                    <!-- 中間大字 -->
+
+                    <div class="gg-text gg-center gg-quote"
+                         data-start="0.55"
+                         data-end="0.73">
+
+                        <p>
+                            關關想了想，答得直接：「我就會說，想試一次。」
+                        </p>
+
+                    </div>
+
+
+                    <!-- 最後一段 -->
+
+                    <div class="gg-text gg-center gg-normal"
+                         data-start="0.73"
+                         data-end="1">
+
+                        <p>
+                            關關大概知道，大人擔心的往往是另一回事——爸媽一想到「簽約」兩個字，一定有滿溢出來的擔憂等著她去一一撫平。但對關關而言，已經跌倒過好幾次，只要還有人願意多看一眼她的表演，對她來說就是非抓緊不可的機會。
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ======================================
+             第四幕
+             黑色過場＋全螢幕漫畫
+             ====================================== -->
+
+        <section class="gg-comic">
+
+            <div class="gg-comic-sticky">
+
+
+                <!-- 黑底過場文字 -->
+
+                <div class="gg-comic-intro">
+
+                    <p>
+                        同樣是海選前夕，三人的心情很不一樣。
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     第一張漫畫：關關
+                     ================================== -->
+
+                <div class="gg-panel gg-panel-guanguan">
+
+                    <img
+                        src="關關.png"
+                        alt="海選前反覆練習的關關">
+
+                </div>
+
+
+                <!-- ==================================
+                     第二張漫畫：Angel
+                     ================================== -->
+
+                <div class="gg-panel gg-panel-angel">
+
+                    <img
+                        src="Angel.png"
+                        alt="Angel在學校使用投幣式電話">
+
+                </div>
+
+
+                <!-- ==================================
+                     第三張漫畫：Tilyah
+                     ================================== -->
+
+                <div class="gg-panel gg-panel-tilyah">
+
+                    <img
+                        src="Tilyah.png"
+                        alt="海選前夕的Tilyah">
+
+                </div>
+
+
+                <!-- 漫畫斜線 -->
+
+                <div class="gg-comic-divider"></div>
+
+
+                <!-- ==================================
+                     關關的文字
+                     ================================== -->
+
+                <div class="gg-comic-caption gg-caption-guanguan">
+
+                    <p>
+                        十七歲的關關在海選前選擇重複練習。「希望自己穩穩地就好。」她說，雖然心情緊張但也期待著隔天會發生的事。她不願想太遠：「能過一關是一關。」她告訴我們。
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     Angel 第一段
+                     ================================== -->
+
+                <div class="gg-comic-caption gg-caption-angel-one">
+
+                    <p>
+                        海選前一天，Angel 則是還在學校上課。因為校方規定要收手機，她得靠投幣式電話打給媽媽，問隔天能不能請假，參加線上面試，但是時間很趕，因為隔天上午還有課。媽媽原本問她，要不要乾脆整天請假，但 Angel 想了想，覺得上午的課還是該上，最後才安排成滿檔的行程。
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     Angel 第二段
+                     ================================== -->
+
+                <div class="gg-comic-caption gg-caption-angel-two">
+
+                    <p>
+                        而被問到對選拔有什麼想像或期待，Angel 告訴我們說其實沒有。「我覺得我準備得不是很充分。」她的時間大多花在上課，準備的時間實在太少，心裡反而忐忑。
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     Tilyah 的文字
+                     ================================== -->
+
+                <div class="gg-comic-caption gg-caption-tilyah">
+
+                    <p>
+                        而十二歲的 Tilyah 反而平靜。媽媽說，Tilyah 在試鏡前一晚不會緊張或失眠，因為母女每天都會聊天。在試鏡前一天，媽媽通常不再安排訓練，而是讓她早早睡覺。
+                    </p>
+
+                </div>
+
+
+                <!-- 最後畫面淡黑 -->
+
+                <div class="gg-comic-end"></div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         JavaScript
+         ========================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+            const story =
+                document.querySelector(".gg-story");
+
+            if (!story) return;
+
+            const sequence =
+                story.querySelector(".gg-sequence");
+
+            const sticky =
+                story.querySelector(".gg-sequence-sticky");
+
+
+            /* ======================================
+               基本工具
+               ====================================== */
+
+            function clamp(value, min = 0, max = 1) {
+
+                return Math.min(
+
+                    max,
+
+                    Math.max(min, value)
+
+                );
+
+            }
+
+
+            function smoothstep(value) {
+
+                const t = clamp(value);
+
+                return t * t * (3 - 2 * t);
+
+            }
+
+
+            /* 計算特定區間進度 */
+
+            function range(progress, start, end) {
+
+                return smoothstep(
+
+                    (progress - start) / (end - start)
+
+                );
+
+            }
+
+
+            /* ======================================
+               文字透明度
+               ====================================== */
+
+            function getOpacity(progress, start, end) {
+
+                if (
+
+                    progress <= start ||
+
+                    progress >= end
+
+                ) {
+
+                    return 0;
+
+                }
+
+                const duration = end - start;
+
+                const fade = Math.min(
+
+                    duration * 0.15,
+
+                    0.04
+
+                );
+
+                const fadeIn = smoothstep(
+
+                    (progress - start) / fade
+
+                );
+
+                const fadeOut = smoothstep(
+
+                    (end - progress) / fade
+
+                );
+
+                return Math.min(fadeIn, fadeOut);
+
+            }
+
+
+            /* 漫畫文字淡入淡出 */
+
+            function comicOpacity(
+                progress,
+                fadeInStart,
+                fadeInEnd,
+                fadeOutStart,
+                fadeOutEnd
+            ) {
+
+                const fadeIn = range(
+
+                    progress,
+
+                    fadeInStart,
+
+                    fadeInEnd
+
+                );
+
+                const fadeOut = 1 - range(
+
+                    progress,
+
+                    fadeOutStart,
+
+                    fadeOutEnd
+
+                );
+
+                return Math.min(fadeIn, fadeOut);
+
+            }
+
+
+            /* ======================================
+               讀取連續圖片資料
+               ====================================== */
+
+            const scenes = Array.from(
+
+                story.querySelectorAll(".gg-scene")
+
+            ).map(section => {
+
+                const frame =
+                    section.querySelector(".gg-frame");
+
+                const prefix =
+                    section.dataset.prefix || "";
+
+                const count =
+                    Number(section.dataset.count || 0);
+
+                const ext =
+                    section.dataset.ext || "png";
+
+                const duration =
+                    Number(section.dataset.duration || 100);
+
+                const texts = Array.from(
+
+                    section.querySelectorAll(".gg-text")
+
+                ).map(element => ({
+
+                    element,
+
+                    start:
+                        Number(element.dataset.start),
+
+                    end:
+                        Number(element.dataset.end)
+
+                }));
+
+                return {
+
+                    section,
+
+                    frame,
+
+                    prefix,
+
+                    count,
+
+                    ext,
+
+                    duration,
+
+                    texts,
+
+                    frames: [],
+
+                    loaded: false,
+
+                    currentFrame: -1,
+
+                    targetFrame: 0,
+
+                    start: 0,
+
+                    end: 0
+
+                };
+
+            });
+
+
+            /* ======================================
+               計算前面場景長度
+               ====================================== */
+
+            let totalDuration = 0;
+
+            function setupSequence() {
+
+                totalDuration = 0;
+
+                scenes.forEach(scene => {
+
+                    scene.start = totalDuration;
+
+                    totalDuration += scene.duration;
+
+                    scene.end = totalDuration;
+
+                });
+
+                const viewportHeight =
+                    sticky.offsetHeight;
+
+                sequence.style.height =
+
+                    `${viewportHeight *
+                    (1 + totalDuration / 100)}px`;
+
+            }
+
+
+            /* ======================================
+               預載圖片
+               支援 JPG 與 PNG
+               ====================================== */
+
+            function preloadFrames(scene) {
+
+                if (
+
+                    !scene.prefix ||
+
+                    !scene.count ||
+
+                    scene.loaded
+
+                ) {
+
+                    return;
+
+                }
+
+                scene.loaded = true;
+
+                for (let i = 0; i < scene.count; i++) {
+
+                    const img = new Image();
+
+                    img.decoding = "async";
+
+                    scene.frames[i] = img;
+
+                    const fileName =
+                        `${scene.prefix}${i + 1}.${scene.ext}`;
+
+                    img.onload = () => {
+
+                        if (scene.targetFrame === i) {
+
+                            showFrame(scene, i);
+
+                        }
+
+                    };
+
+                    img.onerror = () => {
+
+                        console.warn(
+
+                            "找不到圖片：",
+
+                            fileName
+
+                        );
+
+                    };
+
+                    img.src = fileName;
+
+                }
+
+            }
+
+
+            /* ======================================
+               顯示指定圖片
+               ====================================== */
+
+            function showFrame(scene, index) {
+
+                if (!scene.frame) return;
+
+                if (scene.currentFrame === index) {
+
+                    return;
+
+                }
+
+                const img = scene.frames[index];
+
+                if (
+
+                    !img ||
+
+                    !img.complete ||
+
+                    img.naturalWidth === 0
+
+                ) {
+
+                    return;
+
+                }
+
+                scene.frame.src = img.src;
+
+                scene.currentFrame = index;
+
+            }
+
+
+            /* ======================================
+               更新飛、筆、走
+               ====================================== */
+
+            function updateSequence() {
+
+                const rect =
+                    sequence.getBoundingClientRect();
+
+                const viewportHeight =
+                    sticky.offsetHeight;
+
+                const distance =
+                    rect.height - viewportHeight;
+
+                if (distance <= 0) return;
+
+                const overallProgress = clamp(
+
+                    -rect.top / distance
+
+                );
+
+                const currentTime =
+                    overallProgress * totalDuration;
+
+
+                scenes.forEach((scene, index) => {
+
+                    const localProgress = clamp(
+
+                        (currentTime - scene.start)
+
+                        /
+
+                        scene.duration
+
+                    );
+
+
+                    /* 接近場景時預先載入 */
+
+                    if (
+
+                        currentTime >= scene.start - 150 &&
+
+                        currentTime <= scene.end + 50
+
+                    ) {
+
+                        preloadFrames(scene);
+
+                    }
+
+
+                    /* 場景轉場 */
+
+                    let fadeDistance = 16;
+
+                    if (index === 1 || index === 2) {
+
+                        fadeDistance = 9;
+
+                    }
+
+                    const fadeIn = smoothstep(
+
+                        (currentTime - scene.start)
+
+                        /
+
+                        fadeDistance
+
+                    );
+
+                    const fadeOut = smoothstep(
+
+                        (scene.end - currentTime)
+
+                        /
+
+                        fadeDistance
+
+                    );
+
+                    const sceneOpacity = Math.min(
+
+                        fadeIn,
+
+                        fadeOut
+
+                    );
+
+                    scene.section.style.opacity =
+                        sceneOpacity;
+
+                    scene.section.style.visibility =
+
+                        sceneOpacity > 0
+
+                        ? "visible"
+
+                        : "hidden";
+
+
+                    /* 連續圖片播放 */
+
+                    if (
+
+                        scene.frame &&
+
+                        scene.count > 0 &&
+
+                        scene.loaded
+
+                    ) {
+
+                        const frameProgress = clamp(
+
+                            (localProgress - 0.015)
+
+                            /
+
+                            0.96
+
+                        );
+
+                        const frameIndex = Math.round(
+
+                            frameProgress *
+
+                            (scene.count - 1)
+
+                        );
+
+                        scene.targetFrame = frameIndex;
+
+                        showFrame(scene, frameIndex);
+
+                    }
+
+
+                    /* 文字原地淡入淡出 */
+
+                    scene.texts.forEach(text => {
+
+                        text.element.style.opacity =
+
+                            getOpacity(
+
+                                localProgress,
+
+                                text.start,
+
+                                text.end
+
+                            );
+
+                    });
+
+                });
+
+            }
+
+
+            /* ======================================
+               漫畫區域元素
+               ====================================== */
+
+            const comic =
+                story.querySelector(".gg-comic");
+
+            const comicSticky =
+                story.querySelector(".gg-comic-sticky");
+
+            const intro =
+                story.querySelector(".gg-comic-intro");
+
+            const guanguan =
+                story.querySelector(".gg-panel-guanguan");
+
+            const angel =
+                story.querySelector(".gg-panel-angel");
+
+            const tilyah =
+                story.querySelector(".gg-panel-tilyah");
+
+            const divider =
+                story.querySelector(".gg-comic-divider");
+
+            const captionGuanguan =
+                story.querySelector(".gg-caption-guanguan");
+
+            const captionAngelOne =
+                story.querySelector(".gg-caption-angel-one");
+
+            const captionAngelTwo =
+                story.querySelector(".gg-caption-angel-two");
+
+            const captionTilyah =
+                story.querySelector(".gg-caption-tilyah");
+
+            const comicEnd =
+                story.querySelector(".gg-comic-end");
+
+
+            /* ======================================
+               漫畫動畫
+               ====================================== */
+
+            function updateComic() {
+
+    const rect =
+        comic.getBoundingClientRect();
+
+    const viewportHeight =
+        comicSticky.offsetHeight;
+
+    const distance =
+        rect.height - viewportHeight;
+
+    if (distance <= 0) return;
+
+    const progress = clamp(
+        -rect.top / distance
+    );
+
+
+    /* ==================================
+       黑底過場文字
+       ================================== */
+
+    intro.style.opacity = comicOpacity(
+        progress,
+        0.005,
+        0.035,
+        0.095,
+        0.145
+    );
+
+
+    /* ==================================
+       關關圖片原地淡入
+       ================================== */
+
+    guanguan.style.opacity = range(
+        progress,
+        0.11,
+        0.21
+    );
+
+    guanguan.style.transform =
+        "translate3d(0,0,0)";
+
+
+    /* ==================================
+       關關文字
+       ================================== */
+
+    captionGuanguan.style.opacity =
+        comicOpacity(
+            progress,
+            0.20,
+            0.23,
+            0.325,
+            0.355
+        );
+
+
+    /* ==================================
+       關關 → Angel
+       斜線漫畫轉場
+       ================================== */
+
+    const angelMove = range(
+        progress,
+        0.355,
+        0.465
+    );
+
+    angel.style.transform =
+        "translate3d(0,0,0)";
+
+    const angelLeft =
+        112 * (1 - angelMove);
+
+    const angelRight =
+        100 * (1 - angelMove);
+
+    angel.style.clipPath =
+        `polygon(
+            0% ${angelLeft}%,
+            100% ${angelRight}%,
+            100% 100%,
+            0% 100%
+        )`;
+
+
+    /* ==================================
+       Angel 第一段文字
+       ================================== */
+
+    captionAngelOne.style.opacity =
+        comicOpacity(
+            progress,
+            0.465,
+            0.49,
+            0.58,
+            0.605
+        );
+
+
+    /* ==================================
+       Angel 第二段文字
+       ================================== */
+
+    captionAngelTwo.style.opacity =
+        comicOpacity(
+            progress,
+            0.605,
+            0.63,
+            0.705,
+            0.73
+        );
+
+
+    /* ==================================
+       Angel → Tilyah
+       斜線漫畫轉場
+       ================================== */
+
+    const tilyahMove = range(
+        progress,
+        0.73,
+        0.845
+    );
+
+    tilyah.style.transform =
+        "translate3d(0,0,0)";
+
+    const tilyahLeft =
+        112 * (1 - tilyahMove);
+
+    const tilyahRight =
+        100 * (1 - tilyahMove);
+
+    tilyah.style.clipPath =
+        `polygon(
+            0% ${tilyahLeft}%,
+            100% ${tilyahRight}%,
+            100% 100%,
+            0% 100%
+        )`;
+
+
+    /* ==================================
+       共用漫畫黑色斜線
+       ================================== */
+
+    let leftEdge = 0;
+    let rightEdge = 0;
+    let showDivider = false;
+
+
+    /* 關關接 Angel */
+
+    if (angelMove > 0 && angelMove < 1) {
+
+        leftEdge = angelLeft;
+
+        rightEdge = angelRight;
+
+        showDivider = true;
+
+    }
+
+
+    /* Angel 接 Tilyah */
+
+    else if (tilyahMove > 0 && tilyahMove < 1) {
+
+        leftEdge = tilyahLeft;
+
+        rightEdge = tilyahRight;
+
+        showDivider = true;
+
+    }
+
+
+    /* 黑色細線 */
+
+    if (showDivider) {
+
+        divider.style.clipPath =
+            `polygon(
+                0% ${leftEdge - 0.25}%,
+                100% ${rightEdge - 0.25}%,
+                100% ${rightEdge + 0.25}%,
+                0% ${leftEdge + 0.25}%
+            )`;
+
+        divider.style.opacity = "1";
+
+    } else {
+
+        divider.style.opacity = "0";
+
+    }
+
+
+    /* ==================================
+       Tilyah 文字
+       ================================== */
+
+    captionTilyah.style.opacity =
+        comicOpacity(
+            progress,
+            0.845,
+            0.87,
+            0.945,
+            0.97
+        );
+
+
+    /* ==================================
+       最後畫面淡黑
+       ================================== */
+
+    comicEnd.style.opacity = range(
+        progress,
+        0.96,
+        1
+    );
+
+}
+
+
+            /* ======================================
+               電腦版引言維持一行
+               ====================================== */
+
+            function fitQuotes() {
+
+                const quotes =
+                    story.querySelectorAll(".gg-quote p");
+
+                quotes.forEach(quote => {
+
+                    quote.style.fontSize = "";
+
+                    quote.style.whiteSpace = "";
+
+                    if (window.innerWidth <= 768) {
+
+                        return;
+
+                    }
+
+                    let size = parseFloat(
+
+                        getComputedStyle(quote).fontSize
+
+                    );
+
+                    quote.style.whiteSpace = "nowrap";
+
+                    while (
+
+                        quote.scrollWidth >
+                        quote.clientWidth &&
+
+                        size > 17
+
+                    ) {
+
+                        size -= 0.5;
+
+                        quote.style.fontSize =
+                            `${size}px`;
+
+                    }
+
+                    if (
+
+                        quote.scrollWidth >
+                        quote.clientWidth
+
+                    ) {
+
+                        quote.style.whiteSpace = "normal";
+
+                    }
+
+                });
+
+            }
+
+
+            /* ======================================
+               指定斷句設定
+               ====================================== */
+
+            function fitDesktopLines() {
+
+                const paragraphs =
+                    story.querySelectorAll(
+
+                        ".gg-left-bottom p, .gg-study-intro p"
+
+                    );
+
+                paragraphs.forEach(paragraph => {
+
+                    paragraph.style.fontSize = "";
+
+                    paragraph.style.whiteSpace = "";
+
+                    if (window.innerWidth <= 768) {
+
+                        return;
+
+                    }
+
+                    if (
+
+                        !paragraph.querySelector(
+                            ".gg-desktop-break"
+                        )
+
+                    ) {
+
+                        return;
+
+                    }
+
+                    let size = parseFloat(
+
+                        getComputedStyle(paragraph).fontSize
+
+                    );
+
+                    paragraph.style.whiteSpace = "nowrap";
+
+                    while (
+
+                        paragraph.scrollWidth >
+                        paragraph.clientWidth &&
+
+                        size > 16
+
+                    ) {
+
+                        size -= 0.5;
+
+                        paragraph.style.fontSize =
+                            `${size}px`;
+
+                    }
+
+                    if (
+
+                        paragraph.scrollWidth >
+                        paragraph.clientWidth
+
+                    ) {
+
+                        paragraph.style.whiteSpace = "normal";
+
+                    }
+
+                });
+
+            }
+
+
+            /* ======================================
+               更新所有動畫
+               ====================================== */
+
+            let ticking = false;
+
+            function updateAll() {
+
+                updateSequence();
+
+                updateComic();
+
+                ticking = false;
+
+            }
+
+
+            function requestUpdate() {
+
+                if (!ticking) {
+
+                    ticking = true;
+
+                    requestAnimationFrame(updateAll);
+
+                }
+
+            }
+
+
+            /* ======================================
+               重新計算畫面
+               ====================================== */
+
+            function refreshLayout() {
+
+                setupSequence();
+
+                fitQuotes();
+
+                fitDesktopLines();
+
+                requestUpdate();
+
+            }
+
+
+            /* ======================================
+               滾動監聽
+               ====================================== */
+
+            window.addEventListener(
+
+                "scroll",
+
+                requestUpdate,
+
+                { passive: true }
+
+            );
+
+
+            /* 螢幕尺寸改變 */
+
+            window.addEventListener(
+
+                "resize",
+
+                refreshLayout
+
+            );
+
+
+            /* 網頁載入完成 */
+
+            window.addEventListener(
+
+                "load",
+
+                refreshLayout
+
+            );
+
+
+            window.addEventListener(
+
+                "pageshow",
+
+                refreshLayout
+
+            );
+
+
+            /* 字型載入完成 */
+
+            if (document.fonts) {
+
+                document.fonts.ready.then(() => {
+
+                    refreshLayout();
+
+                });
+
+            }
+
+
+            /* ======================================
+               初始化
+               ====================================== */
+
+            setupSequence();
+
+            preloadFrames(scenes[0]);
+
+            fitQuotes();
+
+            fitDesktopLines();
+
+            updateAll();
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

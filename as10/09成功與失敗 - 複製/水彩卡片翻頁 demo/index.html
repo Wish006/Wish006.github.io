@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水彩卡片翻頁示範</title>
+  <link rel="stylesheet" href="fonts/css/zevheitc_n.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { background: #101b35; }
+    body { margin: 0; font-family: "ZevHeiTC-N Web", "PingFang TC", "Noto Sans TC", sans-serif; color: #faf3f1; }
+    .page { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; padding: clamp(42px, 7vh, 80px) clamp(24px, 5vw, 80px); display: flex; align-items: center; background: #101b35 url('深色水彩背景.png') center / cover no-repeat; }
+    .page--first { z-index: 1; }
+    .page-scene { position: relative; z-index: 2; }
+    .page-scene::after { content: ''; display: block; height: 180vh; }
+    .page--second { box-shadow: 0 -18px 45px #02030c55; background-image: url('深色水彩背景-第二頁.png'); }
+    .page__layout { width: min(100%, 1400px); margin: auto; }
+    .page--first .page__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
+    .page__content { max-width: 600px; }
+    .page--first .page__content { margin-left: clamp(0px, 10vw, 160px); }
+    .page p { font-size: 16px; line-height: 2; letter-spacing: .035em; margin: 0 0 1.5em; }
+    .page p:last-child { margin-bottom: 0; }
+    .page__hero { width: min(100%, 420px); height: auto; justify-self: center; display: block; }
+    .page__image { border: 1px solid #101320; }
+    .tilyah__top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; padding: 0 clamp(0px, 2.5vw, 40px); }
+    .tilyah__lines { color: #f5e6ef; font-size: clamp(19px, 2vw, 27px); line-height: 1.7; letter-spacing: .035em; }
+    .tilyah__lines strong { display: block; }
+    .tilyah__lines strong, .tilyah__primary-content, .page__gallery { opacity: 0; transform: translateY(20px); }
+    .page--second.is-entered .tilyah__lines strong { animation: rise-in .7s ease forwards; }
+    .page--second.is-entered .tilyah__lines strong:nth-child(2) { animation-delay: .7s; }
+    .page--second.is-entered .tilyah__primary-content { animation: rise-in .7s ease 2.7s forwards; }
+    .page--second.is-entered .page__gallery { animation: rise-in .7s ease 3.4s forwards; }
+    @keyframes rise-in { to { opacity: 1; transform: translateY(0); } }
+    .tilyah__text { display: grid; }
+    .tilyah__text > div { grid-area: 1 / 1; }
+    .page--second .tilyah__text p { font-size: 18px; line-height: 1.6; margin-bottom: .8em; }
+    .page--second .tilyah__text p:last-child { margin-bottom: 0; }
+    .tilyah__primary { text-align: justify; }
+    .tilyah__next { opacity: 0; visibility: hidden; color: #f5e6ef; font-weight: 700; width: min(100%, 320px); justify-self: end; align-self: end; }
+    .page__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); width: min(100%, 820px); margin: clamp(40px, 5vh, 60px) 0 0 auto; }
+    .page__gallery img { display: block; width: 100%; height: auto; align-self: start; }
+    .page__gallery-image { position: relative; align-self: start; }
+    .page__gallery-image::after { content: ''; position: absolute; left: 41%; width: 18%; top: 77.5%; height: 5%; background: #f9eadb; }
+    @media (max-width: 600px) {
+      .page { padding: 48px 6%; align-items: flex-start; }
+      .page--first .page__layout, .tilyah__top { grid-template-columns: 1fr; gap: 28px; }
+      .tilyah__top { padding: 0; }
+      .tilyah__next { width: 100%; }
+      .page--first .page__content { margin-left: 0; }
+      .page p { line-height: 1.95; margin-bottom: 1.5em; }
+      .page__hero { width: min(80%, 320px); }
+      .page__gallery { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tilyah__next, .tilyah__primary { transform: none !important; } .tilyah__primary-content, .tilyah__lines strong, .page__gallery { animation-duration: .01s !important; animation-delay: 0s !important; transform: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page page--first" aria-label="關關的故事">
+      <div class="page__layout"><div class="page__content">
+        <p>關關同樣沒為自己設下明確的期限。</p>
+        <p>聊起什麼時候特別想撐下去，她腦海裡浮現的畫面很單純：<br>自己站在舞台上盡情發揮，台下有人舉著手機拍她、為她尖叫。</p>
+        <p>關關原本一心只想往韓國闖，<br>後來覺得，留在臺灣找舞台表演，其實也是條路。<br>在關關的心中，自己真正喜歡的，向來很單純——<br>唱歌、跳舞、彈吉他。</p>
+        <p>就算哪天真得要轉彎，退居幕後、替別人做音樂，又何嘗不是一個選擇。</p>
+      </div><img class="page__hero page__image" src="../色鉛筆圖片/關關01.png" alt="關關練舞的色鉛筆插畫"></div>
+    </section>
+    <div class="page-scene">
+      <section class="page page--second" aria-label="Tilyah 的故事">
+        <div class="page__layout">
+          <div class="tilyah__top">
+            <div class="tilyah__lines"><strong>「我現在就是要當idol!」</strong><strong>「好，你開心就好」</strong></div>
+            <div class="tilyah__text">
+              <div class="tilyah__primary"><div class="tilyah__primary-content">
+                <p>比起等長大後才摸索，對母親Fiona而言，既然女兒現在已經有了喜歡的事，何不陪她努力試試看？如果有一天 Tilyah 不想再當偶像，或是走了一段路後決定轉換方向，她也願意陪女兒尋找其他興趣。</p>
+                <p>Fiona 心裡其實已經想過幾種可能。Tilyah 喜歡做手作，甚至會把手鍊、項鍊和小卡賣給同學。Fiona猜想，Tilyah是有商業頭腦的孩子，將來或許能試著做生意。只不過，這當然無法動搖 Tilyah 。Tilyah現在就是只想當偶像。</p>
+              </div></div>
+              <div class="tilyah__next"><p>「如果哪天真的不行，再找下一個他有興趣想做的事情就好了。</p><p>不然的話，我自己大學畢業的時候，你問我要幹嘛，我怎麼知道？」</p></div>
+            </div>
+          </div>
+          <div class="page__gallery">
+            <img class="page__image" src="../色鉛筆圖片/Tilyah01.png" alt="Tilyah 的色鉛筆插畫一">
+            <div class="page__gallery-image"><img class="page__image" src="../色鉛筆圖片/Tilyah02.png" alt="Tilyah 的色鉛筆插畫二"></div>
+            <img class="page__image" src="../色鉛筆圖片/Tilyah03.png" alt="Tilyah 的色鉛筆插畫三">
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const scene = document.querySelector('.page-scene');
+    const secondPage = scene.querySelector('.page');
+    const primary = document.querySelector('.tilyah__primary');
+    const next = document.querySelector('.tilyah__next');
+    const entrance = new IntersectionObserver((entries, observer) => {
+      if (entries[0].isIntersecting) {
+        secondPage.classList.add('is-entered');
+        observer.disconnect();
+      }
+    }, { threshold: .5 });
+    entrance.observe(secondPage);
+    let pending = false;
+    function update() {
+      pending = false;
+      const distance = Math.max(1, scene.offsetHeight - secondPage.offsetHeight);
+      const progress = Math.max(0, Math.min(1, -scene.getBoundingClientRect().top / distance));
+      const transition = Math.max(0, Math.min(1, (progress - .4) / .45));
+      primary.style.opacity = 1 - transition;
+      primary.style.transform = `translateY(${-20 * transition}px)`;
+      next.style.opacity = transition;
+      next.style.visibility = transition > 0 ? 'visible' : 'hidden';
+    }
+    function scheduleUpdate() {
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+
+  :root {
+    color-scheme: dark;
+    font-family: "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: #000;
+    color: #f8f5ff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { min-width: 0; margin: 0; }
+  .audition-scene {
+    height: 470vh;
+    height: 470svh;
+  }
+  .desktop-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(12px, 3vw, 36px);
+    background: #000;
+  }
+  .desktop {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 1120px);
+    height: min(100%, clamp(450px, 77svh, 700px));
+    overflow: visible;
+    border: 1px solid #a38db359;
+    border-radius: 24px;
+    background: #251e45;
+    box-shadow: 0 24px 80px #0009, inset 0 0 0 1px #ffffff12;
+  }
+  .wallpaper, .wallpaper div { position: absolute; pointer-events: none; }
+  .wallpaper {
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 86% 6%, #d9858d 0, transparent 42%),
+      radial-gradient(ellipse at 21% 41%, #564c8f, transparent 62%),
+      linear-gradient(158deg, #242951 15%, #372955 59%, #1a1839);
+  }
+  .wallpaper div:first-child {
+    width: 122%; height: 89%; left: -49%; top: 44%;
+    transform: rotate(20deg);
+    border-radius: 48%;
+    background: linear-gradient(166deg, #ad7195, #4a3869 28%, #282445 79%);
+    box-shadow: inset 0 1px 2px #f6bec380;
+  }
+  .wallpaper div:last-child {
+    width: 112%; height: 85%; left: 20%; top: 55%;
+    transform: rotate(-23deg);
+    border-radius: 52%;
+    background: linear-gradient(170deg, #edab9f, #af6d8d 20%, #553961 55%, #221e3d 88%);
+    box-shadow: inset 0 1px 2px #ffd2b6b3;
+  }
+  .folder-tile {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    min-width: 0;
+    gap: 11px;
+    text-align: center;
+    line-height: 1.35;
+    font-weight: 650;
+    font-size: .9rem;
+  }
+  .folder-title {
+    padding: 4px 7px;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+  }
+  .folder-icon {
+    --folder-width: 69px;
+    position: relative;
+    display: block;
+    width: var(--folder-width);
+    height: calc(var(--folder-width) * .77);
+    filter: drop-shadow(0 5px 5px #15295844);
+  }
+  .folder-icon::before, .folder-icon::after { content: ""; position: absolute; }
+  .folder-icon::before {
+    inset: 3% 4% 12%;
+    border-radius: 9px;
+    clip-path: polygon(0 0, 34% 0, 47% 17%, 100% 17%, 100% 100%, 0 100%);
+    background: linear-gradient(145deg, #8fbbfd, #4e73c6 55%, #3f55a3);
+  }
+  .folder-icon::after {
+    inset: 24% 0 2%;
+    border-radius: 8px 9px 10px 10px;
+    border: 1px solid #b7d2ff80;
+    background: linear-gradient(153deg, #b8dbff, #84a8f5 56%, #6987de);
+    box-shadow: inset 0 1px 0 #e1edffa8;
+  }
+  .desktop-folder {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 156px;
+    height: max-content;
+    transform: translateY(-3%);
+    text-shadow: 0 2px 8px #22152a;
+  }
+  .desktop-folder .folder-icon { --folder-width: 104px; }
+  .desktop-folder .folder-title { font-size: 1rem; }
+  .folder-tile.is-selected .folder-title { background: #dedcf9; color: #25214a; text-shadow: none; }
+
+  .window {
+    position: absolute;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    border: 1px solid #e9e3f4;
+    border-radius: 17px;
+    overflow: hidden;
+    color: #25213a;
+    background: #fcfbff;
+    color-scheme: light;
+    box-shadow: 0 16px 50px #1b122d80;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px) scale(.97);
+  }
+  .window.is-open { visibility: visible; }
+  .files {
+    inset: 13% 8% 13%;
+    z-index: 1;
+  }
+  .file-bar, .browser-bar {
+    background: #f2eef9;
+    border-bottom: 1px solid #e4ddef;
+    min-width: 0;
+  }
+  .file-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    gap: 12px;
+    padding: 10px 18px;
+  }
+  .file-bar h1 { margin: 0; font-size: .95rem; letter-spacing: .03em; }
+  .file-bar > .magnifier { margin-left: auto; margin-right: 3px; }
+  .lights { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .lights span { display: block; width: 10px; height: 10px; border-radius: 50%; }
+  .lights span:nth-child(1) { background: #eb757e; }
+  .lights span:nth-child(2) { background: #eabb63; }
+  .lights span:nth-child(3) { background: #68bea3; }
+  .file-body { min-height: 0; display: grid; grid-template-columns: minmax(108px, 20%) minmax(0, 1fr); }
+  .file-nav {
+    padding: 17px 12px;
+    background: #f7f4fb;
+    border-right: 1px solid #eee8f5;
+  }
+  .file-nav-label { display: block; color: #5b5272; font-size: .8rem; margin: 0 0 12px 7px; }
+  .file-nav-current {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 7px;
+    background: #ece6f7;
+    border-radius: 7px;
+    font-weight: 650;
+    font-size: .85rem;
+  }
+  .monitor-icon { width: 13px; height: 10px; border: 1.5px solid #6c5b8c; border-radius: 2px; position: relative; }
+  .monitor-icon::after { content: ""; position: absolute; width: 6px; height: 1px; background: #6c5b8c; bottom: -4px; left: 2px; }
+  .file-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+    gap: 16px 9px;
+    padding: clamp(24px, 5vw, 53px) clamp(12px, 4vw, 42px);
+    overflow: auto;
+  }
+  .reader {
+    z-index: 2;
+    color-scheme: dark;
+    border-color: #36333e;
+    background: #000;
+    inset: 19% 5% 8% 13%;
+  }
+  .reader-slot {
+    position: absolute;
+    inset: 19% 5% 8% 13%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .browser-bar {
+    height: 60px;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(16px, 1fr) minmax(0, 430px) minmax(42px, 1fr);
+    background: #19171e;
+    border-color: #36333e;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 18px;
+  }
+  .browser-bar .lights { grid-column: 3; grid-row: 1; justify-self: end; }
+  .address {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border: 1px solid #514c5d;
+    border-radius: 9px;
+    background: #24212b;
+    color: #e3ddea;
+    font-size: .85rem;
+  }
+  .address span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .magnifier {
+    width: 11px; height: 11px;
+    display: inline-block; flex: 0 0 auto;
+    border: 1.5px solid currentColor; border-radius: 50%;
+    position: relative;
+  }
+  .magnifier::after {
+    content: ""; position: absolute; width: 5px; height: 1.5px;
+    bottom: -2px; right: -4px; background: currentColor;
+    transform: rotate(45deg);
+  }
+  .audition-continuation {
+    display: flow-root;
+    background: #000;
+  }
+  .audition-continuation .article {
+    padding-block: clamp(48px, 9svh, 96px);
+  }
+  .audition-continuation .article-with-poster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 320px);
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+    width: min(88%, 1080px);
+  }
+  .audition-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 740px) {
+    .audition-continuation .article-with-poster {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(88%, 41ic);
+    }
+    .audition-poster {
+      justify-self: center;
+      width: min(100%, 320px);
+    }
+  }
+  .audition-ending {
+    background: #000;
+  }
+  .ending-track {
+    height: 325vh;
+    height: 325svh;
+  }
+  .ending-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .ending-studio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+  .ending-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 53%, #0009 0%, #0005 52%, transparent 94%);
+    opacity: 0;
+  }
+  .ending-copy.article {
+    position: relative;
+    padding-block: 0;
+    text-shadow: 0 1px 7px #000;
+  }
+  .ending-copy.article p {
+    margin-bottom: 1.25em;
+  }
+  .ending-copy.article p:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 600px), (max-height: 740px) {
+    .ending-copy.article p {
+      line-height: 1.75;
+      margin-bottom: 1em;
+    }
+  }
+  .article-frame { overflow: hidden; background: #000; }
+  .reader.is-expanded .article-frame { overflow: auto; }
+  .article {
+    width: min(calc(100% - 12%), 41ic);
+    margin-inline: auto;
+    padding-block: clamp(32px, 6vw, 72px);
+    color: #fff;
+    font-family: "ZevHeiTC-N Web", "ZevHeiTC-N Chapter", "PingFang TC", "Noto Sans TC", sans-serif;
+    font-size: 12pt;
+  }
+  .article h2 {
+    margin: 0 0 .95em;
+    text-align: center;
+    line-height: 1.3;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+  }
+  .article p {
+    margin: 0 0 2.25em;
+    line-height: 2;
+    letter-spacing: .035em;
+    text-align: justify;
+    text-justify: inter-character;
+    overflow-wrap: anywhere;
+  }
+  .article p:last-child { margin-bottom: 0; }
+  @media (max-width: 600px) {
+    .article p { line-height: 1.95; margin-bottom: 2.1em; }
+    .article p:last-child { margin-bottom: 0; }
+  }
+  .cursor {
+    position: absolute;
+    z-index: 3;
+    width: 25px;
+    height: 30px;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 2px 3px #23173d82);
+  }
+  .cursor-shape, .cursor-shape::before {
+    position: absolute;
+    clip-path: polygon(3% 0, 97% 62%, 58% 66%, 72% 94%, 50% 100%, 35% 73%, 9% 91%);
+  }
+  .cursor-shape { inset: 0; background: #30234c; }
+  .cursor-shape::before { content: ""; inset: 2px; background: white; }
+  .click-ring {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 0;
+    left: 0;
+    border: 2px solid #ffdfb9;
+    border-radius: 50%;
+    opacity: 0;
+  }
+  @media (max-width: 690px) {
+    .desktop { border-radius: 17px; }
+    .files { inset: 9% 5% 12%; }
+    .reader, .reader-slot { inset: 15% 3% 7% 7%; }
+    .file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .file-grid .folder-icon { --folder-width: 59px; }
+    .browser-bar { padding-inline: 12px; }
+  }
+  @media (max-width: 440px) {
+    .file-body { grid-template-columns: minmax(0, 1fr); }
+    .file-nav { display: none; }
+    .file-grid { padding: 25px 10px; }
+    .file-bar { padding-inline: 12px; }
+    .browser-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+    .address { grid-column: 1; }
+    .browser-bar .lights { grid-column: 2; }
+    .browser-bar .lights { gap: 5px; }
+    .browser-bar .lights span { width: 8px; height: 8px; }
+    .address { padding-inline: 8px; }
+  }
+
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-01.woff2") format("woff2"); unicode-range: U+20, U+30, U+31, U+32, U+36, U+37, U+38, U+41, U+46, U+47, U+4A, U+4D, U+50, U+54, U+59, U+61, U+63, U+65, U+67, U+68, U+69, U+6C, U+6E, U+6F, U+72, U+74, U+76, U+79; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-02.woff2") format("woff2"); unicode-range: U+5ED3; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-03.woff2") format("woff2"); unicode-range: U+76EF; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-04.woff2") format("woff2"); unicode-range: U+9952; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-05.woff2") format("woff2"); unicode-range: U+5F77, U+5F7F; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-06.woff2") format("woff2"); unicode-range: U+7504, U+7A84, U+8D9F, U+8E48; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-07.woff2") format("woff2"); unicode-range: U+5C65, U+64C5; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-08.woff2") format("woff2"); unicode-range: U+64E0, U+7BE9; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-09.woff2") format("woff2"); unicode-range: U+6478, U+65E6, U+820C, U+8ED2, U+9CF4; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-10.woff2") format("woff2"); unicode-range: U+5617, U+5766, U+626E, U+642C, U+6846, U+6C1B, U+8C8C, U+9059; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-11.woff2") format("woff2"); unicode-range: U+4F30, U+52C1, U+52DF, U+5448, U+585E, U+5BE9, U+6717, U+6C89, U+6F38, U+6F5B, U+8DE1, U+9010, U+905E, U+966A; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-12.woff2") format("woff2"); unicode-range: U+5076, U+5531, U+56F0, U+57F9, U+586B, U+59D3, U+63E1, U+6562, U+65C1, U+66DD, U+66FF, U+67D0, U+7C3D, U+89F8, U+9F61; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-13.woff2") format("woff2"); unicode-range: U+4E92, U+4ECD, U+56B4, U+56FA, U+5BDF, U+5C01, U+6311, U+638C, U+6838, U+69CB, U+719F, U+751A, U+7533, U+7A81, U+7DCA, U+7DF4, U+804A, U+805A, U+821E, U+8A13, U+8AB0, U+8AB2, U+8F2A, U+968E; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-14.woff2") format("woff2"); unicode-range: U+5354, U+5FB5, U+6B4C, U+722D, U+79C0, U+7AF9, U+7E23, U+8DD1, U+93E1; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-15.woff2") format("woff2"); unicode-range: U+4E45, U+4F8B, U+505C, U+5207, U+521D, U+525B, U+537B, U+5426, U+54EA, U+5922, U+5957, U+5979, U+5ABD, U+5B69, U+5BC4, U+5F85, U+5FA9, U+600E, U+62DB, U+66FE, U+67B6, U+6A94, U+6B72, U+6B7B, U+6C7A, U+723E, U+73ED, U+773E, U+77F3, U+7B54, U+88DC, U+8A0E, U+8CFD, U+8DF3, U+9047, U+9060, U+9589, U+968A, U+9732, U+9806, U+98DB, U+FF1B; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-16.woff2") format("woff2"); unicode-range: U+4F4E, U+4F4F, U+4F73, U+5236, U+534A, U+5411, U+5931, U+5B98, U+5BA4, U+5BC6, U+5BEB, U+5DEE, U+5E33, U+5E6B, U+5E7E, U+5F62, U+5F80, U+614B, U+623F, U+628A, U+6295, U+63DB, U+64C7, U+6848, U+6A21, U+6B65, U+6B77, U+6BB5, U+6CC1, U+6F14, U+7368, U+773C, U+78BA, U+7B97, U+7D00, U+7D30, U+7D39, U+7E8C, U+7FA4, U+7FD2, U+807D, U+8208, U+8209, U+843D, U+85DD, U+88E1, U+89BA, U+8A31, U+8A66, U+8A72, U+8ABF, U+8B1D, U+8D70, U+8DA3, U+8F03, U+8F15, U+8FA6, U+8FFD, U+900F, U+9069, U+908A, U+9322, U+932F, U+9644, U+9662, U+96A8, U+96C4, U+96E3, U+97D3, U+9805; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-17.woff2") format("woff2"); unicode-range: U+4E26, U+4E9B, U+4EA4, U+4ECB, U+4F55, U+4F9D, U+4FBF, U+505A, U+50CF, U+5143, U+5148, U+5152, U+5169, U+5171, U+5225, U+5247, U+529F, U+5373, U+53BB, U+53C3, U+53D6, U+53D7, U+53EA, U+53F8, U+5404, U+56E0, U+5718, U+578B, U+57FA, U+592A, U+5C11, U+5C55, U+5DF1, U+5E2B, U+5E36, U+5F35, U+5F88, U+5F9E, U+5FC5, U+606F, U+624D, U+6253, U+627E, U+6301, U+6392, U+63A5, U+6539, U+653E, U+6559, U+6574, U+672A, U+67E5, U+6A23, U+6D41, U+6D77, U+6D88, U+6E05, U+7136, U+7167, U+71DF, U+7403, U+76F4, U+7A2E, U+7A7A, U+7BA1, U+7BC0, U+7D04, U+7D44, U+7D66, U+7DE8, U+7E3D, U+8001, U+800C, U+81F3, U+82B1, U+8457, U+85A6, U+88AB, U+88DD, U+89AA, U+89C0, U+8A55, U+8AD6, U+8B93, U+8FD1, U+9001, U+90A3, U+9304, U+9650, U+9664, U+969B, U+9700, U+97F3, U+9A57, U+9EBC; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-18.woff2") format("woff2"); unicode-range: U+300C, U+300D, U+4E3B, U+4E4B, U+4E5F, U+4E86, U+4E8B, U+4E8C, U+4ED6, U+4EE3, U+4EF6, U+4F4D, U+4F7F, U+4F86, U+4FDD, U+4FE1, U+5149, U+5167, U+5176, U+518D, U+5229, U+524D, U+529B, U+52A0, U+5317, U+5408, U+540C, U+540D, U+548C, U+54C1, U+54E1, U+554F, U+55AE, U+56DE, U+5716, U+5831, U+5834, U+5916, U+5929, U+5973, U+597D, U+5982, U+5B78, U+5B89, U+5B8C, U+5B9A, U+5BE6, U+5C08, U+5C0D, U+5C31, U+5DF2, U+5E02, U+5E38, U+5E73, U+5E74, U+5F0F, U+5F71, U+5F8C, U+5F97, U+60F3, U+611F, U+6210, U+6216, U+624B, U+63A8, U+6578, U+6599, U+65B9, U+660E, U+66F4, U+670D, U+671F, U+679C, U+683C, U+689D, U+696D, U+6A5F, U+6B21, U+6C23, U+6C34, U+6C92, U+6CD5, U+6D3B, U+7063, U+7121, U+7247, U+73FE, U+7406, U+7576, U+76EE, U+76F8, U+770B, U+77E5, U+793E, U+7A0B, U+7AD9, U+7B2C, U+7B49, U+7D61, U+7D93, U+7DDA, U+8005, U+806F, U+80FD, U+81EA, U+8207, U+865F, U+8868, U+8981, U+898B, U+8A00, U+8A0A, U+8A2D, U+8A71, U+8AAA, U+8ACB, U+8CC7, U+8D77, U+8DEF, U+8EAB, U+9019, U+901A, U+9023, U+9032, U+904E, U+9053, U+9078, U+9084, U+90E8, U+90FD, U+91CD, U+91D1, U+9577, U+9580, U+9593, U+9762, U+982D, U+984C, U+985E, U+9AD4, U+9AD8, U+9EDE; }
+@font-face { font-family: "ZevHeiTC-N Chapter"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/embedded-font-19.woff2") format("woff2"); unicode-range: U+3001, U+3002, U+4E00, U+4E0A, U+4E0B, U+4E0D, U+4E2D, U+4EBA, U+4EE5, U+4F5C, U+500B, U+5165, U+5168, U+516C, U+51FA, U+5206, U+5230, U+53EF, U+53F0, U+570B, U+5728, U+5730, U+591A, U+5927, U+5B50, U+5BB6, U+5C0F, U+5FC3, U+6211, U+65B0, U+65E5, U+662F, U+6642, U+6700, U+6703, U+6709, U+672C, U+70BA, U+751F, U+7528, U+767C, U+7684, U+7DB2, U+884C, U+958B, U+95DC, U+FF0C; }

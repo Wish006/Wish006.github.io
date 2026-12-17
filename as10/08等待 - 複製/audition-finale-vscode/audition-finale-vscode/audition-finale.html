@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>非公開徵選邀請｜試鏡之後</title>
+<style>html { color-scheme: dark; } body { margin: 0; background: #000; }</style>
+
+<style>
+#audition-finale {
+  --paper-white: #faf6ef;
+  position: relative;
+  height: 1142.8vh;
+  height: 1142.8svh;
+  background: #000;
+  color: var(--paper-white);
+  isolation: isolate;
+  font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+}
+.finale-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: #000;
+}
+.finale-scene, .finale-art, .finale-art img, .finale-shade, .finale-mail {
+  position: absolute;
+  inset: 0;
+}
+.finale-scene, .finale-notification, .finale-hand, .finale-ripple, .finale-copy {
+  opacity: 0;
+}
+.finale-scene {
+  --film-rail: clamp(.7rem, 2vw, 1.8rem);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: #0a0a0a;
+}
+.finale-scene::before, .finale-scene::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--film-rail);
+  background: repeating-linear-gradient(to bottom, transparent 0 10px, #77716b 10px 21px, transparent 21px 32px)
+    center top / 42% 100% no-repeat;
+}
+.finale-scene::before { left: 0; }
+.finale-scene::after { right: 0; }
+.finale-film-run {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(to bottom,
+    #090909 0 3vh, #332e2b 3vh 4vh, #211d1c 4vh 36vh,
+    #2e2926 36vh 59vh, #453b33 59vh 60vh, #090909 60vh 63vh);
+}
+.finale-art {
+  inset-inline: var(--film-rail);
+  margin: 0;
+  border-block: 2px solid #151515;
+}
+.finale-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.finale-art .finale-edge { display: none; }
+.finale-shade {
+  background: radial-gradient(ellipse 60% 30% at center, rgb(0 0 0 / .55) 30%, transparent 100%);
+  opacity: 0;
+}
+.finale-copy {
+  position: relative;
+  width: min(39em, calc(100% - 3.25rem));
+  margin: 0 auto;
+  font-size: 12pt;
+  line-height: 1.9;
+  text-align: justify;
+  text-align-last: center;
+  text-shadow: 0 1px 4px #000, 0 0 14px rgb(0 0 0 / .8);
+}
+.finale-copy p {
+  margin: 0;
+  opacity: 0;
+  line-break: strict;
+  text-wrap: pretty;
+}
+.finale-copy .finale-line-end { white-space: nowrap; }
+.finale-scene .finale-copy {
+  max-width: calc(100% - var(--film-rail) - var(--film-rail) - 1rem);
+}
+.finale-copy p + p { margin-top: .35em; }
+.finale-intro, .finale-explanation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.finale-intro .finale-copy { text-align: center; }
+.finale-intro .finale-copy p { opacity: 1; }
+.finale-intro-details { margin-top: 1em; }
+
+.finale-explanation .finale-copy p + p, .finale-guan .finale-copy p + p { margin-top: 1lh; }
+.finale-mail { pointer-events: none; }
+.finale-notice-wrap {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: min(25rem, calc(100% - 3rem));
+  transform: translate(-50%, -50%);
+}
+.finale-notification {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  box-sizing: border-box;
+  padding: .95rem 1rem;
+  border: 1px solid rgb(255 255 255 / .17);
+  border-radius: 1.15rem;
+  background: #242529;
+  box-shadow: 0 16px 52px rgb(0 0 0 / .46);
+  transform-origin: 50% 50%;
+  font-size: .875rem;
+}
+.finale-envelope {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: .68rem;
+  background: #fff;
+}
+.finale-envelope i {
+  width: 61%;
+  height: 48%;
+  background: linear-gradient(90deg,#4285f4 0 20%,#ea4335 20% 80%,#34a853 80%);
+  clip-path: polygon(0 0, 18% 0, 50% 34%, 82% 0, 100% 0, 100% 100%, 80% 100%, 80% 35%, 50% 68%, 20% 35%, 20% 100%, 0 100%);
+}
+.finale-mail-meta { color: #d0d1d7; display: block; }
+.finale-subject { display: block; margin-top: .1rem; font-size: 1.07rem; }
+.finale-now { color: #c4c4ca; align-self: start; font-size: .76rem; }
+.finale-hand {
+  position: absolute;
+  top: calc(47% + 55px);
+  left: calc(50% + min(6.5rem, 18vw));
+  font: 3.3rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transform-origin: 32% 8%;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / .65));
+}
+.finale-ripple {
+  position: absolute;
+  top: calc(47% + 22px);
+  left: calc(50% + min(6.5rem, 18vw) + .87rem);
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #fff;
+}
+@media (max-aspect-ratio: 5/4) {
+  .finale-art { overflow: hidden; }
+  .finale-art .finale-edge {
+    display: block;
+    filter: blur(16px) brightness(.65);
+    transform: scale(1.12);
+  }
+  .finale-art .finale-image {
+    inset: 0 0 auto;
+    height: 62%;
+    object-fit: contain;
+    mask-image: linear-gradient(180deg, transparent, #000 22% 74%, transparent);
+  }
+  .finale-shade { background: linear-gradient(180deg, transparent 18%, rgb(0 0 0 / .65) 36% 64%, transparent 82%); }
+  .finale-copy { width: min(39em, calc(100% - 2.4rem)); line-height: 1.68; }
+}
+@media (max-height: 520px) {
+  .finale-copy { line-height: 1.55; }
+}
+@media (max-width: 360px) and (max-height: 570px) {
+  .finale-copy { width: calc(100% - 1.5rem); font-size: 11pt; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #audition-finale, .finale-stage, .finale-scene, .finale-mail { height: auto; }
+  .finale-stage, .finale-scene, .finale-mail { position: relative; overflow: visible; }
+  .finale-scene { display: block; background: #000; }
+  .finale-scene::before, .finale-scene::after, .finale-film-run { display: none; }
+  .finale-scene .finale-copy { max-width: none; }
+  .finale-intro {
+    position: relative;
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding-top: 25svh;
+  }
+  .finale-explanation {
+    display: block;
+    position: relative;
+    padding-bottom: 20svh;
+  }
+  .finale-explanation > .finale-copy { padding: 0 0 1.5em; }
+  .finale-mail { display: grid; place-items: center; min-height: 60svh; }
+  .finale-notice-wrap { position: relative; top: auto; left: auto; transform: none; }
+  .finale-notification, .finale-copy, .finale-copy p, .finale-scene { opacity: 1; }
+  .finale-hand, .finale-ripple, .finale-shade { display: none; }
+  .finale-art, .finale-art img, .finale-copy { position: relative; inset: auto; transform: none; }
+  .finale-art .finale-image { height: auto; display: block; mask-image: none; }
+  .finale-art .finale-edge { display: none; }
+  .finale-copy { padding: 1.6rem 0 2.8rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="audition-finale" aria-label="試鏡之後收到的消息">
+  <div class="finale-stage">
+    <div class="finale-mail">
+      <div class="finale-notice-wrap">
+        <div class="finale-notification">
+          <span aria-hidden="true" class="finale-envelope"><i></i></span>
+          <div><span class="finale-mail-meta">Gmail</span><strong class="finale-subject">非公開徵選邀請</strong></div>
+          <span class="finale-now">現在</span>
+        </div>
+      </div>
+      <div class="finale-ripple" aria-hidden="true"></div>
+      <div class="finale-hand" aria-hidden="true">👆🏻</div>
+    </div>
+    <div class="finale-intro">
+      <div class="finale-copy">
+        <p>在漫長的等待過後，關關收到了意想不到的<span class="finale-line-end">消息。</span></p>
+        <div class="finale-intro-details">
+          <p>另一家經紀公司找上她，請她回傳自我<span class="finale-line-end">介紹。</span></p>
+          <p>她猜，可能是上一次的徵選人員推薦<span class="finale-line-end">了她。</span></p>
+          <p>沒想到那場試鏡已經結束了，竟然還有人想再看看她的<span class="finale-line-end">資料。</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="finale-explanation">
+      <div class="finale-copy">
+        <p>這樣的徵選，被稱作「非公開徵選」——經紀公司透過個別邀請，請有興趣進一步了解的人提交資料或參加<span class="finale-line-end">試鏡。</span></p>
+        <p>對在台灣準備試鏡的人來說，接到邀請的途徑各有不同。有些人在舞蹈教室上課，由熟悉他們表現的老師向經紀公司推薦。有些人透過培訓單位安排，得到在台灣試鏡的<span class="finale-line-end">機會。</span><br>也有人像關關一樣，在參加過其他試鏡後，收到另一家經紀公司的<span class="finale-line-end">聯繫。</span></p>
+      </div>
+    </div>
+    <section class="finale-scene finale-guan" aria-label="關關">
+      <figure class="finale-art">
+        <img class="finale-edge" alt="" aria-hidden="true">
+        <img class="finale-image" src="images/guan.webp" alt="長髮的關關站在舞台聚光燈下，前排五位評審背對畫面。">
+      </figure>
+      <div class="finale-shade" aria-hidden="true"></div>
+      <div class="finale-copy">
+        <p>收到邀請後，每個人要做的準備也不一樣。有些公司會先請對方回傳一段自我介紹，了解基本資料和唱跳經驗，再視情況要求補交表演影片或安排試鏡。有些公司則會直接約時間，請受邀者在線上或現場<span class="finale-line-end">表演。</span></p>
+        <p>像關關收到的，就是一則請她回傳自我介紹的訊息。這是她和這家經紀公司的第一次接觸，後續是否會安排試鏡，還要等對方看過資料才<span class="finale-line-end">知道。</span></p>
+        <p>說到那次收到非公開徵選機會的心情，關關記得自己「超級<span class="finale-line-end">開心」。</span></p>
+      </div>
+    </section>
+    <section class="finale-scene" aria-label="Angel">
+      <figure class="finale-art">
+        <img class="finale-edge" alt="" aria-hidden="true">
+        <img class="finale-image" src="images/angel.webp" alt="短髮的 Angel 在家捧著倉鼠，對架在腳架上的手機前鏡頭微笑。">
+      </figure>
+      <div class="finale-shade" aria-hidden="true"></div>
+      <div class="finale-copy">
+        <p>Angel 參加的是韓國電視台 Mnet 為《GIRLS PLANET》舉辦的全球海選。節目預計於 2027 年推出，並開放線上<span class="finale-line-end">報名。</span></p>
+        <p>對 Angel 而言，在多次徵選沒有下文之後，收到二試通知，讓她覺得自己的進步終於有被看見。但二試結束後，她又回到熟悉的<span class="finale-line-end">等待。</span></p>
+      </div>
+    </section>
+    <section class="finale-scene" aria-label="Tilyah">
+      <figure class="finale-art">
+        <img class="finale-edge" alt="" aria-hidden="true">
+        <img class="finale-image" src="images/tilyah.webp" alt="綁著高馬尾的 Tilyah 在路邊接起電話，開心得笑了起來。">
+      </figure>
+      <div class="finale-shade" aria-hidden="true"></div>
+      <div class="finale-copy">
+        <p>Tilyah屬於被聯絡的那一類幸運兒。在試鏡結束後，Tilyah收到了來自Cube的橄欖枝。公司認為她有潛力，但當時年紀、身高或能力等條件，尚不足以直接簽約成為練習生，因此先列為觀察對象——「管理生」，在此期間，經紀公司會透過後續的多輪試鏡，持續觀察她的表現與成長<span class="finale-line-end">狀況。</span></p>
+        <p>為此，Tilyah大約每三個月，會需要前往韓國參與下一輪<span class="finale-line-end">試鏡。</span></p>
+      </div>
+    </section>
+    <div class="finale-film-run" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const chapter = document.getElementById('audition-finale');
+  const stage = chapter.querySelector('.finale-stage');
+  const notice = chapter.querySelector('.finale-notification');
+  const hand = chapter.querySelector('.finale-hand');
+  const ripple = chapter.querySelector('.finale-ripple');
+  const introCopy = chapter.querySelector('.finale-intro .finale-copy');
+  const introDetails = introCopy.querySelector('.finale-intro-details');
+  const explanation = chapter.querySelector('.finale-explanation .finale-copy');
+  const explanationParagraphs = explanation.querySelectorAll('p');
+  const filmRun = chapter.querySelector('.finale-film-run');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Reserve scroll distance for the notification and the text before the watercolor scenes.
+  const introScroll = .48;
+  const guanReadingTime = .10;
+  const scrollLength = 1 + introScroll + guanReadingTime;
+  const advanceLength = .046;
+  const sceneStarts = [.18, .44 + guanReadingTime, .72 + guanReadingTime];
+  const explanationRead = .53;
+  const wheelStarts = [explanationRead - introScroll, sceneStarts[0] + .24, sceneStarts[1] + .20];
+  const scenes = [...chapter.querySelectorAll('.finale-scene')].map((section, index) => ({
+    section,
+    start: sceneStarts[index],
+    next: sceneStarts[index + 1],
+    art: section.querySelector('.finale-art'),
+    shade: section.querySelector('.finale-shade'),
+    copy: section.querySelector('.finale-copy'),
+    staggeredParagraphs: [...section.querySelectorAll('.finale-copy p')]
+  }));
+
+  for (const art of chapter.querySelectorAll('.finale-art')) {
+    art.querySelector('.finale-edge').src = art.querySelector('.finale-image').src;
+  }
+
+  function rise(position, start, end) {
+    const fraction = Math.max(0, Math.min(1, (position - start) / (end - start)));
+    return fraction * fraction * (3 - 2 * fraction);
+  }
+
+  function getScrollTrack() {
+    const bounds = chapter.getBoundingClientRect();
+    const distance = Math.max(1, bounds.height - stage.clientHeight);
+    return {top: bounds.top, pixelsPerProgress: distance / scrollLength};
+  }
+
+  function render() {
+    frame = 0;
+    if (reducedMotion.matches) {
+      introCopy.removeAttribute('style');
+      introDetails.removeAttribute('style');
+      for (const element of [notice, hand, ripple, explanation, filmRun, ...explanationParagraphs, ...scenes.flatMap(
+        ({section, art, shade, copy, staggeredParagraphs}) => [section, art, shade, copy, ...staggeredParagraphs]
+      )]) element.removeAttribute('style');
+      return;
+    }
+
+    const {top, pixelsPerProgress} = getScrollTrack();
+    const progress = Math.max(0, Math.min(scrollLength, -top / pixelsPerProgress));
+    const sceneProgress = progress - introScroll;
+    const noticeIn = rise(progress, .016, .061);
+    const noticeOut = rise(progress, .15, .189);
+    const handIn = rise(progress, .075, .115);
+    const touch = rise(progress, .116, .139) - rise(progress, .141, .158);
+    const pulse = rise(progress, .138, .176);
+
+    notice.style.opacity = noticeIn * (1 - noticeOut);
+    notice.style.transform = `translateY(${-28 * (1 - noticeIn)}px) scale(${.94 + .06 * noticeIn - .04 * touch + .1 * noticeOut})`;
+    hand.style.opacity = handIn * (1 - rise(progress, .155, .186));
+    hand.style.transform = `translate(${66 * (1 - handIn)}px, ${72 * (1 - handIn) - 40 * touch}px) rotate(-20deg) scale(${1 - .11 * touch})`;
+    ripple.style.opacity = .72 * rise(progress, .135, .144) * (1 - pulse);
+    ripple.style.transform = `translate(-50%, -50%) scale(${.45 + 1.9 * pulse})`;
+
+    introCopy.style.opacity = rise(progress, .245, .275) * (1 - rise(progress, .385, .415));
+    introDetails.style.opacity = rise(progress, .293, .32);
+    explanation.style.opacity = rise(progress, .42, .46) * (1 - rise(progress, .61, .65));
+    explanationParagraphs[0].style.opacity = 1;
+    explanationParagraphs[1].style.opacity = rise(progress, .49, explanationRead);
+
+    const movingBetweenScenes = sceneStarts.find(start =>
+      sceneProgress > start && sceneProgress < start + advanceLength
+    );
+    const filmPosition = movingBetweenScenes === undefined
+      ? 0
+      : (sceneProgress - movingBetweenScenes) / advanceLength;
+    filmRun.style.opacity = .93 * rise(filmPosition, .10, .28) * (1 - rise(filmPosition, .72, .90));
+    filmRun.style.backgroundPositionY = `${-420 * filmPosition}vh`;
+
+    for (const {section, start, next, art, shade, copy, staggeredParagraphs} of scenes) {
+      const arrival = rise(sceneProgress, start, start + advanceLength);
+      const exit = next === undefined ? 0 : rise(sceneProgress, next, next + advanceLength);
+      const dim = rise(sceneProgress, start + .065, start + .116);
+      const wordsIn = rise(sceneProgress, start + .116, start + .15);
+      const wordsOut = next === undefined ? 0 : rise(sceneProgress, next - .044, next - .009);
+
+      section.style.opacity = 1;
+      section.style.transform = `translateY(${100 * ((1 - arrival) - exit)}%)`;
+      art.style.opacity = 1 - .4 * dim;
+      shade.style.opacity = dim;
+      copy.style.opacity = wordsIn * (1 - wordsOut);
+      for (const [index, paragraph] of staggeredParagraphs.entries()) {
+        const paragraphStart = start + .147 + .06 * (index - 1);
+        paragraph.style.opacity = index === 0 ? 1 : rise(sceneProgress, paragraphStart, paragraphStart + .03);
+      }
+    }
+  }
+
+  let frame = 0;
+  function requestRender() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  let movingFilm = false;
+  let suppressWheelUntil = 0;
+
+  function advanceFilm(event) {
+    if (reducedMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !event.cancelable || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    const now = performance.now();
+    if (movingFilm || now < suppressWheelUntil) {
+      event.preventDefault();
+      suppressWheelUntil = now + 120;
+      return;
+    }
+
+    const {top, pixelsPerProgress} = getScrollTrack();
+    const position = -top / pixelsPerProgress - introScroll;
+    const down = event.deltaY > 0;
+    const sceneStart = sceneStarts.find((start, index) => down
+      ? position >= wheelStarts[index] - .0002 && position < start + advanceLength
+      : position > start && position <= start + advanceLength + .025
+    );
+    if (sceneStart === undefined) return;
+
+    event.preventDefault();
+    movingFilm = true;
+    const from = window.scrollY;
+    // Land just outside the transition so the next wheel gesture can continue to the text.
+    const landing = down ? sceneStart + advanceLength + .002 : sceneStart - .002;
+    const to = from + (landing - position) * pixelsPerProgress;
+    const rollStart = down ? Math.max(position, sceneStart) : Math.min(position, sceneStart + advanceLength);
+    const rollStartY = from + (rollStart - position) * pixelsPerProgress;
+    const approachDuration = Math.abs(rollStart - position) > .002 ? 135 : 0;
+    const rollDuration = 420;
+
+    function move(timestamp) {
+      if (reducedMotion.matches) {
+        movingFilm = false;
+        return;
+      }
+      const elapsed = timestamp - now;
+      // Give the film advance its full duration even when the gesture starts on the text page.
+      const rollProgress = rise(elapsed, approachDuration, approachDuration + rollDuration);
+      const top = elapsed < approachDuration
+        ? from + (rollStartY - from) * rise(elapsed, 0, approachDuration)
+        : rollStartY + (to - rollStartY) * rollProgress;
+      window.scrollTo({top, behavior: 'instant'});
+      requestRender();
+      if (elapsed < approachDuration + rollDuration) {
+        requestAnimationFrame(move);
+      } else {
+        movingFilm = false;
+      }
+    }
+
+    requestAnimationFrame(move);
+  }
+
+  render();
+  window.addEventListener('wheel', advanceFilm, {passive: false});
+  window.addEventListener('scroll', requestRender, {passive: true});
+  window.addEventListener('resize', requestRender);
+  window.addEventListener('pageshow', requestRender);
+  reducedMotion.addEventListener('change', requestRender);
+})();
+</script>
+</body>
+</html>

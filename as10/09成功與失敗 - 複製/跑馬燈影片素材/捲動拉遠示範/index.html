@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>眼睛到臥室｜捲動拉遠示範</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #f8f1e5; }
+  body { font-family: system-ui, sans-serif; }
+  .scroll-space { height: 400vh; height: 400svh; }
+  .frame { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: #f8f1e5; }
+  .art { position: absolute; max-width: none; transform-origin: 0 0; will-change: transform; }
+  .hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); margin: 0; padding: .45rem .8rem; color: #665b50; background: rgba(248,241,229,.85); border-radius: 2rem; font-size: .8rem; letter-spacing: .12em; white-space: nowrap; transition: opacity .25s; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .hint { display: none; } }
+</style>
+</head>
+<body>
+<main class="scroll-space" id="scroll-space">
+  <div class="frame" id="frame">
+    <img class="art" id="art" src="../final%20frame/色鉛筆試作-臥室-五官調整版.png" alt="月夜裡，女孩與貓躺在床上的色鉛筆插畫">
+    <p class="hint" id="hint">向下捲動，慢慢拉遠 ↓</p>
+  </div>
+</main>
+<script>
+(() => {
+  const section = document.getElementById('scroll-space');
+  const frame = document.getElementById('frame');
+  const art = document.getElementById('art');
+  const hint = document.getElementById('hint');
+  const focalX = 0.669, focalY = 0.552;
+  let ticking = false;
+  function render() {
+    ticking = false;
+    if (!art.naturalWidth) return;
+    const w = frame.clientWidth, h = frame.clientHeight;
+    const fit = Math.min(w / art.naturalWidth, h / art.naturalHeight);
+    const baseW = art.naturalWidth * fit, baseH = art.naturalHeight * fit;
+    const progress = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / (section.offsetHeight - h)));
+    const ease = progress * progress * (3 - 2 * progress);
+    const scale = 5 + (1 - 5) * ease;
+    const finalX = (w - baseW) / 2, finalY = (h - baseH) / 2;
+    const startX = w / 2 - baseW * focalX * 5;
+    const startY = h / 2 - baseH * focalY * 5;
+    art.style.width = baseW + 'px';
+    art.style.height = baseH + 'px';
+    art.style.transform = `translate(${startX + (finalX - startX) * ease}px, ${startY + (finalY - startY) * ease}px) scale(${scale})`;
+    hint.style.opacity = progress > 0.08 ? '0' : '1';
+  }
+  function requestRender() {
+    if (!ticking) { ticking = true; requestAnimationFrame(render); }
+  }
+  addEventListener('scroll', requestRender, { passive: true });
+  addEventListener('resize', requestRender);
+  art.addEventListener('load', render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>行事曆｜捲動動畫</title>
+  <style>
+    :root { color-scheme: dark; background: #000; }
+    body { margin: 0; background: #000; }
+    .calendar-scene { height: 417vh; height: 417svh; background: #000; }
+    .calendar-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: clip;
+    }
+    .calendar-art {
+      margin: 0;
+      position: relative;
+      width: min(94vw, 960px, 118svh);
+      aspect-ratio: 900 / 680;
+      transform: translateY(calc(50vh + 50% + 24px));
+      transform: translateY(calc(50svh + 50% + 24px));
+    }
+    .calendar-art canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .calendar-caption {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      margin: 0;
+      padding: 1rem;
+      visibility: hidden;
+      color: #fff;
+      font: 400 12pt/1.8 "Microsoft JhengHei", system-ui, sans-serif;
+      text-align: center;
+      text-shadow: 0 1px 3px #000, 0 0 10px #000, 0 0 18px #000;
+      pointer-events: none;
+    }
+    .calendar-caption span {
+      padding: .5em .9em;
+      border-radius: .35rem;
+      background: rgb(0 0 0 / 42%);
+      text-wrap: balance;
+    }
+    .calendar-cue {
+      position: absolute;
+      inset: auto 0 clamp(12px, 4vh, 44px);
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      margin: 0;
+      color: #c9c1b4;
+      font: 12px/1.4 system-ui, sans-serif;
+      letter-spacing: .18em;
+      pointer-events: none;
+    }
+    .calendar-cue::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+    .calendar-blackout { height: 18vh; height: 18svh; background: #000; }
+    .waiting-story {
+      box-sizing: border-box;
+      width: min(100%, 78rem);
+      margin: 0 auto;
+      padding: 0 clamp(1.15rem, 5vw, 4.25rem) clamp(5rem, 13svh, 9rem);
+      color: #fff;
+      font: 400 12pt/1.9 "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    .waiting-story *, .waiting-story *::before, .waiting-story *::after { box-sizing: border-box; }
+    .waiting-angel {
+      display: grid;
+      grid-template-columns: minmax(8rem, .85fr) minmax(0, 2.15fr) minmax(9.5rem, .9fr);
+      grid-template-areas: "books copy phone";
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2.75rem);
+      min-height: min(82svh, 44rem);
+      padding: 1rem 0 2.5rem;
+    }
+    .waiting-story p { margin: 0; text-align: justify; }
+    .waiting-angel-copy { grid-area: copy; }
+    .waiting-books {
+      grid-area: books;
+      align-self: center;
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: clamp(3rem, 16svh, 9rem);
+      transform: rotate(-5deg);
+    }
+    .waiting-phone {
+      grid-area: phone;
+      align-self: center;
+      justify-self: end;
+      display: grid;
+      width: min(100%, 12.5rem);
+      aspect-ratio: 9 / 16.5;
+      margin-bottom: clamp(2rem, 10svh, 5rem);
+      padding: .35rem;
+      border: 1px solid #878389;
+      border-radius: 1.5rem;
+      background: linear-gradient(150deg, #64616a, #252329 45%, #48454c);
+      box-shadow: 0 .2rem 0 #312e33, .5rem 1.5rem 2rem #000;
+      transform: rotate(6deg);
+    }
+    .waiting-phone-screen {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 1.2rem;
+      background: #fcf9f5;
+      color: #282a30;
+      color-scheme: light;
+    }
+    .waiting-phone-screen::before {
+      content: "";
+      width: 33%;
+      height: .4rem;
+      margin: .55rem auto 0;
+      border-radius: 1rem;
+      background: #2d2930;
+    }
+    .waiting-inbox {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      margin: 1rem .55rem 0;
+      padding: .46rem .6rem;
+      border-radius: .55rem;
+      background: #f0eae5;
+      font-size: .7rem;
+      line-height: 1.35;
+    }
+    .waiting-mail-brand { color: #96433f; font-weight: 700; }
+    .waiting-mail-empty {
+      flex: 1;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: .6rem;
+      padding: 2rem .35rem 1.25rem;
+      color: #4b4650;
+      font-size: .7rem;
+      text-align: center;
+    }
+    .waiting-mail-empty p { text-align: center; }
+    .waiting-envelope {
+      width: 1.9rem;
+      height: 1.25rem;
+      overflow: hidden;
+      border: 1px solid #877f87;
+      border-radius: .23rem;
+    }
+    .waiting-envelope::after {
+      content: "";
+      display: block;
+      width: 1.3rem;
+      height: 1.3rem;
+      margin: -.63rem auto 0;
+      border: solid #877f87;
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+    }
+    .waiting-refresh {
+      position: absolute;
+      top: 4.5rem;
+      left: calc(50% - .4rem);
+      width: .8rem;
+      height: .8rem;
+      border: 2px solid #ddd0cb;
+      border-top-color: #a84a4b;
+      border-radius: 50%;
+      animation: waiting-refresh-spin .95s linear infinite;
+    }
+    @keyframes waiting-refresh-spin {
+      to { transform: rotate(1turn); }
+    }
+    .waiting-quote-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr);
+      align-items: center;
+      gap: clamp(1.15rem, 5vw, 4rem);
+      width: min(100%, 53rem);
+      margin: clamp(2.5rem, 9svh, 6rem) auto clamp(1.5rem, 6svh, 4rem);
+    }
+    .waiting-quote {
+      margin: .65rem 0 0;
+      color: #d7a17b;
+      font-size: 16pt;
+      line-height: 1.8;
+    }
+    .waiting-portrait {
+      display: block;
+      width: min(100%, 20rem);
+      height: auto;
+      justify-self: center;
+    }
+    .waiting-story .waiting-context { width: min(100%, 40em); margin-inline: auto; }
+    @media (max-width: 730px) {
+      .waiting-angel {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+        grid-template-areas: "books phone" "copy copy";
+        align-content: center;
+        min-height: auto;
+        row-gap: 2rem;
+      }
+      .waiting-books { width: min(100%, 14rem); margin-top: 3.5rem; }
+      .waiting-phone { width: min(100%, 9.5rem); margin-bottom: 1.2rem; }
+      .waiting-quote-row { grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 27%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .calendar-scene { height: auto; }
+      .calendar-pin { position: relative; }
+      .calendar-art { transform: none; opacity: .6; }
+      .calendar-caption { visibility: visible; }
+      .calendar-cue, .waiting-refresh { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="calendar-scene" aria-label="行事曆動畫">
+      <div class="calendar-pin">
+        <figure class="calendar-art" role="img" aria-label="色鉛筆畫的二〇二六年十二月行事曆。八日是期中考，十日練舞，十三日看醫生。十六日用紅筆圈起來，寫著試鏡、重要！！往下捲動時，十七日到二十七日依序被紅色叉叉劃掉。">
+          <canvas class="calendar-paper" aria-hidden="true"></canvas>
+          <canvas class="calendar-marks" aria-hidden="true"></canvas>
+        </figure>
+        <p class="calendar-caption"><span>日子一天天過去，始終沒有試鏡通過的消息傳來……</span></p>
+        <p class="calendar-cue" aria-hidden="true">往下滑</p>
+      </div>
+    </section>
+    <div class="calendar-blackout" aria-hidden="true"></div>
+    <article class="waiting-story" aria-label="海選後的等待">
+      <section class="waiting-angel" aria-label="Angel">
+        <p class="waiting-angel-copy">海選結束後的等待對 Angel 來說很特別。她照常讀書，也到經紀公司訓練，偶爾想結果什麼時候公布。但其實就算公布了，她也不會知道：「這類通知大多是個別發送，落選的話不會有人特地告訴你。」</p>
+        <img class="waiting-books" width="650" height="437" src="assets/books.webp" alt="一疊水彩畫的參考書">
+        <div class="waiting-phone" role="img" aria-label="手機上的 Gmail 收件匣持續刷新，仍顯示目前沒有新通知">
+          <div class="waiting-phone-screen" aria-hidden="true">
+            <div class="waiting-inbox"><span class="waiting-mail-brand">Gmail</span><span>收件匣</span></div>
+            <div class="waiting-refresh"></div>
+            <div class="waiting-mail-empty">
+              <div class="waiting-envelope"></div>
+              <p>目前沒有新通知</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="waiting-quote-row" aria-label="關關">
+        <div>
+          <p>關關則告訴我們：</p>
+          <blockquote class="waiting-quote">「無論海選結果如何，因為我真的很喜歡，就算失敗、很挫折，我還是想再試，所以我就會去看下一個徵選資訊。」</blockquote>
+        </div>
+        <img class="waiting-portrait" width="536" height="850" src="assets/portrait.webp" alt="關關手裡拿著一張徵選傳單">
+      </section>
+      <p class="waiting-context">部分韓國經紀公司也把「只通知通過者」寫進徵選規則。以 JYP 娛樂的常態線上徵選為例，通過線上審查後還有個別試鏡，最終通過者才有機會參與培訓。JYP 表示會在審查完成後三週內聯絡通過者，YG 娛樂的常態線上徵選則公告，會在兩到四週內個別聯絡通過者。在這樣的通知方式下，接到電話或郵件的人知道下一步要做什麼，其他人只能從遲遲沒有收到消息，慢慢判斷這次機會可能到此為止。</p>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const year = 2026;
+      const month = 11; // JavaScript starts counting months at zero.
+      const firstCrossedDay = 17;
+      const lastCrossedDay = 27;
+      const scene = document.querySelector('.calendar-scene');
+      const pin = scene.querySelector('.calendar-pin');
+      const art = scene.querySelector('.calendar-art');
+      const caption = scene.querySelector('.calendar-caption');
+      const cue = scene.querySelector('.calendar-cue');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const paper = setupCanvas(scene.querySelector('.calendar-paper'));
+      const marks = setupCanvas(scene.querySelector('.calendar-marks'));
+      const serif = '"Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif';
+      const handwriting = '"Kaiti TC", "DFKai-SB", "BiauKai", ' + serif;
+      const monthLabels = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+      const firstColumn = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = { left: 147, top: 279, width: 606, height: 290 };
+      const rows = Math.max(5, Math.ceil((firstColumn + daysInMonth) / 7));
+      const clamp = (number) => Math.max(0, Math.min(1, number));
+
+      function setupCanvas(canvas) {
+        const scale = Math.min(2, Math.max(1.5, devicePixelRatio));
+        canvas.width = 900 * scale;
+        canvas.height = 680 * scale;
+        const context = canvas.getContext('2d');
+        context.scale(scale, scale);
+        return context;
+      }
+
+      function randomFrom(seed) {
+        return () => {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+      }
+
+      function tilt(context) {
+        context.translate(450, 340);
+        context.rotate(-0.031);
+        context.translate(-450, -340);
+      }
+
+      function dayPosition(day) {
+        const index = firstColumn + day - 1;
+        return {
+          x: grid.left + ((index % 7) + 0.5) * grid.width / 7,
+          y: grid.top + (Math.floor(index / 7) + 0.5) * grid.height / rows
+        };
+      }
+
+      function numberPosition(day) {
+        const { x, y } = dayPosition(day);
+        return { x: x - 23, y: y - 12 };
+      }
+
+      // Slightly offset passes and scattered pigment give straight rules a pencil edge.
+      function pencilLine(context, x1, y1, x2, y2, color, random, width = 1) {
+        context.strokeStyle = color;
+        context.lineCap = 'round';
+        for (let pass = 0; pass < 2; pass++) {
+          context.globalAlpha = pass === 0 ? .59 : .23;
+          context.lineWidth = width * (pass === 0 ? .77 : 1.6);
+          context.beginPath();
+          context.moveTo(x1 + random() - .5, y1 + random() - .5);
+          context.quadraticCurveTo((x1 + x2) / 2 + random() * 2 - 1,
+            (y1 + y2) / 2 + random() * 2 - 1, x2 + random() - .5, y2 + random() - .5);
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+      }
+
+      function handwrittenNote(text, x, y, size, color, angle, random) {
+        paper.save();
+        paper.translate(x, y);
+        paper.rotate(angle);
+        paper.textAlign = 'center';
+        paper.textBaseline = 'middle';
+        paper.font = '700 ' + size + 'px ' + handwriting;
+        paper.fillStyle = color;
+        const letters = Array.from(text);
+        const stride = size * .98;
+        letters.forEach((letter, index) => {
+          paper.save();
+          paper.translate((index - (letters.length - 1) / 2) * stride, random() * 2 - 1);
+          paper.rotate((random() - .5) * .12);
+          paper.fillText(letter, 0, 0);
+          paper.restore();
+        });
+        paper.restore();
+      }
+
+      function drawAppointments() {
+        const random = randomFrom(160827);
+        const appointments = [
+          { day: 8, text: '期中考', color: '#465374', angle: -.10 },
+          { day: 10, text: '練舞', color: '#655086', angle: .05 },
+          { day: 13, text: '看醫生', color: '#3d6659', angle: -.06 }
+        ];
+
+        for (const { day, text, color, angle } of appointments) {
+          const { x, y } = dayPosition(day);
+          handwrittenNote(text, x + 3, y + 11, 19, color, angle, random);
+          pencilLine(paper, x - 15, y + 24, x + 24, y + 22, color, random, 1.55);
+        }
+
+        const auditionDay = 16;
+        const red = '#a12834';
+        const number = numberPosition(auditionDay);
+        const cell = dayPosition(auditionDay);
+        for (let stroke = 0; stroke < 5; stroke++) {
+          const y = cell.y + 3 + stroke * 3.7;
+          pencilLine(paper, cell.x - 30 + random() * 4, y + 1, cell.x + 28 - random() * 4, y - 4,
+            '#e6ac2e', random, 5.2);
+        }
+
+        paper.save();
+        paper.translate(number.x, number.y);
+        paper.rotate(-.15);
+        paper.lineCap = 'round';
+        paper.strokeStyle = red;
+        paper.lineWidth = 2.3;
+        paper.beginPath();
+        paper.moveTo(10, -11);
+        paper.bezierCurveTo(-10, -17, -19, -7, -15, 3);
+        paper.bezierCurveTo(-11, 16, 14, 12, 16, -2);
+        paper.quadraticCurveTo(16, -9, 8, -11);
+        paper.stroke();
+        paper.globalAlpha = .42;
+        paper.lineWidth = 1.1;
+        paper.beginPath();
+        paper.moveTo(-12, 6);
+        paper.quadraticCurveTo(5, 17, 16, 2);
+        paper.stroke();
+        paper.restore();
+
+        handwrittenNote('重要！！', cell.x + 19, cell.y - 12, 12, red, -.10, random);
+        handwrittenNote('試鏡', cell.x + 4, cell.y + 11, 24, red, -.075, random);
+        pencilLine(paper, cell.x - 20, cell.y + 25, cell.x + 31, cell.y + 21, red, random, 2.65);
+      }
+
+      function sheet(context, x, y, fill) {
+        context.beginPath();
+        context.moveTo(x + 5, y + 3);
+        context.bezierCurveTo(x + 173, y - 2, x + 499, y + 5, x + 685, y);
+        context.quadraticCurveTo(x + 695, y, x + 695, y + 9);
+        context.bezierCurveTo(x + 698, y + 137, x + 693, y + 379, x + 698, y + 519);
+        context.quadraticCurveTo(x + 696, y + 530, x + 684, y + 531);
+        context.bezierCurveTo(x + 485, y + 525, x + 255, y + 535, x + 8, y + 530);
+        context.quadraticCurveTo(x, y + 529, x, y + 521);
+        context.bezierCurveTo(x - 3, y + 340, x + 5, y + 144, x, y + 14);
+        context.quadraticCurveTo(x - 1, y + 6, x + 5, y + 3);
+        context.closePath();
+        context.fillStyle = fill;
+        context.fill();
+      }
+
+      function drawPaper() {
+        const random = randomFrom(71043);
+        paper.clearRect(0, 0, 900, 680);
+        paper.save();
+        tilt(paper);
+
+        // Offset sheets and irregular edges make the calendar feel like a physical object.
+        sheet(paper, 105, 94, '#545961');
+        sheet(paper, 104, 91, '#a29176');
+        sheet(paper, 100, 88, '#c9b895');
+        const wash = paper.createLinearGradient(90, 96, 805, 644);
+        wash.addColorStop(0, '#eadab8');
+        wash.addColorStop(.37, '#f6ecd4');
+        wash.addColorStop(1, '#e8d7b4');
+        sheet(paper, 98, 84, wash);
+
+        paper.save();
+        paper.clip();
+        for (let i = 0; i < 42000; i++) {
+          const x = 97 + random() * 702;
+          const y = 83 + random() * 535;
+          paper.fillStyle = i % 3 ? '#5d4431' : '#fffaf0';
+          paper.globalAlpha = .04 + random() * .10;
+          paper.fillRect(x, y, .25 + random() * 2.3, .26 + random() * 1.25);
+        }
+        paper.globalAlpha = 1;
+        paper.restore();
+
+        const blue = '#3c4e5c';
+        const mutedRed = '#944d46';
+        const cellWidth = grid.width / 7;
+        const bottom = grid.top + grid.height;
+        const right = grid.left + grid.width;
+
+        paper.fillStyle = blue;
+        paper.textBaseline = 'alphabetic';
+        paper.textAlign = 'left';
+        paper.font = '700 60px ' + serif;
+        paper.fillText(monthLabels[month] + '月', 145, 211);
+        paper.textAlign = 'right';
+        paper.font = 'italic 48px Georgia, serif';
+        paper.fillText(String(year), 749, 208);
+        pencilLine(paper, 145, 224, 752, 224, blue, random, 1.7);
+        pencilLine(paper, 147, 228, 750, 228, '#8a7960', random, .65);
+
+        for (const column of [0, 6]) {
+          const left = grid.left + column * cellWidth;
+          paper.save();
+          paper.beginPath();
+          paper.rect(left, grid.top, cellWidth, grid.height);
+          paper.clip();
+          paper.fillStyle = 'rgba(104, 126, 139, .085)';
+          paper.fillRect(left, grid.top, cellWidth, grid.height);
+          for (let y = grid.top - cellWidth; y < bottom + cellWidth; y += 5) {
+            pencilLine(paper, left, y, left + cellWidth, y + 22, 'rgba(92,116,137,.17)', random, .65);
+          }
+          paper.restore();
+        }
+
+        paper.textAlign = 'center';
+        paper.textBaseline = 'middle';
+        paper.font = '600 21px ' + serif;
+        for (const [column, name] of ['日', '一', '二', '三', '四', '五', '六'].entries()) {
+          paper.fillStyle = column === 0 || column === 6 ? mutedRed : blue;
+          paper.fillText(name, grid.left + (column + .5) * cellWidth, 255);
+        }
+        for (let column = 0; column <= 7; column++) {
+          const x = grid.left + column * cellWidth;
+          pencilLine(paper, x, grid.top, x, bottom, blue, random, .9);
+        }
+        for (let row = 0; row <= rows; row++) {
+          const y = grid.top + row * grid.height / rows;
+          pencilLine(paper, grid.left, y, right, y, blue, random, row === 0 ? 1.5 : .95);
+        }
+
+        paper.font = 'italic 23px Georgia, serif';
+        for (let day = 1; day <= daysInMonth; day++) {
+          const { x, y } = numberPosition(day);
+          const column = (firstColumn + day - 1) % 7;
+          paper.fillStyle = column === 0 || column === 6 ? mutedRed : blue;
+          paper.fillText(String(day), x, y + 1);
+        }
+
+        // Erase tiny flecks from the printing so the ink picks up the paper texture.
+        for (let i = 0; i < 3100; i++) {
+          const x = 143 + random() * 615;
+          const y = 165 + random() * 407;
+          paper.fillStyle = i % 2 ? '#f5ead1' : '#e9daba';
+          paper.globalAlpha = .10 + random() * .22;
+          paper.fillRect(x, y, .35 + random() * 1.3, .35 + random() * .8);
+        }
+        paper.globalAlpha = 1;
+
+        for (let ring = 0; ring < 8; ring++) {
+          const x = 166 + ring * 81;
+          paper.beginPath();
+          paper.ellipse(x + 1, 112, 8.2, 5.9, .06, 0, Math.PI * 2);
+          paper.fillStyle = '#514a43';
+          paper.fill();
+          paper.lineWidth = 1.3;
+          paper.strokeStyle = '#b8a482';
+          paper.stroke();
+          for (let wire = 0; wire < 2; wire++) {
+            const left = x + wire * 5 - 2;
+            paper.beginPath();
+            paper.moveTo(left, 112);
+            paper.bezierCurveTo(left - 9, 106, left - 14, 75, left - 4, 66);
+            paper.bezierCurveTo(left + 5, 58, left + 13, 75, left + 10, 85);
+            paper.lineWidth = 3.5;
+            paper.strokeStyle = '#4c4c50';
+            paper.stroke();
+            paper.lineWidth = 1.25;
+            paper.strokeStyle = '#aaa49b';
+            paper.stroke();
+          }
+        }
+
+        drawAppointments();
+        pencilLine(paper, 144, 588, 752, 588, '#a69375', random, .7);
+        paper.restore();
+      }
+
+      // Store pigment samples up front so a partial stroke looks the same at any scroll speed.
+      const crosses = Array.from({ length: lastCrossedDay - firstCrossedDay + 1 }, (_, index) => {
+        const random = randomFrom(1921 + index * 709);
+        const { x, y } = numberPosition(firstCrossedDay + index);
+        return [1, -1].map((direction) => {
+          const length = 19 + random() * 3;
+          const slope = 13 + random() * 3;
+          const wobble = random() * 5;
+          const dots = [];
+          for (let sample = 0; sample <= 104; sample++) {
+            const position = sample / 104;
+            const curve = Math.sin(position * Math.PI) * wobble;
+            const centerX = x + 6 + (2 * position - 1) * length;
+            const centerY = y + 3 + direction * (2 * position - 1) * slope + curve - 1;
+            const pressure = 1 + 2.5 * Math.sin(Math.PI * position) + random() * .8;
+            for (let grain = 0; grain < 7; grain++) {
+              dots.push({
+                position,
+                x: centerX + (random() - .5) * 2.8,
+                y: centerY + (random() - .5) * pressure * 3.6,
+                size: .45 + random() * 1.35,
+                alpha: (grain < 2 ? .34 : .16) + random() * .30
+              });
+            }
+          }
+          return dots;
+        });
+      });
+
+      function drawStroke(dots, progress, color) {
+        if (progress <= 0) return;
+        marks.fillStyle = color;
+        for (const dot of dots) {
+          if (dot.position > progress) break;
+          marks.globalAlpha = dot.alpha;
+          marks.fillRect(dot.x, dot.y, dot.size, dot.size * .85);
+        }
+        marks.globalAlpha = 1;
+      }
+
+      let frame = 0;
+      let previousProgress = -1;
+      function render() {
+        frame = 0;
+        const sceneBox = scene.getBoundingClientRect();
+        const viewportHeight = pin.getBoundingClientRect().height;
+        const travelled = -sceneBox.top;
+        const stickyDistance = sceneBox.height - viewportHeight;
+        const arrivalDistance = viewportHeight * .62;
+
+        // Raise the sheet from below the clipped stage, then keep it centered while drawing.
+        const entrance = reducedMotion.matches ? 1 : clamp(travelled / Math.max(1, arrivalDistance));
+        const easedEntrance = entrance * entrance * (3 - 2 * entrance);
+        const belowStage = (viewportHeight + art.offsetHeight) / 2 + 24;
+        art.style.transform = 'translateY(' + (1 - easedEntrance) * belowStage + 'px)';
+        cue.style.opacity = 1 - clamp(entrance / .23);
+
+        const captionStart = stickyDistance - viewportHeight * .80;
+        const captionDistance = viewportHeight * .48;
+        const reveal = reducedMotion.matches ? 1 : clamp((travelled - captionStart) / Math.max(1, captionDistance));
+        const exitFade = reducedMotion.matches ? 0 : clamp((travelled - stickyDistance) / Math.max(1, viewportHeight * .15));
+        art.style.opacity = (1 - .4 * reveal) * (1 - exitFade);
+        caption.style.opacity = 1 - exitFade;
+        caption.style.visibility = reveal > 0 ? 'visible' : 'hidden';
+        caption.style.transform = 'translateY(' + (1 - reveal) * viewportHeight + 'px)';
+
+        const drawDistance = Math.max(1, captionStart - arrivalDistance);
+        const drawPosition = (travelled - arrivalDistance) / drawDistance;
+        const progress = reducedMotion.matches ? 1 : clamp((drawPosition - .035) / .915);
+        if (progress === previousProgress) return;
+        previousProgress = progress;
+
+        marks.clearRect(0, 0, 900, 680);
+        marks.save();
+        tilt(marks);
+        for (let index = 0; index < crosses.length; index++) {
+          const current = clamp((progress * crosses.length - index) / .86);
+          const [down, up] = crosses[index];
+          drawStroke(down, clamp(current / .46), '#b62f33');
+          drawStroke(up, clamp((current - .53) / .47), '#a92b30');
+        }
+        marks.restore();
+      }
+
+      function requestRender() {
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+
+      drawPaper();
+      render();
+      addEventListener('scroll', requestRender, { passive: true });
+      addEventListener('resize', requestRender);
+      addEventListener('pageshow', requestRender);
+      reducedMotion.addEventListener('change', requestRender);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+.s07-chapter { color-scheme: dark; background: #292132; isolation: isolate; }
+.s07-chapter, .s07-chapter * { box-sizing: border-box; }
+:where(.s07-chapter) figure { margin: 0; }
+:where(.s07-chapter) .s07-shot, :where(.s07-chapter) .s07-room-view { overflow: hidden; }
+:where(.s07-chapter) .s07-scene, :where(.s07-chapter) .s07-room-art {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  object-fit: cover;
+}
+:where(.s07-chapter).s07-is-moving .s07-journey { height: 2150vh; height: 2150svh; }
+:where(.s07-chapter).s07-is-moving .s07-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+:where(.s07-chapter).s07-is-moving .s07-shot { position: absolute; inset: 0; opacity: 0; z-index: 1; }
+:where(.s07-chapter).s07-is-moving .s07-shot:first-child { opacity: 1; }
+:where(.s07-chapter).s07-is-moving .s07-scene {
+  position: absolute;
+  inset: 0 auto auto 0;
+  max-width: none;
+  height: auto;
+  object-fit: initial;
+  transform-origin: 0 0;
+}
+:where(.s07-chapter) .s07-foreground { display: none; }
+:where(.s07-chapter).s07-is-moving .s07-foreground {
+  display: block;
+  position: absolute;
+  bottom: var(--s07-bottom);
+  left: var(--s07-start);
+  height: var(--s07-size);
+  width: auto;
+  transform: translate3d(calc(var(--s07-phase, 0) * var(--s07-travel)), 0, 0);
+  pointer-events: none;
+}
+:where(.s07-chapter) .s07-desk { --s07-start: 68%; --s07-bottom: calc(-21% - 50px); --s07-size: 61%; --s07-travel: -92vw; }
+:where(.s07-chapter) .s07-table-people { display: none; }
+:where(.s07-chapter).s07-is-moving .s07-table-people {
+  display: block;
+  position: absolute;
+  left: calc(var(--s07-art-x) + var(--s07-art-width) * var(--s07-people-x));
+  top: calc(var(--s07-art-y) + var(--s07-art-height) * var(--s07-people-y));
+  width: calc(var(--s07-art-width) * var(--s07-people-width));
+  height: calc(var(--s07-art-height) * var(--s07-people-height));
+  overflow: hidden;
+  transform: translate(-50%, -100%);
+}
+:where(.s07-chapter) .s07-table-people img { display: block; width: 100%; }
+:where(.s07-chapter) .s07-lobby-staff { --s07-people-x: .507; --s07-people-y: .543; --s07-people-width: .15; --s07-people-height: .12; }
+:where(.s07-chapter) .s07-lobby-staff img { position: absolute; top: 0; left: 0; transform: scale(1.2); }
+:where(.s07-chapter) .s07-lobby-staff img:first-child { clip-path: inset(0 50% 0 0); transform-origin: 27.5% 0; }
+:where(.s07-chapter) .s07-lobby-staff img:last-child { clip-path: inset(0 0 0 50%); transform-origin: 71.5% 0; }
+:where(.s07-chapter) .s07-audition-panel { --s07-people-x: .723; --s07-people-y: .484; --s07-people-width: .243; --s07-people-height: .128; }
+:where(.s07-chapter) .s07-stage-recorder { --s07-start: 77%; --s07-bottom: -5%; --s07-size: min(32%, 45vw); --s07-travel: -46vw; }
+:where(.s07-chapter) .s07-stage-dancers { display: none; }
+:where(.s07-chapter).s07-is-moving .s07-stage-dancers {
+  display: block;
+  position: absolute;
+  left: var(--s07-dance-x);
+  top: var(--s07-dance-y);
+  width: var(--s07-dance-width);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -91%);
+  background: url("scenes/dance-sheet.png") var(--s07-frame-x, 0%) var(--s07-frame-y, 0%) / 200% 200% no-repeat;
+}
+:where(.s07-chapter) .s07-chairs { --s07-start: 94%; --s07-bottom: -26%; --s07-size: 58%; --s07-travel: -128vw; }
+:where(.s07-chapter) .s07-waiting-person, :where(.s07-chapter) .s07-waiting-bag { display: none; }
+:where(.s07-chapter).s07-is-moving .s07-waiting-bag {
+  display: block;
+  position: absolute;
+  left: var(--s07-art-x);
+  top: var(--s07-art-y);
+  width: var(--s07-art-width);
+  max-width: none;
+  clip-path: polygon(50.3% 63.5%, 50.6% 58%, 51.9% 56.5%, 52.8% 55.4%, 54% 55%, 55% 55.8%, 55.7% 57.3%, 57% 57.7%, 57.7% 63.3%, 56.9% 64%, 51% 64%);
+}
+:where(.s07-chapter).s07-is-moving .s07-waiting-person {
+  display: block;
+  position: absolute;
+  left: calc(var(--s07-art-x) + var(--s07-art-width) * var(--s07-seat-x));
+  top: calc(var(--s07-art-y) + var(--s07-art-height) * .639 + 15px);
+  height: calc(var(--s07-art-height) * .285);
+  width: auto;
+  transform: translate(-50%, -100%);
+}
+:where(.s07-chapter).s07-is-moving .s07-guanguan-enter {
+  --s07-bottom: -24%;
+  --s07-size: 115%;
+  left: 0;
+  filter: blur(clamp(6px, .9vw, 14px));
+  transform: translate3d(calc(-105% + var(--s07-entry, 0) * (105vw + 105%)), 0, 0);
+}
+:where(.s07-chapter) .s07-door { --s07-start: 91%; --s07-bottom: -18%; --s07-size: 145%; --s07-travel: -88vw; }
+:where(.s07-chapter) .s07-camera { --s07-start: 96%; --s07-bottom: -13%; --s07-size: 49%; --s07-travel: -83vw; }
+:where(.s07-chapter) .s07-curtain { --s07-start: 91%; --s07-bottom: -22%; --s07-size: 149%; --s07-travel: -88vw; }
+:where(.s07-chapter).s07-is-moving .s07-room-view { position: absolute; inset: 0; }
+:where(.s07-chapter) .s07-room-content { position: relative; }
+:where(.s07-chapter).s07-is-moving .s07-room-content { position: absolute; inset: 0; transform: scale(var(--s07-zoom, 1)); transform-origin: 50% 45%; }
+:where(.s07-chapter) .s07-room-closed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--s07-closed, 0); }
+:where(.s07-chapter) .s07-room-plane { opacity: calc(1 - var(--s07-closed, 0)); }
+:where(.s07-chapter) .s07-room-art { object-position: center; }
+:where(.s07-chapter) .s07-room-plane { display: none; }
+:where(.s07-chapter).s07-is-moving .s07-room-plane {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 177.78svh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+:where(.s07-chapter) .s07-screen {
+  position: absolute;
+  inset: 31% 33.5% 36% 33.5%;
+  border-radius: 1%;
+  background: radial-gradient(ellipse at 42% 58%, #998ba4, #51506d 67%, #272333);
+  opacity: var(--s07-screen, 0);
+  mix-blend-mode: screen;
+}
+:where(.s07-chapter) .s07-call { position: absolute; inset: 31% 33.5% 36% 33.5%; overflow: hidden; border-radius: 1%; opacity: var(--s07-call, 0); }
+:where(.s07-chapter) .s07-call img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:where(.s07-chapter) .s07-call .s07-call__hamster { position: absolute; inset: 0; clip-path: inset(0 50% 9% 0); opacity: var(--s07-hamster, 0); }
+:where(.s07-chapter) .s07-story { color: #393044; font-family: "ZevHeiTC-N Web", "PingFang TC", "Noto Sans TC", sans-serif; }
+:where(.s07-chapter) .s07-story__passage { max-width: 34em; margin: 0; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 2.15; letter-spacing: .06em; }
+:where(.s07-chapter) .s07-story__quote { display: inline-block; margin: .5em 0; font-size: 1.35em; }
+:where(.s07-chapter).s07-is-moving .s07-story { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+:where(.s07-chapter).s07-is-moving .s07-story__passage { position: absolute; top: 10%; left: 7%; width: min(35em, 86%); padding: 1.2em 1.5em; background: rgba(255, 248, 238, .92); box-shadow: 0 4px 32px rgba(58, 44, 58, .12); opacity: 0; visibility: hidden; transition: opacity .2s ease; }
+:where(.s07-chapter).s07-is-moving .s07-story__passage.s07-is-visible { opacity: var(--s07-passage-opacity, 1); visibility: visible; }
+:where(.s07-chapter):not(.s07-is-moving) .s07-story { padding: 2rem 7%; background: #f9eee2; }
+:where(.s07-chapter):not(.s07-is-moving) .s07-story__passage { margin: 0 auto 2em; }
+@media (max-width: 600px) { :where(.s07-chapter).s07-is-moving .s07-story__passage { top: 7%; left: 6%; width: 88%; max-height: 80vh; overflow: auto; padding: 1em 1.1em; font-size: 1rem; line-height: 1.9; pointer-events: auto; } }
+:where(.s07-chapter).s07-is-moving .s07-story__passage--lower {
+  top: auto;
+  bottom: 7%;
+  left: auto;
+  right: 7%;
+  width: fit-content;
+  max-width: min(34em, 86%);
+  text-align: right;
+  background: rgba(255, 248, 238, .77);
+}
+@media (max-width: 600px) { :where(.s07-chapter).s07-is-moving .s07-story__passage--lower { right: 6%; bottom: 6%; max-width: 88%; } }
+:where(.s07-chapter).s07-is-moving .s07-story__companion { max-width: 86%; }
+@media (max-width: 600px) {
+  :where(.s07-chapter).s07-is-moving .s07-story__companion { max-width: 88%; font-size: clamp(.78rem, 2.45vw, 1rem); }
+}
+:where(.s07-chapter) .s07-story strong { font-weight: 700; }

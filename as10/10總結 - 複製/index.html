@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>我能成為下個周子瑜嗎？──臺灣年輕人的韓團夢</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        html {
+            background: #080808;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #080808;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- ==================================================
+     最後一個章節開始
+================================================== -->
+
+<style>
+
+    /* ==================== 基本設定 ==================== */
+
+    #kp-ending {
+
+        --ending-bg: #080808;
+        --ending-white: #ffffff;
+        --ending-yellow: #ffe58b;
+
+        position: relative;
+
+        width: 100%;
+
+        background: var(--ending-bg);
+
+        color: var(--ending-white);
+
+        font-family: "Noto Sans TC", sans-serif;
+
+        overflow: clip;
+
+        isolation: isolate;
+    }
+
+
+    #kp-ending * {
+
+        box-sizing: border-box;
+
+    }
+
+
+    #kp-ending p {
+
+        margin: 0;
+        padding: 0;
+
+    }
+
+
+    /* ==================== 動畫整體區域 ==================== */
+
+    #kp-ending .ending-story {
+
+        position: relative;
+
+        width: 100%;
+
+        background: #080808;
+
+    }
+
+
+    /* 固定背景 */
+
+    #kp-ending .ending-sticky {
+
+        position: sticky;
+
+        top: 0;
+
+        width: 100%;
+
+        height: 100vh;
+        height: 100svh;
+
+        overflow: hidden;
+
+        background: #080808;
+
+        z-index: 0;
+
+        pointer-events: none;
+
+    }
+
+
+    /* ==================== 圖片動畫 ==================== */
+
+    #kp-ending .ending-canvas {
+
+        position: absolute;
+
+        inset: 0;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        object-position: center center;
+
+        filter: brightness(0.72);
+
+        will-change: opacity;
+
+        pointer-events: none;
+
+    }
+
+
+    /* 跑步背景 */
+
+    #kp-ending .ending-run-canvas {
+
+        z-index: 1;
+
+        opacity: 1;
+
+    }
+
+
+    /* 跳躍背景 */
+
+    #kp-ending .ending-jump-canvas {
+
+        z-index: 2;
+
+        opacity: 0;
+
+    }
+
+
+    /* ==================== 整體暗色遮罩 ==================== */
+
+    #kp-ending .ending-overlay {
+
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 3;
+
+        pointer-events: none;
+
+        background:
+
+            linear-gradient(
+                to bottom,
+                rgba(8, 8, 8, 0.85) 0%,
+                rgba(8, 8, 8, 0.15) 20%,
+                rgba(8, 8, 8, 0.10) 50%,
+                rgba(8, 8, 8, 0.25) 80%,
+                rgba(8, 8, 8, 0.85) 100%
+            );
+
+    }
+
+
+    /* 跑步場景左側遮罩 */
+
+    #kp-ending .ending-side-overlay {
+
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 4;
+
+        opacity: 1;
+
+        pointer-events: none;
+
+        background:
+
+            linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.63) 0%,
+                rgba(0, 0, 0, 0.45) 38%,
+                rgba(0, 0, 0, 0.12) 75%,
+                rgba(0, 0, 0, 0.04) 100%
+            );
+
+    }
+
+
+    /* 最後逐漸變成黑畫面 */
+
+    #kp-ending .ending-fade-black {
+
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 5;
+
+        background: #080808;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        will-change: opacity;
+
+    }
+
+
+    /* ==================== 文字區域 ==================== */
+
+    #kp-ending .ending-content {
+
+        position: relative;
+
+        z-index: 10;
+
+        width: 100%;
+
+        margin-top: -100vh;
+        margin-top: -100svh;
+
+    }
+
+
+    #kp-ending .ending-text-block {
+
+        position: relative;
+
+        width: 100%;
+
+        min-height: 100vh;
+        min-height: 100svh;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: flex-start;
+
+        padding: 12vh 8vw;
+
+    }
+
+
+    /* 一般文字 */
+
+    #kp-ending .ending-text {
+
+        width: 100%;
+
+        max-width: 580px;
+
+        font-size: 20px;
+
+        font-weight: 400;
+
+        line-height: 2;
+
+        letter-spacing: 1.5px;
+
+        color: #ffffff;
+
+        text-align: justify;
+
+        text-shadow:
+
+            0 2px 8px rgba(0, 0, 0, 0.9),
+            0 0 18px rgba(0, 0, 0, 0.65);
+
+    }
+
+
+    /* ==================== 第一段 ==================== */
+
+    #kp-ending .ending-paragraph-one {
+
+        max-width: 580px;
+
+    }
+
+
+    /* ==================== 第二段 ==================== */
+
+    /* 增加文字寬度，讓文字兩行結束 */
+
+    #kp-ending .ending-paragraph-two {
+
+        max-width: 850px;
+
+        text-align: left;
+
+        line-height: 2;
+
+    }
+
+
+    /* ==================== Fiona 引言 ==================== */
+
+    #kp-ending .ending-quote {
+
+        max-width: 900px;
+
+        font-family: "Noto Serif TC", serif;
+
+        font-size: 23px;
+
+        font-weight: 500;
+
+        line-height: 2.1;
+
+        letter-spacing: 2px;
+
+        color: var(--ending-yellow);
+
+        text-align: left;
+
+        text-shadow:
+
+            0 2px 10px rgba(0, 0, 0, 0.95),
+            0 0 20px rgba(0, 0, 0, 0.65);
+
+    }
+
+
+    /* ==================== 跑步與跳躍過渡 ==================== */
+
+    #kp-ending .ending-transition {
+
+        position: relative;
+
+        width: 100%;
+
+        height: 65vh;
+        height: 65svh;
+
+        pointer-events: none;
+
+    }
+
+
+    /* ==================== 跳躍段落 ==================== */
+
+    #kp-ending .ending-center {
+
+        justify-content: center;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+
+    #kp-ending .ending-center .ending-text {
+
+        width: 100%;
+
+        max-width: 940px;
+
+        text-align: center;
+
+        line-height: 2.1;
+
+    }
+
+
+    /* 指定電腦版換行 */
+
+    #kp-ending .ending-line {
+
+        display: block;
+
+    }
+
+
+    /* ==================== 最後一句 ==================== */
+
+    #kp-ending .ending-final {
+
+        min-height: 125vh;
+        min-height: 125svh;
+
+        justify-content: center;
+
+        align-items: center;
+
+    }
+
+
+    #kp-ending .ending-final .ending-text {
+
+        width: 100%;
+
+        max-width: 1000px;
+
+        font-family: "Noto Serif TC", serif;
+
+        font-size: 24px;
+
+        font-weight: 500;
+
+        line-height: 2.3;
+
+        letter-spacing: 2px;
+
+        text-align: center;
+
+        color: var(--ending-yellow);
+
+        text-shadow:
+
+            0 2px 12px rgba(0, 0, 0, 0.95),
+            0 0 25px rgba(0, 0, 0, 0.75);
+
+    }
+
+
+    /* 最後一個畫面的停留空間 */
+
+    #kp-ending .ending-outro-space {
+
+        width: 100%;
+
+        height: 55vh;
+        height: 55svh;
+
+        pointer-events: none;
+
+    }
+
+
+    /* ==================== 片尾製作名單 ==================== */
+
+    #kp-ending .ending-credits {
+
+        position: relative;
+
+        z-index: 12;
+
+        width: 100%;
+
+        min-height: 85vh;
+        min-height: 85svh;
+
+        background: #080808;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+        text-align: center;
+
+        padding: 15vh 8vw 10vh;
+
+        color: #ffffff;
+
+    }
+
+
+    /* 特別感謝 */
+
+    #kp-ending .ending-thanks {
+
+        font-family: "Noto Serif TC", serif;
+
+        font-size: 20px;
+
+        font-weight: 500;
+
+        line-height: 2.2;
+
+        letter-spacing: 2px;
+
+        color: #ffffff;
+
+        margin-bottom: 85px;
+
+    }
+
+
+    /* 受訪者名字 */
+
+    #kp-ending .ending-interviewees {
+
+        display: block;
+
+        margin-top: 10px;
+
+        font-size: 20px;
+
+        letter-spacing: 2px;
+
+        color: #ffffff;
+
+    }
+
+
+    /* 學校 */
+
+    #kp-ending .ending-school {
+
+        font-family: "Noto Sans TC", sans-serif;
+
+        font-size: 17px;
+
+        font-weight: 400;
+
+        line-height: 2;
+
+        letter-spacing: 2px;
+
+        color: #e6e6e6;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    /* 製作團隊 */
+
+    #kp-ending .ending-team {
+
+        font-family: "Noto Sans TC", sans-serif;
+
+        font-size: 17px;
+
+        font-weight: 400;
+
+        line-height: 2;
+
+        letter-spacing: 2px;
+
+        color: #e6e6e6;
+
+    }
+
+
+    /* 版權資訊 */
+
+    #kp-ending .ending-copyright {
+
+        margin-top: 100px;
+
+        font-family: "Noto Sans TC", sans-serif;
+
+        font-size: 13px;
+
+        font-weight: 400;
+
+        line-height: 2;
+
+        letter-spacing: 1.5px;
+
+        color: rgba(255, 255, 255, 0.6);
+
+    }
+
+
+    /* ==================== 平板版 ==================== */
+
+    @media screen and (max-width: 1024px) {
+
+        #kp-ending .ending-text-block {
+
+            padding-left: 7vw;
+
+            padding-right: 7vw;
+
+        }
+
+
+        #kp-ending .ending-paragraph-two {
+
+            max-width: 100%;
+
+        }
+
+
+        #kp-ending .ending-quote {
+
+            max-width: 100%;
+
+        }
+
+
+        #kp-ending .ending-center .ending-text {
+
+            max-width: 100%;
+
+        }
+
+    }
+
+
+    /* ==================== 手機版 RWD ==================== */
+
+    @media screen and (max-width: 768px) {
+
+        #kp-ending .ending-canvas {
+
+            object-fit: contain;
+
+            object-position: center 25%;
+
+            filter: brightness(0.78);
+
+        }
+
+
+        #kp-ending .ending-overlay {
+
+            background:
+
+                linear-gradient(
+                    to bottom,
+                    #080808 0%,
+                    rgba(0, 0, 0, 0.08) 18%,
+                    rgba(0, 0, 0, 0.18) 35%,
+                    rgba(8, 8, 8, 0.65) 53%,
+                    rgba(8, 8, 8, 0.92) 75%,
+                    #080808 100%
+                );
+
+        }
+
+
+        #kp-ending .ending-side-overlay {
+
+            background: rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        #kp-ending .ending-text-block {
+
+            min-height: 100svh;
+
+            padding: 12svh 8vw 14svh;
+
+            align-items: flex-end;
+
+        }
+
+
+        #kp-ending .ending-text {
+
+            width: 100%;
+
+            max-width: 100%;
+
+            font-size: 17px;
+
+            line-height: 1.95;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        #kp-ending .ending-paragraph-two {
+
+            text-align: justify;
+
+        }
+
+
+        #kp-ending .ending-quote {
+
+            font-size: 19px;
+
+            line-height: 2;
+
+            letter-spacing: 1px;
+
+            text-align: left;
+
+        }
+
+
+        /* 手機版允許自然換行 */
+
+        #kp-ending .ending-line {
+
+            display: inline;
+
+        }
+
+
+        #kp-ending .ending-center {
+
+            justify-content: center;
+
+        }
+
+
+        #kp-ending .ending-center .ending-text {
+
+            font-size: 17px;
+
+            line-height: 2;
+
+            text-align: center;
+
+        }
+
+
+        #kp-ending .ending-transition {
+
+            height: 45svh;
+
+        }
+
+
+        #kp-ending .ending-final {
+
+            min-height: 115svh;
+
+            padding-bottom: 18svh;
+
+        }
+
+
+        #kp-ending .ending-final .ending-text {
+
+            font-size: 19px;
+
+            line-height: 2.2;
+
+            letter-spacing: 1.5px;
+
+        }
+
+
+        #kp-ending .ending-outro-space {
+
+            height: 45svh;
+
+        }
+
+
+        /* 手機版片尾名單 */
+
+        #kp-ending .ending-credits {
+
+            min-height: 85svh;
+
+            padding: 12svh 6vw 8svh;
+
+        }
+
+
+        #kp-ending .ending-thanks {
+
+            font-size: 18px;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 65px;
+
+        }
+
+
+        #kp-ending .ending-interviewees {
+
+            font-size: 17px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        #kp-ending .ending-school {
+
+            font-size: 15px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        #kp-ending .ending-team {
+
+            font-size: 15px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        #kp-ending .ending-copyright {
+
+            margin-top: 80px;
+
+            font-size: 12px;
+
+            letter-spacing: 0.5px;
+
+        }
+
+    }
+
+
+    /* 小尺寸手機 */
+
+    @media screen and (max-width: 380px) {
+
+        #kp-ending .ending-text {
+
+            font-size: 16px;
+
+        }
+
+
+        #kp-ending .ending-quote {
+
+            font-size: 18px;
+
+        }
+
+
+        #kp-ending .ending-final .ending-text {
+
+            font-size: 18px;
+
+        }
+
+
+        #kp-ending .ending-team {
+
+            font-size: 14px;
+
+        }
+
+    }
+
+</style>
+
+
+<div id="kp-ending">
+
+
+    <!-- ==================================================
+         動畫故事區域
+    ================================================== -->
+
+    <div class="ending-story">
+
+
+        <!-- ==================== 固定動畫背景 ==================== -->
+
+        <div class="ending-sticky">
+
+
+            <!-- 跑1.png 到跑24.png -->
+
+            <canvas
+                class="ending-canvas ending-run-canvas"
+                aria-hidden="true">
+            </canvas>
+
+
+            <!-- 跳1.png 到跳11.png -->
+
+            <canvas
+                class="ending-canvas ending-jump-canvas"
+                aria-hidden="true">
+            </canvas>
+
+
+            <!-- 暗色遮罩 -->
+
+            <div class="ending-overlay"></div>
+
+
+            <!-- 左側遮罩 -->
+
+            <div class="ending-side-overlay"></div>
+
+
+            <!-- 最後漸黑遮罩 -->
+
+            <div class="ending-fade-black"></div>
+
+
+        </div>
+
+
+
+        <!-- ==================================================
+             內文開始
+        ================================================== -->
+
+        <div class="ending-content">
+
+
+            <!-- ==================== 跑步動畫 ==================== -->
+
+            <div class="ending-run-content">
+
+
+                <!-- 第一段 -->
+
+                <div class="ending-text-block">
+
+                    <div class="ending-text ending-paragraph-one">
+
+                        <p>
+                            在成長的路上，你我或許都曾懷抱過看似遙遠的夢想：成為太空人、當上總統，或是駕著賽車衝過終點。隨著年紀漸長，我們開始習慣在夢想與現實之間做選擇，有些夢想慢慢改變模樣，有些則被收進心裡。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 第二段：兩行結束 -->
+
+                <div class="ending-text-block">
+
+                    <div class="ending-text ending-paragraph-two">
+
+                        <p>
+                            <span class="ending-line">在你我身旁，仍有一些人，願意為了心中的舞台一再嘗試。</span><span class="ending-line">他們練習、等待，面對挫折與未知，也在一次次舞動中，摸索自己的方向。</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 第三段：Fiona 引言，黃色兩行 -->
+
+                <div class="ending-text-block">
+
+                    <div class="ending-text ending-quote">
+
+                        <p>
+                            <span class="ending-line">一路上陪著Tilyah的Fiona說道：</span><span class="ending-line">「想試就去試。你只有試過了，才會知道自己到底想要什麼，不管結果如何。」</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 跑步與跳躍的交疊淡入淡出區域
+            ================================================== -->
+
+            <div class="ending-transition"></div>
+
+
+
+            <!-- ==================== 跳躍動畫 ==================== -->
+
+            <div class="ending-jump-content">
+
+
+                <!-- 第四段：又何嘗放第二行 -->
+
+                <div class="ending-text-block ending-center">
+
+                    <div class="ending-text">
+
+                        <p>
+                            <span class="ending-line">「成爲K-Pop偶像」聽來是無比漫長，但在這些少女們身上，</span><span class="ending-line">又何嘗不是一種幫助她們認識自己的成長方式呢？</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 第五段：但這些少女放第二行 -->
+
+                <div class="ending-text-block ending-center">
+
+                    <div class="ending-text">
+
+                        <p>
+                            <span class="ending-line">這條K-pop的路能夠走到哪裡，還沒有人知道，</span><span class="ending-line">但這些少女朝著夢想所踏出的腳步，沒有那麼輕易喊停。</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 第六段：最後結語，黃色兩行 -->
+
+                <div class="ending-text-block ending-center ending-final">
+
+                    <div class="ending-text">
+
+                        <p>
+                            <span class="ending-line">或許在這個產業裡追夢很難，這點無人不曉，</span><span class="ending-line">但就像一般人追尋夢想一樣，這就是他們的夢想。</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- 結尾漸黑停留空間 -->
+
+            <div class="ending-outro-space"></div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         片尾製作名單
+    ================================================== -->
+
+    <footer class="ending-credits">
+
+
+        <!-- 特別感謝 -->
+
+        <div class="ending-thanks">
+
+            <p>特別感謝所有受訪者</p>
+
+            <span class="ending-interviewees">
+                Angel、Fiona、關關、婕婕
+            </span>
+
+        </div>
+
+
+
+        <!-- 學校 -->
+
+        <div class="ending-school">
+
+            <p>國立臺灣大學新聞研究所</p>
+
+        </div>
+
+
+
+        <!-- 製作團隊 -->
+
+        <div class="ending-team">
+
+            <p>製作團隊丨何妍萱、張惟萱、鄭絜云</p>
+
+        </div>
+
+
+
+        <!-- 版權資訊 -->
+
+        <div class="ending-copyright">
+
+            <p>Copyright©2026 版權所有，禁止擅自轉貼節錄</p>
+
+        </div>
+
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- ==================================================
+     JavaScript 逐格動畫控制
+================================================== -->
+
+<script>
+
+(() => {
+
+    /* ==================== 基本設定 ==================== */
+
+    const root = document.getElementById("kp-ending");
+
+    if (!root) return;
+
+
+    /* 圖片與 HTML 放在同一層 */
+
+    const imageFolder = "./";
+
+
+    /* 圖片數量 */
+
+    const runTotal = 24;
+
+    const jumpTotal = 11;
+
+
+    /* 取得網頁元素 */
+
+    const story = root.querySelector(".ending-story");
+
+    const sticky = root.querySelector(".ending-sticky");
+
+    const transition = root.querySelector(".ending-transition");
+
+    const finalBlock = root.querySelector(".ending-final");
+
+    const runCanvas = root.querySelector(".ending-run-canvas");
+
+    const jumpCanvas = root.querySelector(".ending-jump-canvas");
+
+    const sideOverlay = root.querySelector(".ending-side-overlay");
+
+    const blackOverlay = root.querySelector(".ending-fade-black");
+
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    let ticking = false;
+
+
+
+    /* ==================== 限制數值範圍 ==================== */
+
+    function clamp(value, min = 0, max = 1) {
+
+        return Math.max(
+            min,
+            Math.min(max, value)
+        );
+
+    }
+
+
+
+    /* ==================== 柔和漸變 ==================== */
+
+    function smoothStep(value) {
+
+        const t = clamp(value);
+
+        return t * t * (3 - 2 * t);
+
+    }
+
+
+
+    /* ==================== 圖片序列控制 ==================== */
+
+    function createSequence(canvas, prefix, total) {
+
+        const ctx = canvas.getContext("2d");
+
+        const images = new Array(total);
+
+        let currentFrame = -1;
+
+
+
+        /* 載入圖片 */
+
+        function loadImage(index) {
+
+            if (
+                index < 0 ||
+                index >= total ||
+                images[index]
+            ) {
+                return;
+            }
+
+
+            const img = new Image();
+
+            images[index] = img;
+
+            img.decoding = "async";
+
+
+            img.onload = () => {
+
+                requestUpdate();
+
+            };
+
+
+            img.onerror = () => {
+
+                console.warn(
+                    "無法載入圖片：" +
+                    prefix +
+                    (index + 1) +
+                    ".png"
+                );
+
+            };
+
+
+            img.src =
+                imageFolder +
+                prefix +
+                (index + 1) +
+                ".png";
+
+        }
+
+
+
+        /* 繪製圖片 */
+
+        function drawFrame(index) {
+
+            const img = images[index];
+
+
+            if (
+                !img ||
+                !img.complete ||
+                img.naturalWidth === 0
+            ) {
+                return false;
+            }
+
+
+            if (currentFrame === index) {
+
+                return true;
+
+            }
+
+
+            if (
+                canvas.width !== img.naturalWidth ||
+                canvas.height !== img.naturalHeight
+            ) {
+
+                canvas.width = img.naturalWidth;
+
+                canvas.height = img.naturalHeight;
+
+            }
+
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+
+            ctx.drawImage(
+                img,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+
+            currentFrame = index;
+
+            return true;
+
+        }
+
+
+
+        /* 依照滑動進度切換圖片 */
+
+        function update(progress) {
+
+            const safeProgress = clamp(progress);
+
+
+            const targetFrame = reducedMotion.matches
+
+                ? 0
+
+                : Math.round(
+                    safeProgress * (total - 1)
+                );
+
+
+            /* 優先載入當前圖片 */
+
+            loadImage(targetFrame);
+
+
+            /* 預先載入前後圖片 */
+
+            if (!reducedMotion.matches) {
+
+                for (let i = 1; i <= 5; i++) {
+
+                    loadImage(targetFrame + i);
+
+                    loadImage(targetFrame - i);
+
+                }
+
+            }
+
+
+            /* 顯示當前圖片 */
+
+            const success = drawFrame(targetFrame);
+
+
+            /* 避免圖片尚未載入時畫面閃爍 */
+
+            if (!success && currentFrame === -1) {
+
+                for (let i = 1; i < total; i++) {
+
+                    if (drawFrame(targetFrame - i)) {
+                        break;
+                    }
+
+                    if (drawFrame(targetFrame + i)) {
+                        break;
+                    }
+
+                }
+
+            }
+
+        }
+
+
+
+        return {
+
+            update,
+
+            loadImage,
+
+            hasFrame: () => currentFrame !== -1
+
+        };
+
+    }
+
+
+
+    /* ==================== 建立跑步圖片序列 ==================== */
+
+    const runSequence = createSequence(
+
+        runCanvas,
+
+        "跑",
+
+        runTotal
+
+    );
+
+
+
+    /* ==================== 建立跳躍圖片序列 ==================== */
+
+    const jumpSequence = createSequence(
+
+        jumpCanvas,
+
+        "跳",
+
+        jumpTotal
+
+    );
+
+
+
+    /* ==================== 更新動畫 ==================== */
+
+    function updateAnimation() {
+
+        const storyRect = story.getBoundingClientRect();
+
+        const transitionRect = transition.getBoundingClientRect();
+
+        const finalRect = finalBlock.getBoundingClientRect();
+
+        const viewHeight = sticky.clientHeight;
+
+
+        /* 離開此章節時暫停運算 */
+
+        if (
+
+            storyRect.top > window.innerHeight * 1.5 ||
+
+            storyRect.bottom < -window.innerHeight
+
+        ) {
+
+            return;
+
+        }
+
+
+
+        /* ==================== 計算目前滑動距離 ==================== */
+
+        const scrollPosition = -storyRect.top;
+
+
+        const totalDistance = Math.max(
+
+            1,
+
+            storyRect.height - viewHeight
+
+        );
+
+
+
+        /* ==================== 場景交接位置 ==================== */
+
+        const transitionTop =
+
+            transitionRect.top - storyRect.top;
+
+
+        const transitionHeight =
+
+            transitionRect.height;
+
+
+        const transitionStart =
+
+            transitionTop - viewHeight * 0.75;
+
+
+        const transitionEnd =
+
+            transitionTop +
+            transitionHeight -
+            viewHeight * 0.25;
+
+
+
+        /* ==================== 跑步動畫進度 ==================== */
+
+        const runProgress = clamp(
+
+            scrollPosition /
+
+            Math.max(1, transitionStart)
+
+        );
+
+
+
+        /* ==================== 跳躍動畫進度 ==================== */
+
+        const finalCenter =
+
+            finalRect.top -
+            storyRect.top +
+            finalRect.height / 2 -
+            viewHeight / 2;
+
+
+        const jumpProgress = clamp(
+
+            (scrollPosition - transitionEnd) /
+
+            Math.max(1, finalCenter - transitionEnd)
+
+        );
+
+
+
+        /* ==================== 更新跑步圖片 ==================== */
+
+        if (scrollPosition <= transitionEnd + viewHeight) {
+
+            runSequence.update(runProgress);
+
+        }
+
+
+
+        /* ==================== 更新跳躍圖片 ==================== */
+
+        if (scrollPosition >= transitionStart - viewHeight) {
+
+            jumpSequence.update(jumpProgress);
+
+        }
+
+
+
+        /* ==================== 兩幕柔和交疊 ==================== */
+
+        let fadeProgress = clamp(
+
+            (scrollPosition - transitionStart) /
+
+            Math.max(
+                1,
+                transitionEnd - transitionStart
+            )
+
+        );
+
+
+        fadeProgress = smoothStep(fadeProgress);
+
+
+
+        /* 如果跳躍圖片還沒載入，就先保留跑步背景 */
+
+        if (!jumpSequence.hasFrame()) {
+
+            fadeProgress = 0;
+
+        }
+
+
+
+        /* 跑步背景與跳躍背景交疊淡化 */
+
+        runCanvas.style.opacity =
+
+            String(1 - fadeProgress);
+
+
+        jumpCanvas.style.opacity =
+
+            String(fadeProgress);
+
+
+
+        /* 左側暗色遮罩同步消失 */
+
+        sideOverlay.style.opacity =
+
+            String(1 - fadeProgress);
+
+
+
+        /* ==================== 最後漸黑 ==================== */
+
+        const fadeBlackStart = finalCenter;
+
+
+        const fadeBlackEnd = totalDistance;
+
+
+        let blackProgress = clamp(
+
+            (scrollPosition - fadeBlackStart) /
+
+            Math.max(
+                1,
+                fadeBlackEnd - fadeBlackStart
+            )
+
+        );
+
+
+        blackProgress = smoothStep(blackProgress);
+
+
+        blackOverlay.style.opacity =
+
+            String(blackProgress);
+
+    }
+
+
+
+    /* ==================== 效能優化 ==================== */
+
+    function requestUpdate() {
+
+        if (ticking) return;
+
+
+        ticking = true;
+
+
+        window.requestAnimationFrame(() => {
+
+            ticking = false;
+
+            updateAnimation();
+
+        });
+
+    }
+
+
+
+    /* ==================== 監聽滑鼠滾動 ==================== */
+
+    window.addEventListener(
+
+        "scroll",
+
+        requestUpdate,
+
+        { passive: true }
+
+    );
+
+
+
+    /* ==================== 監聽視窗大小 ==================== */
+
+    window.addEventListener(
+
+        "resize",
+
+        requestUpdate
+
+    );
+
+
+
+    /* ==================== 網頁載入完成 ==================== */
+
+    window.addEventListener(
+
+        "load",
+
+        requestUpdate
+
+    );
+
+
+
+    /* ==================== 螢幕方向改變 ==================== */
+
+    window.addEventListener(
+
+        "orientationchange",
+
+        requestUpdate
+
+    );
+
+
+
+    /* ==================== 系統動態偏好 ==================== */
+
+    if (reducedMotion.addEventListener) {
+
+        reducedMotion.addEventListener(
+
+            "change",
+
+            requestUpdate
+
+        );
+
+    }
+
+
+
+    /* ==================== 字體載入後重新計算 ==================== */
+
+    if (document.fonts) {
+
+        document.fonts.ready.then(() => {
+
+            requestUpdate();
+
+        });
+
+    }
+
+
+
+    /* ==================== 預先載入首張圖片 ==================== */
+
+    runSequence.loadImage(0);
+
+    jumpSequence.loadImage(0);
+
+
+
+    /* ==================== 初始化 ==================== */
+
+    requestUpdate();
+
+})();
+
+</script>
+
+
+<!-- ==================================================
+     最後一個章節結束
+================================================== -->
+
+
+</body>
+
+</html>

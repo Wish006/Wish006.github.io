@@ -1,0 +1,3926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>我能成為下個周子瑜嗎？──臺灣年輕人的韓團夢</title>
+
+    <style>
+
+        /* ==========================================
+           01. 全站基本設定
+        ========================================== */
+
+        :root {
+            --background: #02030c;
+            --purple: #12102d;
+            --white: #ffffff;
+            --yellow: #ffdf86;
+
+            --main-font:
+                "ZevHeiTC-N Web",
+                "宙黑體 N",
+                "PingFang TC",
+                "Noto Sans TC",
+                "Microsoft JhengHei",
+                sans-serif;
+
+            --opening-size: clamp(20px, 1.85vw, 36px);
+            --body-size: clamp(18px, 1.35vw, 25px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background: var(--background);
+        }
+
+        body {
+            background: var(--background);
+            color: var(--white);
+
+            font-family: var(--main-font);
+
+            overflow-x: clip;
+
+            line-height: 2;
+            letter-spacing: 0.035em;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+        }
+
+        .sticky-stage {
+            position: sticky;
+            top: 0;
+
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .sequence {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+        }
+
+        .sequence canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+
+            will-change: opacity, transform;
+        }
+
+
+        /* ==========================================
+           02. 開場走路動畫
+        ========================================== */
+
+        #opening-story {
+            height: 760vh;
+            height: 760svh;
+        }
+
+        .opening-stage {
+            background: var(--background);
+        }
+
+        .walk-layer,
+        .dusk-layer {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .walk-layer {
+            z-index: 1;
+        }
+
+        .dusk-layer {
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .walk-shade {
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 0, 15, 0.53) 0%,
+                    rgba(0, 0, 15, 0.2) 52%,
+                    rgba(0, 0, 15, 0.08) 100%
+                ),
+                linear-gradient(
+                    to top,
+                    rgba(2, 3, 12, 0.38),
+                    transparent 50%
+                );
+        }
+
+        .walk-text {
+            position: absolute;
+
+            top: 43%;
+            left: 10%;
+
+            width: 42%;
+
+            font-size: var(--opening-size);
+            font-weight: 400;
+
+            line-height: 2.1;
+            color: white;
+
+            text-shadow:
+                0 2px 14px rgba(0, 0, 0, 0.75);
+
+            z-index: 4;
+        }
+
+
+        /* ==========================================
+           03. 傳單背景
+        ========================================== */
+
+        .dusk-frame {
+            filter:
+                brightness(0.58)
+                saturate(0.86);
+        }
+
+        .dusk-overlay {
+            position: absolute;
+            inset: 0;
+
+            background: rgba(4, 5, 20, 0.35);
+        }
+
+        .dusk-vignette {
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    transparent 15%,
+                    rgba(2, 3, 12, 0.18) 60%,
+                    rgba(2, 3, 12, 0.58) 100%
+                );
+        }
+
+        .dusk-darkness {
+            position: absolute;
+            inset: 0;
+
+            background: var(--background);
+
+            opacity: 0;
+            z-index: 3;
+
+            pointer-events: none;
+        }
+
+
+        /* ==========================================
+           04. 傳單文字
+        ========================================== */
+
+        .dusk-intro {
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            width: 90%;
+            max-width: 1900px;
+
+            transform: translate(-50%, -50%);
+
+            text-align: center;
+
+            font-size: clamp(17px, 1.54vw, 29px);
+            font-weight: 400;
+
+            line-height: 2;
+
+            color: white;
+
+            text-shadow:
+                0 2px 15px rgba(0, 0, 0, 0.85);
+
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .dusk-intro p {
+            margin-bottom: 0.45em;
+            text-wrap: pretty;
+        }
+
+        .dusk-intro .last-question {
+            margin-top: 2em;
+            margin-bottom: 0;
+        }
+
+
+        /* ==========================================
+           05. 五個散落問題
+        ========================================== */
+
+        .dusk-questions {
+            position: absolute;
+            inset: 0;
+
+            opacity: 0;
+            z-index: 6;
+
+            pointer-events: none;
+        }
+
+        .dusk-question {
+            position: absolute;
+
+            color: white;
+
+            font-size: clamp(18px, 1.65vw, 31px);
+
+            line-height: 1.9;
+
+            text-align: center;
+            text-wrap: balance;
+
+            text-shadow:
+                0 2px 15px rgba(0, 0, 0, 0.95);
+
+            transform: translate(-50%, -50%);
+        }
+
+        .dusk-question:nth-child(1) {
+            top: 19%;
+            left: 27%;
+            width: 43%;
+        }
+
+        .dusk-question:nth-child(2) {
+            top: 30%;
+            left: 75%;
+            width: 37%;
+        }
+
+        .dusk-question:nth-child(3) {
+            top: 49%;
+            left: 43%;
+            width: 58%;
+        }
+
+        .dusk-question:nth-child(4) {
+            top: 68%;
+            left: 71%;
+            width: 46%;
+        }
+
+        .dusk-question:nth-child(5) {
+            top: 81%;
+            left: 26%;
+            width: 40%;
+        }
+
+
+        /* ==========================================
+           06. 冰山一角打字機
+        ========================================== */
+
+        #question-story {
+            height: 1120vh;
+            height: 1120svh;
+
+            background: var(--background);
+        }
+
+        .question-stage {
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #09091a 0%,
+                    #02030c 78%
+                );
+        }
+
+        .typewriter-container {
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            width: 90%;
+
+            transform: translate(-50%, -50%);
+
+            text-align: center;
+
+            font-size: var(--opening-size);
+
+            line-height: 2;
+
+            z-index: 3;
+        }
+
+        .typing-cursor {
+            display: none;
+        }
+
+
+        /* ==========================================
+           07. 十五個追夢問題
+        ========================================== */
+
+        .questions-container {
+            position: absolute;
+            inset: 0;
+
+            overflow: hidden;
+        }
+
+        .question {
+            position: absolute;
+
+            color: white;
+
+            font-size: clamp(17px, 1.25vw, 25px);
+
+            line-height: 1.9;
+
+            text-align: left;
+            text-wrap: balance;
+            line-break: strict;
+
+            opacity: 0;
+
+            will-change: opacity, transform;
+        }
+
+        .question:last-child {
+            font-size: clamp(20px, 1.8vw, 34px);
+            text-align: center;
+        }
+
+
+        /* ==========================================
+           08. 黃色標題前導文字
+        ========================================== */
+
+        #dream-transition {
+            height: 230vh;
+            height: 230svh;
+        }
+
+        .transition-stage {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: var(--background);
+        }
+
+        .transition-text {
+            width: 96%;
+
+            color: var(--yellow);
+
+            text-align: center;
+
+            font-size: clamp(18px, 1.65vw, 32px);
+
+            line-height: 2.4;
+
+            opacity: 0;
+        }
+
+        .transition-text span {
+            display: block;
+            text-wrap: balance;
+        }
+
+
+        /* ==========================================
+           09. 星空大標題及手電筒
+           標題底圖.jpg
+           大標.png
+        ========================================== */
+
+        #dream-title {
+            height: 260vh;
+            height: 260svh;
+
+            background: var(--background);
+        }
+
+        .title-stage {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #02030c;
+
+            --light-x: 50%;
+            --light-y: 50%;
+            --light-size: 18vw;
+            --light-strength: 0.4;
+
+            cursor: default;
+        }
+
+
+        /* 星空背景 */
+
+        .title-stage::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+
+                linear-gradient(
+                    to bottom,
+                    #02030c 0%,
+                    transparent 24%,
+                    transparent 74%,
+                    #02030c 100%
+                ),
+
+                radial-gradient(
+                    ellipse at center,
+                    #090621bd,
+                    #09072c66
+                ),
+
+                url("標題底圖.jpg")
+                center center / cover no-repeat;
+
+            opacity: 0.94;
+
+            z-index: 0;
+
+            pointer-events: none;
+        }
+
+
+        /* 暖黃色手電筒 */
+
+        .warm-light {
+            position: absolute;
+            inset: 0;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle var(--light-size)
+                    at var(--light-x) var(--light-y),
+
+                    rgba(255, 226, 170, 0.85) 0%,
+                    rgba(255, 202, 135, 0.48) 24%,
+                    rgba(255, 187, 115, 0.19) 52%,
+                    rgba(255, 181, 110, 0.05) 75%,
+                    transparent 100%
+                );
+
+            opacity: var(--light-strength);
+
+            z-index: 1;
+        }
+
+
+        /* 大標題圖片 */
+
+        .title-art {
+            position: relative;
+
+            width: 88%;
+            max-width: 1750px;
+
+            z-index: 2;
+
+            pointer-events: none;
+        }
+
+        .title-art img {
+            width: 100%;
+            height: auto;
+
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .title-base {
+            opacity: 0.82;
+        }
+
+        .title-highlight {
+            position: absolute;
+            inset: 0;
+
+            opacity: 1;
+
+            -webkit-mask-image:
+                radial-gradient(
+                    circle var(--light-size)
+                    at var(--art-x, 50%) var(--art-y, 50%),
+                    black 0%,
+                    black 25%,
+                    transparent 100%
+                );
+
+            mask-image:
+                radial-gradient(
+                    circle var(--light-size)
+                    at var(--art-x, 50%) var(--art-y, 50%),
+                    black 0%,
+                    black 25%,
+                    transparent 100%
+                );
+        }
+
+
+        /* 標題進出場漸變 */
+
+        .title-stage::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background: var(--background);
+
+            opacity: var(--title-fade, 1);
+
+            pointer-events: none;
+
+            z-index: 4;
+        }
+
+
+        /* ==========================================
+           10. 韓國流行文化背景 P3.png
+        ========================================== */
+
+        #kpop-background {
+            position: relative;
+
+            height: 335vh;
+            height: 335svh;
+
+            background: var(--background);
+
+            isolation: isolate;
+        }
+
+        .kpop-bg-stage {
+            position: sticky;
+            top: 0;
+
+            width: 100%;
+
+            height: 100vh;
+            height: 100svh;
+
+            overflow: hidden;
+
+            z-index: 0;
+        }
+
+        .kpop-bg-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            filter:
+                brightness(0.59)
+                saturate(0.9);
+        }
+
+        .kpop-bg-stage::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #02030c 0%,
+                    rgba(2, 3, 12, 0.35) 24%,
+                    rgba(2, 3, 12, 0.3) 72%,
+                    #02030c 100%
+                );
+        }
+
+        .kpop-content {
+            position: sticky;
+            top: 0;
+
+            z-index: 2;
+
+            width: min(78%, 1050px);
+
+            height: 100vh;
+            height: 100svh;
+
+            margin: -100svh auto 0;
+
+            display: grid;
+            place-items: center;
+        }
+
+        .kpop-paragraph {
+            grid-area: 1 / 1;
+
+            width: 100%;
+
+            font-size: var(--body-size);
+            line-height: 2.05;
+
+            text-align: justify;
+            text-align-last: left;
+            text-wrap: pretty;
+
+            text-shadow:
+                0 2px 12px rgba(0, 0, 0, 0.9);
+
+            opacity: 0;
+        }
+
+        #kpop-background.long {
+            height: auto;
+        }
+
+        .long .kpop-content {
+            position: relative;
+
+            height: auto;
+
+            display: block;
+
+            padding: 30svh 0;
+        }
+
+        .long .kpop-paragraph + .kpop-paragraph {
+            margin-top: 60svh;
+        }
+
+
+        /* ==========================================
+           11. 臺灣出道藝人介紹
+        ========================================== */
+
+        #taiwan-idols {
+            position: relative;
+
+            background: var(--background);
+        }
+
+        .idol-section {
+            position: relative;
+
+            min-height: 110vh;
+            min-height: 110svh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 10svh 0;
+        }
+
+        .idol-layout {
+            width: min(86%, 1650px);
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            align-items: center;
+
+            column-gap: 6vw;
+        }
+
+        .idol-text {
+            position: relative;
+            z-index: 2;
+
+            font-size: var(--body-size);
+            line-height: 2.25;
+
+            text-align: justify;
+            text-align-last: left;
+        }
+
+        .idol-text p + p {
+            margin-top: 2em;
+        }
+
+        .tzuyu .idol-text p:first-child {
+            font-size: 1.32em;
+
+            line-height: 1.75;
+
+            text-align: left;
+            text-wrap: balance;
+        }
+
+        .idol-image {
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+        }
+
+        .idol-image img {
+            width: 100%;
+            height: auto;
+
+            max-height: 84svh;
+
+            object-fit: contain;
+        }
+
+        .tzuyu {
+            background:
+                radial-gradient(
+                    ellipse at 80% 50%,
+                    rgba(71, 48, 104, 0.25),
+                    transparent 65%
+                );
+        }
+
+        .shuhua {
+            background:
+                radial-gradient(
+                    ellipse at 20% 50%,
+                    rgba(48, 57, 111, 0.27),
+                    transparent 65%
+                );
+        }
+
+        .james {
+            background:
+                radial-gradient(
+                    ellipse at 80% 50%,
+                    rgba(63, 49, 101, 0.22),
+                    transparent 65%
+                );
+        }
+
+
+        /* ==========================================
+           12. 追夢動機打字機
+        ========================================== */
+
+        #motivation-question {
+            height: 310vh;
+            height: 310svh;
+        }
+
+        .motivation-stage {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: var(--background);
+        }
+
+        .motivation-container {
+            width: 94%;
+
+            text-align: center;
+
+            font-size: var(--opening-size);
+            line-height: 2.3;
+        }
+
+        #motivation-typewriter {
+            white-space: pre-line;
+        }
+
+
+        /* ==========================================
+           13. 受訪者固定黃色標題
+        ========================================== */
+
+        #interviews {
+            position: relative;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #02030c,
+                    #0c0a1c 35%,
+                    #09091b 75%,
+                    #02030c
+                );
+        }
+
+        .interview-intro {
+            position: sticky;
+            top: 0;
+
+            z-index: 5;
+
+            width: 84%;
+            height: 12svh;
+
+            margin: 0 auto;
+
+            padding-top: 5svh;
+
+            font-size: clamp(21px, 1.62vw, 31px);
+            font-weight: 400;
+
+            color: var(--yellow);
+            line-height: 2.2;
+
+            pointer-events: none;
+
+            will-change: opacity;
+        }
+
+
+        /* ==========================================
+           14. 人物及對話框
+        ========================================== */
+
+        .interview-scene {
+            position: relative;
+
+            height: 235vh;
+            height: 235svh;
+        }
+
+        .interview-stage {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding-top: 12svh;
+        }
+
+        .interview-row {
+            width: min(84%, 1500px);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 6vw;
+        }
+
+        .person-right .interview-row {
+            flex-direction: row-reverse;
+        }
+
+        .person-left .interview-row {
+            flex-direction: row;
+        }
+
+        .interview-profile {
+            position: relative;
+
+            width: 27%;
+            flex-shrink: 0;
+
+            display: flex;
+
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .interview-avatar {
+            position: relative;
+
+            width: 100%;
+            max-width: 360px;
+
+            height: min(43svh, 450px);
+
+            display: flex;
+
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .interview-avatar img {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+            object-position: center bottom;
+
+            visibility: hidden;
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .interview-avatar img.active {
+            visibility: visible;
+        }
+
+        .avatar-fallback {
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            font-size: 24px;
+            color: #e6c4e9;
+
+            white-space: nowrap;
+        }
+
+        .interview-profile figcaption {
+            width: 100%;
+            max-width: 400px;
+
+            margin-top: 25px;
+
+            font-size: clamp(15px, 1.05vw, 20px);
+            line-height: 1.95;
+
+            text-align: center;
+            text-wrap: balance;
+
+            opacity: 0;
+        }
+
+
+        /* 對話框 */
+
+        .speech-bubble {
+            position: relative;
+
+            flex: 1;
+
+            padding: clamp(28px, 3.5vw, 68px);
+
+            border-radius: 38px;
+
+            font-size: var(--body-size);
+            line-height: 2.2;
+
+            text-align: justify;
+            text-align-last: left;
+
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .speech-bubble h3 {
+            font-size: clamp(23px, 1.85vw, 36px);
+            font-weight: 500;
+
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .person-right .speech-bubble {
+            background: #352537;
+        }
+
+        .person-right .speech-bubble h3 {
+            color: #f2a7d2;
+        }
+
+        .person-left .speech-bubble {
+            background: #292842;
+        }
+
+        .person-left .speech-bubble h3 {
+            color: #c7b9ff;
+        }
+
+        .speech-bubble::after {
+            content: "";
+
+            position: absolute;
+            top: 43%;
+
+            width: 0;
+            height: 0;
+
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+        }
+
+        .person-right .speech-bubble::after {
+            right: -23px;
+
+            border-left: 25px solid #352537;
+        }
+
+        .person-left .speech-bubble::after {
+            left: -23px;
+
+            border-right: 25px solid #292842;
+        }
+
+
+        /* ==========================================
+           15. 四位受訪者總結
+        ========================================== */
+
+        #interview-ending {
+            position: relative;
+
+            min-height: 110vh;
+            min-height: 110svh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #121027 0%,
+                    #02030c 78%
+                );
+
+            padding: 20svh 0;
+        }
+
+        .ending-text {
+            width: min(82%, 34em);
+
+            margin: 0 auto;
+
+            font-size: clamp(20px, 1.55vw, 30px);
+            line-height: 2.2;
+
+            text-align: justify;
+            text-align-last: left;
+
+            text-wrap: pretty;
+        }
+
+
+        /* ==========================================
+           16. 平板版
+        ========================================== */
+
+        @media (max-width: 1024px) {
+
+            .dusk-intro {
+                width: 87%;
+                line-height: 2;
+            }
+
+            .idol-layout {
+                width: 88%;
+                column-gap: 5vw;
+            }
+
+            .interview-row {
+                width: 88%;
+                gap: 5vw;
+            }
+
+            .speech-bubble {
+                padding: 32px;
+                font-size: 17px;
+            }
+
+            .transition-text {
+                font-size: 18px;
+            }
+
+            .interview-profile {
+                width: 30%;
+            }
+
+        }
+
+
+        /* ==========================================
+           17. 手機版
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            :root {
+                --opening-size: 19px;
+                --body-size: 17px;
+            }
+
+            #opening-story {
+                height: 800svh;
+            }
+
+            .walk-frame {
+                height: min(73svh, 138vw);
+
+                -webkit-mask-image:
+                    linear-gradient(
+                        to bottom,
+                        black 72%,
+                        transparent 100%
+                    );
+
+                mask-image:
+                    linear-gradient(
+                        to bottom,
+                        black 72%,
+                        transparent 100%
+                    );
+            }
+
+            .walk-text {
+                left: 8%;
+                top: 65%;
+
+                width: 84%;
+
+                line-height: 2;
+                font-size: 19px;
+            }
+
+            .dusk-intro {
+                width: 86%;
+
+                font-size: clamp(15px, 4vw, 18px);
+                line-height: 1.95;
+            }
+
+            .dusk-intro p {
+                margin-bottom: 0.8em;
+            }
+
+            .dusk-intro .last-question {
+                margin-top: 1.5em;
+            }
+
+            .dusk-question {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+
+            .dusk-question:nth-child(1) {
+                top: 14%;
+                left: 42%;
+                width: 76%;
+            }
+
+            .dusk-question:nth-child(2) {
+                top: 31%;
+                left: 61%;
+                width: 72%;
+            }
+
+            .dusk-question:nth-child(3) {
+                top: 49%;
+                left: 47%;
+                width: 84%;
+            }
+
+            .dusk-question:nth-child(4) {
+                top: 68%;
+                left: 58%;
+                width: 76%;
+            }
+
+            .dusk-question:nth-child(5) {
+                top: 84%;
+                left: 41%;
+                width: 74%;
+            }
+
+            #question-story {
+                height: 1300svh;
+            }
+
+            .typewriter-container {
+                width: 85%;
+                font-size: 19px;
+                line-height: 2;
+            }
+
+            .question {
+                font-size: 16px;
+                line-height: 1.85;
+            }
+
+            .question:last-child {
+                font-size: 20px;
+            }
+
+            .transition-text {
+                width: 85%;
+                font-size: 18px;
+                line-height: 2.2;
+            }
+
+            .transition-text span + span {
+                margin-top: 1em;
+            }
+
+            .title-art {
+                width: 96%;
+            }
+
+            .kpop-content {
+                width: 84%;
+            }
+
+            .kpop-paragraph {
+                font-size: 16px;
+                line-height: 1.86;
+            }
+
+            .idol-section {
+                min-height: auto;
+                padding: 12svh 0;
+            }
+
+            .idol-layout {
+                width: 84%;
+
+                display: flex;
+
+                flex-direction: column;
+                gap: 42px;
+            }
+
+            .idol-image {
+                order: -1;
+            }
+
+            .idol-image img {
+                max-height: 55svh;
+                width: 100%;
+            }
+
+            .idol-text {
+                line-height: 2.15;
+            }
+
+            .idol-text p + p {
+                margin-top: 1.5em;
+            }
+
+            .motivation-container {
+                width: 84%;
+                font-size: 19px;
+                line-height: 2.15;
+            }
+
+            .interview-intro {
+                width: 85%;
+                height: 9svh;
+
+                padding-top: 3svh;
+
+                font-size: 19px;
+                color: var(--yellow);
+            }
+
+            .interview-scene {
+                height: 265svh;
+            }
+
+            .interview-stage {
+                padding-top: 9svh;
+            }
+
+            .person-right .interview-row,
+            .person-left .interview-row {
+                width: 86%;
+
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .interview-profile {
+                width: 100%;
+            }
+
+            .interview-avatar {
+                width: 170px;
+                height: 23svh;
+                max-height: 210px;
+            }
+
+            .interview-profile figcaption {
+                margin-top: 10px;
+                width: 95%;
+
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .speech-bubble {
+                width: 100%;
+
+                padding: 22px 24px;
+                border-radius: 25px;
+
+                font-size: 15px;
+                line-height: 1.85;
+            }
+
+            .speech-bubble h3 {
+                font-size: 21px;
+                margin-bottom: 10px;
+            }
+
+            .person-right .speech-bubble::after,
+            .person-left .speech-bubble::after {
+                top: -14px;
+                left: 50%;
+                right: auto;
+
+                transform: translateX(-50%);
+
+                border-top: none;
+                border-left: 13px solid transparent;
+                border-right: 13px solid transparent;
+            }
+
+            .person-right .speech-bubble::after {
+                border-bottom: 16px solid #352537;
+            }
+
+            .person-left .speech-bubble::after {
+                border-bottom: 16px solid #292842;
+            }
+
+            .ending-text {
+                width: 82%;
+
+                font-size: 18px;
+                line-height: 2.25;
+
+                text-align: justify;
+                text-align-last: left;
+            }
+
+        }
+
+
+        /* ==========================================
+           18. 小尺寸手機
+        ========================================== */
+
+        @media (max-height: 700px) and (max-width: 768px) {
+
+            .interview-avatar {
+                height: 17svh;
+            }
+
+            .interview-profile figcaption {
+                font-size: 13px;
+                margin-top: 6px;
+            }
+
+            .speech-bubble {
+                font-size: 14px;
+                line-height: 1.7;
+                padding: 18px 20px;
+            }
+
+            .speech-bubble h3 {
+                font-size: 19px;
+                margin-bottom: 6px;
+            }
+
+            .person-right .interview-row,
+            .person-left .interview-row {
+                gap: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<main id="s01-story">
+
+
+    <!-- ==========================================
+         第一幕：走路及傳單
+    =========================================== -->
+
+    <section id="opening-story" class="scene">
+
+        <div class="sticky-stage opening-stage">
+
+
+            <!-- 走路背景 -->
+
+            <div class="walk-layer">
+
+                <div
+                    class="sequence walk-frame"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="walk-shade"></div>
+
+            </div>
+
+
+            <!-- 走路文字 -->
+
+            <div class="walk-text">
+
+                想像一下，<br>
+                你是一個熱愛 K-pop 的臺灣年輕人。
+
+            </div>
+
+
+            <!-- 傳單背景 -->
+
+            <div class="dusk-layer">
+
+                <div
+                    class="sequence dusk-frame"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="dusk-overlay"></div>
+
+                <div class="dusk-vignette"></div>
+
+            </div>
+
+            <div class="dusk-darkness"></div>
+
+
+            <!-- 傳單內文 -->
+
+            <div class="dusk-intro">
+
+                <p>
+                    走在路上的某天，一張偶像學院的宣傳單恰好飄到了你的手中。
+                </p>
+
+                <p>
+                    你低頭一看，上面印著幾位你熟悉的韓國偶像，底下寫著一行字：「想站上和他們一樣的舞台嗎？」
+                </p>
+
+                <p>
+                    你有點心動，想報名試鏡。但萬一真的選上了，你會願意去韓國當練習生嗎？
+                </p>
+
+                <p class="last-question">
+                    在離開熟悉的生活、前往陌生的地方受訓之前，你會考慮哪些事？
+                </p>
+
+            </div>
+
+
+            <!-- 五個散落問題 -->
+
+            <div class="dusk-questions">
+
+                <p class="dusk-question">
+                    或許，出國當練習生就有很大機會出道吧？
+                </p>
+
+                <p class="dusk-question">
+                    練習生的生活，應該還算輕鬆吧？
+                </p>
+
+                <p class="dusk-question">
+                    我有足夠亮眼的外表，唱得不好或跳得不好應該沒差吧？
+                </p>
+
+                <p class="dusk-question">
+                    如果要去韓國受訓，我還能繼續念書嗎？
+                </p>
+
+                <p class="dusk-question">
+                    爸媽，應該會支持我去追夢吧？
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         第二幕：冰山一角及十五個問題
+    =========================================== -->
+
+    <section id="question-story" class="scene">
+
+        <div class="sticky-stage question-stage">
+
+            <div class="typewriter-container">
+
+                <span id="typewriter"></span>
+
+            </div>
+
+            <div class="questions-container">
+
+                <p class="question">
+                    我沒上過專業的唱跳課，和那些從小就開始練的人一起試鏡，有機會嗎？
+                </p>
+
+                <p class="question">
+                    我只會跳舞，唱歌不太行，公司還會想選我嗎？
+                </p>
+
+                <p class="question">
+                    我的韓文只會自我介紹，面試的時候聽不懂怎麼辦？
+                </p>
+
+                <p class="question">
+                    聽說公司喜歡年紀小的練習生，我十六歲才開始會太晚嗎？
+                </p>
+
+                <p class="question">
+                    我平常只會跳韓團的舞，試鏡也可以跳我最熟的那首嗎？
+                </p>
+
+                <p class="question">
+                    第一輪只看一小段影片，我要怎麼讓人記住我？
+                </p>
+
+                <p class="question">
+                    我沒被選上，是因為實力不夠，還是剛好跟公司在找的人不一樣？
+                </p>
+
+                <p class="question">
+                    如果第一次落選，下次還能投同一家公司嗎？
+                </p>
+
+                <p class="question">
+                    腳受傷還要參加考核嗎？如果請假，我會不會錯過被看見的機會？
+                </p>
+
+                <p class="question">
+                    家人問我過得好不好，我敢跟他們說我其實很想家嗎？
+                </p>
+
+                <p class="question">
+                    如果我越練越不快樂，要怎麼分辨自己只是累了，還是真的想離開？
+                </p>
+
+                <p class="question">
+                    只要每次考核都表現好，我就有機會出道嗎？
+                </p>
+
+                <p class="question">
+                    公司挑出道成員時，除了唱跳，還會看我適不適合團體的風格嗎？
+                </p>
+
+                <p class="question">
+                    如果比我晚進公司的人先被排進出道名單，我還要繼續等嗎？
+                </p>
+
+                <p class="question">
+                    公司說「再等等」，我怎麼知道還要等多久？
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         第三幕：黃色前導文字
+    =========================================== -->
+
+    <section id="dream-transition" class="scene">
+
+        <div class="sticky-stage transition-stage">
+
+            <div class="transition-text">
+
+                <span>
+                    這一切，正是每個想追夢的臺灣年輕人會遇到的問題，
+                </span>
+
+                <span>
+                    然而在追夢成為偶像的這條路上，究竟是什麼樣貌呢？就讓我們一探究竟吧！
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         第四幕：星空大標題
+         底圖為 標題底圖.jpg
+         標題為 大標.png
+    =========================================== -->
+
+    <section id="dream-title" class="scene">
+
+        <div class="sticky-stage title-stage">
+
+            <div class="warm-light"></div>
+
+            <h1 class="title-art">
+
+                <img
+                    class="title-base"
+                    src="大標.png"
+                    alt="我能成為下個周子瑜嗎？──臺灣年輕人的韓團夢"
+                >
+
+                <img
+                    class="title-highlight"
+                    src="大標.png"
+                    alt=""
+                    aria-hidden="true"
+                >
+
+            </h1>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         第五幕：韓國流行文化背景
+    =========================================== -->
+
+    <section id="kpop-background">
+
+        <div class="kpop-bg-stage">
+
+            <img
+                class="kpop-bg-image"
+                src="P3.png"
+                alt=""
+                loading="lazy"
+            >
+
+        </div>
+
+        <div class="kpop-content">
+
+            <p class="kpop-paragraph">
+                從電視上聽見的韓劇歌曲，到手機裡的韓團 MV、舞蹈練習影片和演唱會片段，臺灣觀眾接觸韓國流行文化的方式愈來愈多。隨著韓國藝人陸續來臺舉辦演唱會和見面會，臺灣歌迷也有更多機會親眼見到喜愛的偶像。周子瑜、葉舒華等來自臺灣的成員，更讓臺灣觀眾在 K-pop 的舞台上看見熟悉的身影。
+            </p>
+
+            <p class="kpop-paragraph">
+                這股熱度也反映在串流收聽、專輯銷售和巡演版圖上。根據 Luminate（又稱尼爾森音樂統計，為知名音樂和娛樂產業數據供應商）發布的報告及相關出口資料，臺灣是韓國音樂重要的海外收聽市場之一，也是實體專輯消費活躍的市場。近年，也有不少韓國藝人將臺灣排入亞洲巡演行程，包含 TWICE、BTS、BIGBANG 等知名韓國團體。韓國藝人來得頻繁，粉絲便打趣說，他們來臺就像是走進自家廚房一樣，還把這股熱潮稱為「灶咖大賽」。而除了巡演，亞洲明星盛典（AAA）、金唱片大賞等大型頒獎典禮，近年也相繼在臺灣舉辦。
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         第六幕：在韓國出道的臺灣藝人
+    =========================================== -->
+
+    <section id="taiwan-idols">
+
+
+        <!-- 周子瑜 -->
+
+        <article class="idol-section tzuyu">
+
+            <div class="idol-layout">
+
+                <div class="idol-text">
+
+                    <p class="scroll-reveal">
+                        而在韓國出道的臺灣藝人究竟有誰呢？
+                    </p>
+
+                    <p class="scroll-reveal">
+                        不免俗地，許多人最先想到的第一個就是TWICE的周子瑜。1999 年出生於臺南的周子瑜，13 歲時在舞蹈教室的成果發表會上被韓國經紀公司 JYP 娛樂發掘。之後又經歷兩次徵選，才正式成為練習生。歷經約三年的訓練，子瑜逐漸受到觀眾的矚目，最終獲選為 TWICE 的一員，於 2015 年正式出道。
+                    </p>
+
+                </div>
+
+                <figure class="idol-image scroll-reveal">
+
+                    <img
+                        src="P4.png"
+                        alt="TWICE 周子瑜"
+                        loading="lazy"
+                    >
+
+                </figure>
+
+            </div>
+
+        </article>
+
+
+        <!-- 葉舒華 -->
+
+        <article class="idol-section shuhua">
+
+            <div class="idol-layout">
+
+                <figure class="idol-image scroll-reveal">
+
+                    <img
+                        src="P5.png"
+                        alt="I-DLE 葉舒華"
+                        loading="lazy"
+                    >
+
+                </figure>
+
+                <div class="idol-text">
+
+                    <p class="scroll-reveal">
+                        同樣踏上赴韓之路的，還有女團 I-DLE 的臺灣成員葉舒華。
+                    </p>
+
+                    <p class="scroll-reveal">
+                        2000 年出生的葉舒華，高中就讀華岡藝校。高二那年，她瞞著父母辦理休學，前往韓國接受練習生訓練。從離開臺灣到站上出道舞台，她走了約兩年，最終以 I-DLE 成員正式出道。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 趙雨凡 -->
+
+        <article class="idol-section james">
+
+            <div class="idol-layout">
+
+                <div class="idol-text">
+
+                    <p class="scroll-reveal">
+                        到了 2025 年，又有一位在臺灣長大的年輕人站上韓團的出道舞台。他是男團 CORTIS 的成員趙雨凡。
+                    </p>
+
+                    <p class="scroll-reveal">
+                        2005 年出生的趙雨凡擁有臺泰背景，自小在臺灣長大。在正式出道前，他便參與了多首 K-pop 歌曲的編舞與詞曲創作。2025 年，他以 CORTIS 成員的身分正式出道，團體也在出道後迅速受到關注。
+                    </p>
+
+                </div>
+
+                <figure class="idol-image scroll-reveal">
+
+                    <img
+                        src="P6.png"
+                        alt="CORTIS 趙雨凡"
+                        loading="lazy"
+                    >
+
+                </figure>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==========================================
+         第七幕：追夢動機打字機
+    =========================================== -->
+
+    <section id="motivation-question" class="scene">
+
+        <div class="sticky-stage motivation-stage">
+
+            <div class="motivation-container">
+
+                <span id="motivation-typewriter"></span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         第八幕：四位受訪者
+    =========================================== -->
+
+    <section id="interviews">
+
+        <div class="interview-intro">
+
+            <p>追夢的少女們是這樣說的：</p>
+
+        </div>
+
+
+        <!-- 關關 -->
+
+        <article
+            class="interview-scene person-right"
+            data-person="guanguan"
+        >
+
+            <div class="sticky-stage interview-stage">
+
+                <div class="interview-row">
+
+                    <figure class="interview-profile">
+
+                        <div
+                            class="interview-avatar"
+                            role="img"
+                            aria-label="關關的插畫"
+                        >
+
+                            <span class="avatar-fallback">
+                                關關
+                            </span>
+
+                        </div>
+
+                        <figcaption>
+                            十七歲的關關，現為高中生，<br>
+                            平常喜歡彈吉他、跳舞、唱歌
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="speech-bubble">
+
+                        <h3>關關</h3>
+
+                        <p>
+                            「我三歲的時候就開始聽 GFRIEND，後來也慢慢認識了 K-pop。上國中後，我喜歡上了 I-DLE，常常聽他們的歌，還買了專輯，就越來越喜歡。我也是透過國中朋友才知道韓國有徵選，後來就一直陸續參加了幾次。」
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Angel -->
+
+        <article
+            class="interview-scene person-left"
+            data-person="angel"
+        >
+
+            <div class="sticky-stage interview-stage">
+
+                <div class="interview-row">
+
+                    <figure class="interview-profile">
+
+                        <div
+                            class="interview-avatar"
+                            role="img"
+                            aria-label="Angel 的插畫"
+                        >
+
+                            <span class="avatar-fallback">
+                                Angel
+                            </span>
+
+                        </div>
+
+                        <figcaption>
+                            十八歲的Angel，現為高中生，<br>
+                            兼職當飲料店店員，<wbr>平常的興趣就是跳舞
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="speech-bubble">
+
+                        <h3>Angel</h3>
+
+                        <p>
+                            「我大概 9 歲的時候開始聽 TWICE 的〈TT〉，差不多 11 歲才開始學跳舞，一開始學的就是 K-pop 舞蹈。13 歲的時候，我才開始到各地參加徵選。不過，11 歲那年參加舞蹈教室的成果發表時，我就發現，原來自己這麼享受站在舞台上發光的感覺。」
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 婕婕 -->
+
+        <article
+            class="interview-scene person-right"
+            data-person="jiejie"
+        >
+
+            <div class="sticky-stage interview-stage">
+
+                <div class="interview-row">
+
+                    <figure class="interview-profile">
+
+                        <div
+                            class="interview-avatar"
+                            role="img"
+                            aria-label="婕婕的插畫"
+                        >
+
+                            <span class="avatar-fallback">
+                                婕婕
+                            </span>
+
+                        </div>
+
+                        <figcaption>
+                            十三歲的婕婕，現為國中生，<br>
+                            希望自己能成為可以帶給大家能量的偶像
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="speech-bubble">
+
+                        <h3>婕婕</h3>
+
+                        <p>
+                            「第一次接觸 K-pop 的時候差不多是國小二年級的時候，那個時候還不太清楚，後來五六年級時，慢慢喜歡上了 K-pop。我當初是因為很喜歡他們在舞台上的魅力，也讓我開始想像自己有一天能站在那樣的舞台上。」
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Tilyah -->
+
+        <article
+            class="interview-scene person-left"
+            data-person="taiyah"
+        >
+
+            <div class="sticky-stage interview-stage">
+
+                <div class="interview-row">
+
+                    <figure class="interview-profile">
+
+                        <div
+                            class="interview-avatar"
+                            role="img"
+                            aria-label="Tilyah 的插畫"
+                        >
+
+                            <span class="avatar-fallback">
+                                Tilyah
+                            </span>
+
+                        </div>
+
+                        <figcaption>
+                            十二歲的Tilyah，現為國小生
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="speech-bubble">
+
+                        <h3>Tilyah</h3>
+
+                        <p>
+                            同樣在追求舞台的路上，今年小六的 Tilyah 則是從客廳裡的一場即興演出點燃了夢想。起初她曾因抗拒拉筋疼痛而放棄芭蕾，直到小二那年，七歲的她自己看 YouTube 自學了一首 K-pop 舞蹈，擺好開場姿勢演出。媽媽回憶，音樂落下的瞬間，平時稚嫩的女兒彷彿變了一個人。這場意外的客廳秀，也讓媽媽發掘了女兒的舞台天賦，隨即為她尋找專業舞蹈教室，開啟了她一路至今的習舞之路。
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==========================================
+         第九幕：受訪者總結
+    =========================================== -->
+
+    <section id="interview-ending">
+
+        <div class="ending-text scroll-reveal">
+
+            <p>
+                三歲聽 K-pop、七歲看影片就能跳出一支完整的舞、九歲愛上舞蹈、十一歲喜歡上了 K-pop，從四位受訪者的經驗不難發現，這些孩子踏上這條路的起點，往往不是某個明確的職涯規畫，但也正因如此，KPOP 對他們而言，不只是娛樂，更是一扇打開夢想的窗。
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+(() => {
+
+    "use strict";
+
+
+    /* ==========================================
+       01. 共用函式
+    ========================================== */
+
+    const root =
+        document.querySelector("#s01-story");
+
+    const $ = selector =>
+        root.querySelector(selector);
+
+    const $$ = selector =>
+        Array.from(root.querySelectorAll(selector));
+
+    const clamp = (value, min = 0, max = 1) =>
+        Math.min(max, Math.max(min, value));
+
+
+    function range(value, start, end) {
+
+        return clamp(
+            (value - start) / (end - start)
+        );
+
+    }
+
+
+    function smooth(value) {
+
+        const t = clamp(value);
+
+        return t * t * (3 - 2 * t);
+
+    }
+
+
+    function fade(value, start, end) {
+
+        return smooth(
+            range(value, start, end)
+        );
+
+    }
+
+
+    function getProgress(section, stage) {
+
+        const rect =
+            section.getBoundingClientRect();
+
+        const distance = Math.max(
+            1,
+            section.offsetHeight - stage.offsetHeight
+        );
+
+        return clamp(-rect.top / distance);
+
+    }
+
+
+    function setOpacity(element, value) {
+
+        element.style.opacity = clamp(value);
+
+    }
+
+
+    /* ==========================================
+       02. Canvas 連續圖片動畫
+    ========================================== */
+
+    function createSequence(container, filenames) {
+
+        const canvas =
+            document.createElement("canvas");
+
+        container.appendChild(canvas);
+
+        const ctx =
+            canvas.getContext("2d");
+
+        const isWalk =
+            container.classList.contains("walk-frame");
+
+        let targetIndex = 0;
+        let currentIndex = -1;
+        let pending = false;
+
+
+        const frames = filenames.map(
+            (filename, index) => {
+
+                const img = new Image();
+
+                img.decoding = "async";
+                img.draggable = false;
+
+
+                img.onload = async () => {
+
+                    try {
+
+                        await img.decode();
+
+                    } catch (error) {
+
+                        // 保留已載入圖片
+
+                    }
+
+                    if (!img.naturalWidth) {
+                        return;
+                    }
+
+                    img.ready = true;
+
+                    if (
+                        currentIndex < 0 ||
+                        index === targetIndex
+                    ) {
+
+                        scheduleDraw();
+
+                    }
+
+                };
+
+
+                img.onerror = () => {
+
+                    if (
+                        isWalk &&
+                        img.src.endsWith(".png")
+                    ) {
+
+                        img.src = filename.replace(
+                            ".png",
+                            ".jpg"
+                        );
+
+                    } else {
+
+                        console.warn(
+                            "找不到圖片",
+                            filename
+                        );
+
+                    }
+
+                };
+
+
+                img.src = filename;
+
+                return img;
+
+            }
+        );
+
+
+        function scheduleDraw() {
+
+            if (pending) {
+                return;
+            }
+
+            pending = true;
+
+            requestAnimationFrame(draw);
+
+        }
+
+
+        function draw() {
+
+            pending = false;
+
+            let index = targetIndex;
+
+
+            if (!frames[index].ready) {
+
+                if (currentIndex >= 0) {
+                    return;
+                }
+
+                index = frames.findIndex(
+                    frame => frame.ready
+                );
+
+                if (index < 0) {
+                    return;
+                }
+
+            }
+
+
+            const img = frames[index];
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            if (!width || !height) {
+                return;
+            }
+
+
+            const pixelRatio = Math.min(
+                window.devicePixelRatio || 1,
+                1.5,
+                1920 / width
+            );
+
+
+            const canvasWidth =
+                Math.round(width * pixelRatio);
+
+            const canvasHeight =
+                Math.round(height * pixelRatio);
+
+
+            if (
+                canvas.width !== canvasWidth ||
+                canvas.height !== canvasHeight
+            ) {
+
+                canvas.width = canvasWidth;
+                canvas.height = canvasHeight;
+
+                currentIndex = -1;
+
+            }
+
+
+            if (index === currentIndex) {
+                return;
+            }
+
+
+            const scale = Math.max(
+                canvasWidth / img.naturalWidth,
+                canvasHeight / img.naturalHeight
+            );
+
+
+            const drawWidth =
+                img.naturalWidth * scale;
+
+            const drawHeight =
+                img.naturalHeight * scale;
+
+
+            const positionX = isWalk
+                ? (window.innerWidth <= 768 ? 0.77 : 0.56)
+                : 0.5;
+
+            const positionY =
+                isWalk ? 0.65 : 0.5;
+
+
+            const x =
+                (canvasWidth - drawWidth) * positionX;
+
+            const y =
+                (canvasHeight - drawHeight) * positionY;
+
+
+            ctx.drawImage(
+                img,
+                x,
+                y,
+                drawWidth,
+                drawHeight
+            );
+
+
+            currentIndex = index;
+
+        }
+
+
+        const resizeObserver =
+            new ResizeObserver(scheduleDraw);
+
+        resizeObserver.observe(container);
+
+
+        return function updateSequence(progress) {
+
+            targetIndex = Math.round(
+                clamp(progress) * (frames.length - 1)
+            );
+
+            if (
+                targetIndex !== currentIndex &&
+                frames[targetIndex].ready
+            ) {
+
+                draw();
+
+            }
+
+        };
+
+    }
+
+
+    /* ==========================================
+       03. 走路圖片
+    ========================================== */
+
+    const walkImages = Array.from(
+
+        { length: 17 },
+
+        (_, index) =>
+            "frame-" +
+            String(index + 1).padStart(4, "0") +
+            ".png"
+
+    );
+
+
+    const updateWalkFrame = createSequence(
+        $(".walk-frame"),
+        walkImages
+    );
+
+
+    /* ==========================================
+       04. 傳單圖片
+       dusk-001.jpg ～ dusk-059.jpg
+       只取奇數
+    ========================================== */
+
+    const duskImages = Array.from(
+
+        { length: 30 },
+
+        (_, index) =>
+            "dusk-" +
+            String(index * 2 + 1).padStart(3, "0") +
+            ".jpg"
+
+    );
+
+
+    const updateDuskFrame = createSequence(
+        $(".dusk-frame"),
+        duskImages
+    );
+
+
+    /* ==========================================
+       05. 走路及傳單滑動控制
+    ========================================== */
+
+    const openingStory = $("#opening-story");
+    const openingStage = $(".opening-stage");
+
+    const walkLayer = $(".walk-layer");
+    const walkText = $(".walk-text");
+
+    const duskLayer = $(".dusk-layer");
+    const duskIntro = $(".dusk-intro");
+    const duskQuestions = $(".dusk-questions");
+    const duskDarkness = $(".dusk-darkness");
+
+
+    function updateOpening() {
+
+        const p = getProgress(
+            openingStory,
+            openingStage
+        );
+
+
+        /* 走路 */
+
+        updateWalkFrame(
+            range(p, 0, 0.175)
+        );
+
+
+        setOpacity(
+            walkText,
+            1 - fade(p, 0.085, 0.165)
+        );
+
+
+        /* 走路與傳單自然交疊 */
+
+        setOpacity(
+            duskLayer,
+            fade(p, 0.145, 0.255)
+        );
+
+
+        setOpacity(
+            walkLayer,
+            1 - fade(p, 0.26, 0.29)
+        );
+
+
+        /* 傳單動畫 */
+
+        updateDuskFrame(
+            range(p, 0.17, 0.70)
+        );
+
+
+        /* 傳單文字 */
+
+        const introIn =
+            fade(p, 0.23, 0.31);
+
+        const introOut =
+            1 - fade(p, 0.59, 0.69);
+
+
+        setOpacity(
+            duskIntro,
+            introIn * introOut
+        );
+
+
+        const introY =
+            (1 - introIn) * 28 -
+            (1 - introOut) * 20;
+
+
+        duskIntro.style.transform =
+            `translate(-50%, calc(-50% + ${introY}px))`;
+
+
+        /* 五個問題一起浮現 */
+
+        const questionIn =
+            fade(p, 0.68, 0.77);
+
+        const questionOut =
+            1 - fade(p, 0.89, 0.98);
+
+
+        setOpacity(
+            duskQuestions,
+            questionIn * questionOut
+        );
+
+
+        duskQuestions.style.transform =
+            `translateY(${(1 - questionIn) * 50}px)`;
+
+
+        /* 畫面漸黑 */
+
+        setOpacity(
+            duskDarkness,
+            fade(p, 0.84, 1)
+        );
+
+    }
+
+
+    /* ==========================================
+       06. 冰山一角打字機
+    ========================================== */
+
+    const questionStory = $("#question-story");
+
+    const questionStage = $(".question-stage");
+
+    const typewriterContainer =
+        $(".typewriter-container");
+
+    const typewriter = $("#typewriter");
+
+    const typingText =
+        "但你知道嗎，這些問題只是冰山一角，因為還有這些：";
+
+    const questions = $$(".question");
+
+
+    /* ==========================================
+       07. 十五個問題的位置
+    ========================================== */
+
+    const desktopPositions = [
+
+        [9, 20, 38],
+        [58, 63, 33],
+        [55, 27, 36],
+
+        [13, 68, 36],
+        [7, 24, 39],
+        [57, 69, 34],
+
+        [53, 18, 39],
+        [11, 61, 35],
+        [15, 28, 35],
+
+        [58, 67, 35],
+        [54, 21, 38],
+        [8, 65, 35],
+
+        [10, 20, 38],
+        [55, 64, 38],
+        [30, 45, 40]
+
+    ];
+
+
+    const mobilePositions = [
+
+        [7, 16, 78],
+        [15, 59, 78],
+        [12, 19, 80],
+
+        [7, 62, 80],
+        [6, 17, 82],
+        [16, 57, 76],
+
+        [10, 15, 82],
+        [7, 61, 78],
+        [8, 18, 82],
+
+        [14, 59, 78],
+        [12, 16, 80],
+        [6, 60, 80],
+
+        [7, 17, 82],
+        [12, 58, 80],
+        [9, 43, 82]
+
+    ];
+
+
+    function setQuestionPositions() {
+
+        const positions =
+            window.innerWidth <= 768
+                ? mobilePositions
+                : desktopPositions;
+
+
+        questions.forEach((question, index) => {
+
+            const [x, y, width] =
+                positions[index];
+
+            question.style.left = x + "%";
+            question.style.top = y + "%";
+            question.style.width = width + "%";
+
+            question.style.textAlign =
+                index === 14 ? "center" : "left";
+
+
+            const text =
+                question.textContent.trim();
+
+            const tail =
+                document.createElement("span");
+
+            tail.style.whiteSpace = "nowrap";
+
+            tail.textContent =
+                text.slice(-5);
+
+
+            question.replaceChildren(
+                text.slice(0, -5),
+                tail
+            );
+
+        });
+
+    }
+
+
+    /* ==========================================
+       08. 十五個問題浮現
+    ========================================== */
+
+    function updateQuestions() {
+
+        const p = getProgress(
+            questionStory,
+            questionStage
+        );
+
+
+        const sectionTop =
+            questionStory.getBoundingClientRect().top;
+
+        const stageHeight =
+            questionStage.offsetHeight;
+
+
+        const typingProgress = clamp(
+            -sectionTop / (stageHeight * 0.93)
+        );
+
+
+        const count = Math.floor(
+            typingProgress * typingText.length
+        );
+
+
+        typewriter.textContent =
+            typingText.slice(0, count);
+
+
+        setOpacity(
+            typewriterContainer,
+            1 - fade(p, 0.115, 0.155)
+        );
+
+
+        const duration =
+            window.innerWidth <= 768
+                ? 1.95
+                : 2.8;
+
+
+        const timeline =
+            range(p, 0.15, 0.97) *
+            (14 + duration);
+
+
+        questions.forEach((question, index) => {
+
+            const current =
+                timeline - index;
+
+
+            const appear =
+                fade(current, 0, 0.55);
+
+
+            const disappear =
+                index === 14
+
+                    ? 1 - fade(p, 0.97, 1)
+
+                    : 1 - fade(
+                        current,
+                        duration - 0.85,
+                        duration
+                    );
+
+
+            setOpacity(
+                question,
+                appear * disappear
+            );
+
+
+            const offsetY =
+                25 - 45 * clamp(current / duration);
+
+
+            question.style.transform =
+                `translateY(${offsetY}px)`;
+
+        });
+
+    }
+
+
+    /* ==========================================
+       09. 黃色前導文字
+    ========================================== */
+
+    const transitionSection =
+        $("#dream-transition");
+
+    const transitionStage =
+        $(".transition-stage");
+
+    const transitionText =
+        $(".transition-text");
+
+
+    function updateTransition() {
+
+        const p = getProgress(
+            transitionSection,
+            transitionStage
+        );
+
+
+        const enter =
+            fade(p, 0, 0.24);
+
+        const leave =
+            1 - fade(p, 0.72, 1);
+
+
+        setOpacity(
+            transitionText,
+            enter * leave
+        );
+
+
+        transitionText.style.transform =
+            `translateY(${(1 - enter) * 35}px)`;
+
+    }
+
+
+    /* ==========================================
+       10. 星空大標題手電筒效果
+    ========================================== */
+
+    const titleSection = $("#dream-title");
+
+    const titleStage = $(".title-stage");
+
+    const titleArt = $(".title-art");
+
+
+    let pointerX = 0;
+    let pointerY = 0;
+
+    let lightX = 0;
+    let lightY = 0;
+
+    let hoverAmount = 0;
+
+    let pointerActive = false;
+
+    let lightRunning = false;
+
+    let lightFrame = null;
+
+    let lightStart = performance.now();
+
+    let lightInitialized = false;
+
+
+    const reducedMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+
+    function moveLight(event) {
+
+        const rect =
+            titleStage.getBoundingClientRect();
+
+        pointerX =
+            event.clientX - rect.left;
+
+        pointerY =
+            event.clientY - rect.top;
+
+        pointerActive = true;
+
+    }
+
+
+    titleStage.addEventListener(
+        "pointermove",
+        moveLight
+    );
+
+
+    titleStage.addEventListener(
+        "pointerdown",
+        moveLight
+    );
+
+
+    titleStage.addEventListener(
+        "pointerleave",
+        () => {
+            pointerActive = false;
+        }
+    );
+
+
+    titleStage.addEventListener(
+        "pointercancel",
+        () => {
+            pointerActive = false;
+        }
+    );
+
+
+    titleStage.addEventListener(
+        "pointerup",
+        event => {
+
+            if (event.pointerType !== "mouse") {
+
+                pointerActive = false;
+
+            }
+
+        }
+    );
+
+
+    function animateLight(now) {
+
+        if (!lightRunning) {
+            return;
+        }
+
+
+        const rect =
+            titleStage.getBoundingClientRect();
+
+        const artRect =
+            titleArt.getBoundingClientRect();
+
+
+        const width = rect.width;
+
+        const height = rect.height;
+
+        const time =
+            (now - lightStart) / 1000;
+
+
+        /* 自動掃光 */
+
+        const autoX = reducedMotion.matches
+
+            ? width * 0.5
+
+            : width * (
+                0.5 +
+                Math.sin(time * 0.32) * 0.4
+            );
+
+
+        const autoY = reducedMotion.matches
+
+            ? height * 0.5
+
+            : height * (
+                0.5 +
+                Math.sin(time * 0.47) * 0.065
+            );
+
+
+        if (!lightInitialized) {
+
+            lightX = autoX;
+            lightY = autoY;
+
+            lightInitialized = true;
+
+        }
+
+
+        /* 滑鼠靠近時變寬、變亮 */
+
+        hoverAmount += (
+
+            (pointerActive ? 1 : 0) -
+            hoverAmount
+
+        ) * 0.065;
+
+
+        const targetX =
+            pointerActive ? pointerX : autoX;
+
+        const targetY =
+            pointerActive ? pointerY : autoY;
+
+
+        const followSpeed =
+            pointerActive ? 0.16 : 0.035;
+
+
+        lightX +=
+            (targetX - lightX) * followSpeed;
+
+        lightY +=
+            (targetY - lightY) * followSpeed;
+
+
+        const idleSize = Math.max(
+            100,
+            width * 0.155
+        );
+
+
+        const hoverSize = Math.max(
+            190,
+            width * 0.29
+        );
+
+
+        const size =
+            idleSize +
+            (hoverSize - idleSize) * hoverAmount;
+
+
+        const strength =
+            0.36 +
+            hoverAmount * 0.38;
+
+
+        /* 星空背景光束 */
+
+        titleStage.style.setProperty(
+            "--light-x",
+            lightX + "px"
+        );
+
+        titleStage.style.setProperty(
+            "--light-y",
+            lightY + "px"
+        );
+
+        titleStage.style.setProperty(
+            "--light-size",
+            size + "px"
+        );
+
+        titleStage.style.setProperty(
+            "--light-strength",
+            strength
+        );
+
+
+        /* 大標題白色高光 */
+
+        const artX =
+            lightX -
+            (artRect.left - rect.left);
+
+        const artY =
+            lightY -
+            (artRect.top - rect.top);
+
+
+        titleArt.style.setProperty(
+            "--art-x",
+            artX + "px"
+        );
+
+        titleArt.style.setProperty(
+            "--art-y",
+            artY + "px"
+        );
+
+
+        lightFrame =
+            requestAnimationFrame(animateLight);
+
+    }
+
+
+    /* 離開大標題時停止光束運算 */
+
+    const titleObserver =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        if (!lightRunning) {
+
+                            lightRunning = true;
+
+                            lightFrame =
+                                requestAnimationFrame(
+                                    animateLight
+                                );
+
+                        }
+
+                    } else {
+
+                        lightRunning = false;
+
+                        pointerActive = false;
+
+                        cancelAnimationFrame(
+                            lightFrame
+                        );
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0
+            }
+
+        );
+
+
+    titleObserver.observe(titleStage);
+
+
+    /* 標題自然淡入淡出 */
+
+    function updateTitleFade() {
+
+        const p = getProgress(
+            titleSection,
+            titleStage
+        );
+
+
+        const fadeAmount = Math.max(
+
+            1 - fade(p, 0, 0.19),
+
+            fade(p, 0.8, 1)
+
+        );
+
+
+        titleStage.style.setProperty(
+            "--title-fade",
+            fadeAmount
+        );
+
+    }
+
+
+    /* ==========================================
+       11. 一般內文及圖片浮現
+    ========================================== */
+
+    const revealElements =
+        $$(".scroll-reveal");
+
+
+    function updateReveal() {
+
+        const viewportHeight =
+            window.innerHeight;
+
+
+        revealElements.forEach(element => {
+
+            const rect =
+                element.getBoundingClientRect();
+
+
+            const progress = clamp(
+
+                (viewportHeight * 0.92 - rect.top) /
+
+                (viewportHeight * 0.27)
+
+            );
+
+
+            const amount =
+                smooth(progress);
+
+
+            setOpacity(element, amount);
+
+
+            element.style.transform =
+                `translateY(${(1 - amount) * 35}px)`;
+
+        });
+
+    }
+
+
+    /* ==========================================
+       12. P3 兩段文字依序出現
+    ========================================== */
+
+    const market =
+        $("#kpop-background");
+
+    const marketStage =
+        $(".kpop-bg-stage");
+
+    const marketParagraphs =
+        $$(".kpop-paragraph");
+
+
+    function marketLayout() {
+
+        market.classList.remove("long");
+
+
+        const tooLong =
+            marketParagraphs.some(
+
+                paragraph =>
+
+                    paragraph.offsetHeight >
+                    window.innerHeight * 0.87
+
+            );
+
+
+        market.classList.toggle(
+            "long",
+            tooLong
+        );
+
+    }
+
+
+    function updateMarket() {
+
+        const p = getProgress(
+            market,
+            marketStage
+        );
+
+
+        marketParagraphs.forEach(
+            (paragraph, index) => {
+
+                let amount;
+
+
+                if (market.classList.contains("long")) {
+
+                    const rect =
+                        paragraph.getBoundingClientRect();
+
+
+                    amount = fade(
+
+                        1 - rect.top / window.innerHeight,
+
+                        0.04,
+
+                        0.3
+
+                    );
+
+                } else {
+
+                    if (index === 0) {
+
+                        amount =
+                            1 - fade(p, 0.33, 0.47);
+
+                    } else {
+
+                        amount =
+                            fade(p, 0.48, 0.62);
+
+                    }
+
+                }
+
+
+                setOpacity(
+                    paragraph,
+                    amount
+                );
+
+
+                const offsetY =
+                    (1 - amount) *
+                    (index === 0 ? -30 : 30);
+
+
+                paragraph.style.transform =
+                    `translateY(${offsetY}px)`;
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       13. 追夢動機打字機
+    ========================================== */
+
+    const motivationSection =
+        $("#motivation-question");
+
+    const motivationStage =
+        $(".motivation-stage");
+
+    const motivationContainer =
+        $(".motivation-container");
+
+    const motivationTypewriter =
+        $("#motivation-typewriter");
+
+
+    const motivationText =
+
+        "然而，究竟又是什麼樣的動機，\n" +
+
+        "讓越來越多的臺灣年輕人開始走上這條「追尋成為偶像」的道路呢？";
+
+
+    function updateMotivation() {
+
+        const p = getProgress(
+            motivationSection,
+            motivationStage
+        );
+
+
+        const typingProgress =
+            range(p, 0, 0.63);
+
+
+        const count = Math.floor(
+            typingProgress * motivationText.length
+        );
+
+
+        motivationTypewriter.textContent =
+            motivationText.slice(0, count);
+
+
+        setOpacity(
+            motivationContainer,
+            1 - fade(p, 0.82, 1)
+        );
+
+    }
+
+
+    /* ==========================================
+       14. 四位受訪者圖片檔名
+    ========================================== */
+
+    const portraitFiles = {
+
+        guanguan: [
+
+            "guanguan-180.png",
+            "guanguan-225.png",
+            "guanguan-270.png",
+            "guanguan-315.png"
+
+        ],
+
+        angel: [
+
+            "angel-180.png",
+            "angel-135.png",
+            "angel-090.png",
+            "angel-045.png"
+
+        ],
+
+        jiejie: [
+
+            "stage-05.png",
+            "stage-06.png",
+            "stage-07.png",
+            "stage-08.png"
+
+        ],
+
+        taiyah: [
+
+            "taiyah-180.png",
+            "taiyah-135.png",
+            "taiyah-090.png",
+            "taiyah-045.png"
+
+        ]
+
+    };
+
+
+    /* ==========================================
+       15. 人物圖片載入
+    ========================================== */
+
+    const interviewScenes =
+        $$(".interview-scene");
+
+    const interviewIntro =
+        $(".interview-intro");
+
+    const interviewData = [];
+
+
+    interviewScenes.forEach(section => {
+
+        const name =
+            section.dataset.person;
+
+        const stage =
+            section.querySelector(".interview-stage");
+
+        const profile =
+            section.querySelector(".interview-profile");
+
+        const avatar =
+            section.querySelector(".interview-avatar");
+
+        const caption =
+            section.querySelector("figcaption");
+
+        const bubble =
+            section.querySelector(".speech-bubble");
+
+        const fallback =
+            section.querySelector(".avatar-fallback");
+
+
+        const filenames =
+            portraitFiles[name];
+
+        const frames = [];
+
+
+        const data = {
+
+            section,
+            stage,
+            profile,
+            avatar,
+            caption,
+            bubble,
+            fallback,
+            frames,
+            filenames,
+
+            currentFrame: -1,
+            targetFrame: 0,
+            loaded: false
+
+        };
+
+
+        interviewData.push(data);
+
+
+        function loadPortraits() {
+
+            if (data.loaded) {
+                return;
+            }
+
+            data.loaded = true;
+
+
+            filenames.forEach(filename => {
+
+                const img = new Image();
+
+                img.alt = "";
+                img.decoding = "async";
+                img.draggable = false;
+
+
+                img.onload = () => {
+
+                    showPortrait(data);
+
+                };
+
+
+                img.onerror = () => {
+
+                    console.warn(
+                        "找不到人物圖片",
+                        filename
+                    );
+
+                };
+
+
+                frames.push(img);
+
+                avatar.appendChild(img);
+
+                img.src = filename;
+
+            });
+
+        }
+
+
+        const portraitObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    if (entries[0].isIntersecting) {
+
+                        loadPortraits();
+
+                        portraitObserver.disconnect();
+
+                    }
+
+                },
+
+                {
+                    rootMargin: "1200px 0px"
+                }
+
+            );
+
+
+        portraitObserver.observe(section);
+
+    });
+
+
+    /* ==========================================
+       16. 人物角度顯示
+    ========================================== */
+
+    function showPortrait(data) {
+
+        let selected = -1;
+
+        let nearestDistance = Infinity;
+
+
+        data.frames.forEach((img, index) => {
+
+            if (
+                !img.complete ||
+                !img.naturalWidth
+            ) {
+
+                return;
+
+            }
+
+
+            const distance = Math.abs(
+                index - data.targetFrame
+            );
+
+
+            if (distance < nearestDistance) {
+
+                nearestDistance = distance;
+
+                selected = index;
+
+            }
+
+        });
+
+
+        if (selected === -1) {
+
+            data.fallback.style.display = "block";
+
+            return;
+
+        }
+
+
+        data.fallback.style.display = "none";
+
+
+        if (selected === data.currentFrame) {
+            return;
+        }
+
+
+        if (data.currentFrame >= 0) {
+
+            data.frames[
+                data.currentFrame
+            ].classList.remove("active");
+
+        }
+
+
+        data.frames[
+            selected
+        ].classList.add("active");
+
+
+        data.currentFrame = selected;
+
+    }
+
+
+    /* ==========================================
+       17. 人物轉身及對話框
+       Tilyah 與上方標題同步淡出
+    ========================================== */
+
+    function updateInterviews() {
+
+        const lastInterview =
+            interviewData[interviewData.length - 1];
+
+
+        const lastProgress = getProgress(
+
+            lastInterview.section,
+
+            lastInterview.stage
+
+        );
+
+
+        const introLeave =
+            1 - fade(lastProgress, 0.85, 1);
+
+
+        setOpacity(
+            interviewIntro,
+            introLeave
+        );
+
+
+        interviewData.forEach(data => {
+
+            const p = getProgress(
+                data.section,
+                data.stage
+            );
+
+
+            /* 人物背面出現 */
+
+            const profileIn =
+                fade(p, 0, 0.13);
+
+
+            /* 人物轉身 */
+
+            const turnProgress =
+                range(p, 0.08, 0.39);
+
+
+            data.targetFrame = Math.round(
+
+                turnProgress *
+                (data.filenames.length - 1)
+
+            );
+
+
+            showPortrait(data);
+
+
+            /* 人物介紹出現 */
+
+            const captionIn =
+                fade(p, 0.27, 0.43);
+
+
+            /* 對話框出現 */
+
+            const bubbleIn =
+                fade(p, 0.37, 0.54);
+
+
+            /* 人物及對話框退場 */
+
+            const leave =
+                1 - fade(p, 0.85, 1);
+
+
+            setOpacity(
+                data.profile,
+                profileIn * leave
+            );
+
+
+            setOpacity(
+                data.caption,
+                captionIn
+            );
+
+
+            setOpacity(
+                data.bubble,
+                bubbleIn * leave
+            );
+
+
+            const profileOffset =
+                (1 - profileIn) * 35;
+
+
+            const bubbleOffset =
+                (1 - bubbleIn) * 40;
+
+
+            data.profile.style.transform =
+                `translateY(${profileOffset}px)`;
+
+
+            data.bubble.style.transform =
+                `translateY(${bubbleOffset}px)`;
+
+        });
+
+    }
+
+
+    /* ==========================================
+       18. 避免對話框超出螢幕
+    ========================================== */
+
+    function fitInterviewRows() {
+
+        interviewData.forEach(data => {
+
+            const row =
+                data.section.querySelector(
+                    ".interview-row"
+                );
+
+
+            row.style.transform = "";
+
+
+            const availableHeight =
+                data.stage.clientHeight * 0.84;
+
+
+            const contentHeight =
+                row.offsetHeight;
+
+
+            if (contentHeight > availableHeight) {
+
+                const scale =
+                    availableHeight / contentHeight;
+
+
+                row.style.transform =
+                    `scale(${scale})`;
+
+
+                row.style.transformOrigin =
+                    "center center";
+
+            }
+
+        });
+
+    }
+
+
+    /* ==========================================
+       19. 避免傳單文字超出畫面
+    ========================================== */
+
+    function fitDuskText() {
+
+        duskIntro.style.fontSize = "";
+
+
+        const availableHeight =
+            openingStage.clientHeight * 0.88;
+
+
+        let size = parseFloat(
+
+            getComputedStyle(
+                duskIntro
+            ).fontSize
+
+        );
+
+
+        while (
+
+            duskIntro.scrollHeight >
+            availableHeight &&
+
+            size > 13
+
+        ) {
+
+            size -= 0.5;
+
+            duskIntro.style.fontSize =
+                size + "px";
+
+        }
+
+    }
+
+
+    /* ==========================================
+       20. 整合全部動畫
+    ========================================== */
+
+    function updateAll() {
+
+        updateOpening();
+
+        updateQuestions();
+
+        updateTransition();
+
+        updateTitleFade();
+
+        updateMarket();
+
+        updateReveal();
+
+        updateMotivation();
+
+        updateInterviews();
+
+    }
+
+
+    /* ==========================================
+       21. 效能優化
+    ========================================== */
+
+    let ticking = false;
+
+
+    function requestUpdate() {
+
+        if (ticking) {
+            return;
+        }
+
+
+        ticking = true;
+
+
+        requestAnimationFrame(() => {
+
+            updateAll();
+
+            ticking = false;
+
+        });
+
+    }
+
+
+    function updateLayout() {
+
+        setQuestionPositions();
+
+        marketLayout();
+
+        fitDuskText();
+
+        fitInterviewRows();
+
+        requestUpdate();
+
+    }
+
+
+    window.addEventListener(
+
+        "scroll",
+
+        requestUpdate,
+
+        {
+            passive: true
+        }
+
+    );
+
+
+    window.addEventListener(
+        "resize",
+        updateLayout
+    );
+
+
+    window.addEventListener(
+        "load",
+        updateLayout
+    );
+
+
+    window.addEventListener(
+        "pageshow",
+        updateLayout
+    );
+
+
+    if (document.fonts) {
+
+        document.fonts.ready.then(
+            updateLayout
+        );
+
+    }
+
+
+    updateLayout();
+
+    updateAll();
+
+})();
+
+</script>
+
+</body>
+</html>
