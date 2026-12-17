@@ -3811,7 +3811,7 @@ html{margin:0;background:#02030c;overflow-x:clip}body{margin:0;background:#02030
 :where(#s09-integrated) :where(.s09-chapter) .s09-first-scene::after{ content: ""; display: block; height: 140vh; }
 :where(#s09-integrated) :where(.s09-chapter) .s09-page--first{ z-index: 1; }
 :where(#s09-integrated) :where(.s09-chapter) .s09-page-scene{ position: relative; z-index: 2; }
-:where(#s09-integrated) :where(.s09-chapter) .s09-page-scene::after{ content: ''; display: block; height: 790vh; }
+:where(#s09-integrated) :where(.s09-chapter) .s09-page-scene::after{ content: ''; display: block; height: 920vh; }
 :where(#s09-integrated) :where(.s09-chapter) .s09-page--second{ box-shadow: 0 -18px 45px #02030c55; background-image: url("09%E6%88%90%E5%8A%9F%E8%88%87%E5%A4%B1%E6%95%97%20-%20%E8%A4%87%E8%A3%BD/%E6%B0%B4%E5%BD%A9%E5%8D%A1%E7%89%87%E7%BF%BB%E9%A0%81%20demo/%E6%B7%B1%E8%89%B2%E6%B0%B4%E5%BD%A9%E8%83%8C%E6%99%AF-%E7%AC%AC%E4%BA%8C%E9%A0%81.png"); }
 :where(#s09-integrated) :where(.s09-chapter) .s09-ending-light,
 :where(#s09-integrated) :where(.s09-chapter) .s09-ending-image{ position: absolute; inset: 0; pointer-events: none; opacity: 0; }
@@ -3846,10 +3846,6 @@ html{margin:0;background:#02030c;overflow-x:clip}body{margin:0;background:#02030
 :where(#s09-integrated) :where(.s09-chapter) .s09-tilyah__lines strong,
 :where(#s09-integrated) :where(.s09-chapter) .s09-tilyah__primary-content,
 :where(#s09-integrated) :where(.s09-chapter) .s09-page__gallery{ opacity: 0; transform: translateY(20px); }
-:where(#s09-integrated) :where(.s09-chapter) .s09-page--second.s09-is-entered .s09-tilyah__lines strong{ animation: s09-rise-in .7s ease forwards; }
-:where(#s09-integrated) :where(.s09-chapter) .s09-page--second.s09-is-entered .s09-tilyah__lines strong:nth-child(2){ animation-delay: .7s; }
-:where(#s09-integrated) :where(.s09-chapter) .s09-page--second.s09-is-entered .s09-tilyah__primary-content{ animation: s09-rise-in .7s ease 2.7s forwards; }
-:where(#s09-integrated) :where(.s09-chapter) .s09-page--second.s09-is-entered .s09-page__gallery{ animation: s09-rise-in .7s ease 8.7s forwards; }
     @keyframes s09-rise-in { to { opacity: 1; transform: translateY(0); } }
     @keyframes s09-fade-in { to { opacity: 1; } }
 :where(#s09-integrated) :where(.s09-chapter) .s09-page--first .s09-page__content{ transform: translateY(20px); }
@@ -11055,25 +11051,11 @@ if (!root) return;
     const endingLight = secondPage.querySelector('.s09-ending-light');
     const endingImages = [...secondPage.querySelectorAll('.s09-ending-image')];
     const endingCopies = [...secondPage.querySelectorAll('.s09-ending-copy')];
-    // Timing for Tilyah: quotes 0/.7s, article 2.7s, illustrations 8.7s,
-    // allow the scroll-driven switch only after all illustrations are visible and held.
-    let enteredAt = null;
-    let quoteShownAt = null;
+    // Tilyah: all entrances depend exclusively on the scroll position.
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const minBeforeSwap = 12000;
-    const minQuoteHold = 2500;
-    const entrance = new IntersectionObserver(entries => {
-      if (entries[0].intersectionRatio >= .5 && enteredAt === null) {
-        enteredAt = performance.now();
-        quoteShownAt = null;
-        secondPage.classList.add('s09-is-entered');
-      } else if (!entries[0].isIntersecting) {
-        enteredAt = null;
-        quoteShownAt = null;
-        secondPage.classList.remove('s09-is-entered');
-      }
-    }, { threshold: [0, .5] });
-    entrance.observe(secondPage);
+    const quoteLines = [...secondPage.querySelectorAll('.s09-tilyah__lines strong')];
+    const primaryContent = primary.querySelector('.s09-tilyah__primary-content');
+    const gallery = secondPage.querySelector('.s09-page__gallery');
     let pending = false;
     function update() {
       pending = false;
@@ -11085,34 +11067,29 @@ if (!root) return;
       firstNext.style.opacity = firstTransition;
       firstNext.style.transform = `translateY(${20 * (1 - firstTransition)}px)`;
       firstNext.style.visibility = firstTransition > 0 ? "visible" : "hidden";
-      const viewport = window.innerHeight;
+      const viewport = Math.max(1, window.innerHeight);
       const clamp = value => Math.max(0, Math.min(1, value));
-      let scroll = Math.max(0, -scene.getBoundingClientRect().top);
-      const now = performance.now();
-      const swapStart = .72 * viewport;
-      const swapEnd = 1.53 * viewport;
-      const endingStart = 2.7 * viewport;
-      // Prevent a fast downward gesture from replacing the text before the gallery has appeared.
-      // The page can still scroll back immediately and is never locked.
-      if (!reduced.matches && enteredAt !== null && now - enteredAt < minBeforeSwap && scroll > swapStart) {
-        window.scrollTo({top: window.scrollY + scene.getBoundingClientRect().top + swapStart, behavior:'instant'});
-        scroll = swapStart;
-      }
-      const transition = clamp((scroll - swapStart) / (swapEnd - swapStart));
-      primary.style.opacity = 1 - transition;
-      primary.style.transform = `translateY(${-20 * transition}px)`;
-      next.style.opacity = transition;
-      next.style.transform = `translateY(${20 * (1 - transition)}px)`;
-      next.style.visibility = transition > 0 ? 'visible' : 'hidden';
-      if (transition >= .999 && quoteShownAt === null) quoteShownAt = now;
-      if (transition < .999) quoteShownAt = null;
-      // Let the final quote and gallery remain readable before the next chapter images appear.
-      if (!reduced.matches && enteredAt !== null && quoteShownAt !== null &&
-          now - quoteShownAt < minQuoteHold && scroll > endingStart) {
-        window.scrollTo({top: window.scrollY + scene.getBoundingClientRect().top + endingStart, behavior:'instant'});
-        scroll = endingStart;
-      }
-      const ending = Math.max(0, scroll / viewport - 2.7);
+      const scroll = Math.max(0, -scene.getBoundingClientRect().top) / viewport;
+      const smooth = (start, end) => {
+        const p = clamp((scroll - start) / (end - start));
+        return p * p * (3 - 2 * p);
+      };
+      const rise = (element, value) => {
+        element.style.opacity = value;
+        element.style.transform = reduced.matches ? 'none' : `translateY(${20 * (1 - value)}px)`;
+      };
+      // Distances are in screen heights. Each interval is followed by a readable hold.
+      rise(quoteLines[0], smooth(0, .22));
+      rise(quoteLines[1], smooth(0, .22));
+      rise(primaryContent, smooth(.72, 1.08));
+      rise(gallery, smooth(1.80, 2.14));
+      const exit = smooth(2.60, 2.94);
+      const enter = smooth(2.94, 3.26);
+      primary.style.opacity = 1 - exit;
+      primary.style.transform = reduced.matches ? 'none' : `translateY(${-20 * exit}px)`;
+      rise(next, enter);
+      next.style.visibility = enter > 0 ? 'visible' : 'hidden';
+      const ending = Math.max(0, scroll - 4.0);
       secondLayout.style.opacity = 1 - clamp(ending / .8);
       endingLight.style.opacity = clamp(ending / 1.2) * .82;
       endingImages.forEach((image, index) => {
